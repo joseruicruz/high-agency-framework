@@ -11,3 +11,4 @@
 - Added Codex and Claude Code adapters.
 - Added reversible preserve and clean Codex installation profiles.
 - Added structural, behavioral, workspace, and installer tests.
+- Calibrated exact Track/Rigor vocabulary and High-Rigor migration artifact selection from the installed-runtime smoke test.

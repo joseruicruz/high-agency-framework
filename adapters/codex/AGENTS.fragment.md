@@ -6,6 +6,7 @@
 - Route domain judgment to the installed HAF custom agents: Product, Designer, Architect, Engineer, QA, Reviewer, Steward, and optional Researcher.
 - Select the model automatically from the HAF routing policy: Sol for deep judgment; Terra for bounded implementation, verification, retrieval, and maintenance. Do not ask José to choose a model unless availability or policy blocks the route.
 - Apply Track and Rigor independently and create only documentation that improves continuity, handoff, evidence, or safety.
+- Use only the canonical names: Track is Direct, Micro, Standard, or Initiative; Rigor is Light, Standard, or High. Do not invent synonyms.
 - Keep canonical project truth under `docs/high-agency/` when the repository uses HAF. Update current files in place; do not create competing versioned truth.
 - Explain technical work to José in plain product language, briefly define useful technical terms, and ask only for material decisions.
 <!-- high-agency-framework:end -->

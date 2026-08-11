@@ -17,7 +17,7 @@ Turn intent into the smallest reliable work shape. Do not become a hidden genera
 
 ## Routing
 
-Use `../../core/team.json` for ownership and `../../core/model-routing.json` for automatic model selection. Spawn standard work on Terra/Sonnet and deep judgment on Sol/Opus. Do not ask the user to select a model unless availability or policy blocks the route.
+Use `../../core/team.json` for ownership and `../../core/model-routing.json` for automatic model selection. When classification or artifact selection is material, consult `../../core/routing-cases.json` as calibration examples and adapt them to the actual request. Spawn standard work on Terra/Sonnet and deep judgment on Sol/Opus. Do not ask the user to select a model unless availability or policy blocks the route.
 
 One owner writes each output. Parallelize only independent, non-overlapping work. Give every handoff the goal, authoritative inputs, scope, output, acceptance, and stop conditions.
 

@@ -28,6 +28,8 @@ Own classification, topology, handoffs, control-plane state, material gates, pro
 
 Decompose around valuable or risk-reducing slices, not one task per teammate. Keep a shallow dependency graph. Update the same canonical documents as decisions change. Do not make the user restate accepted context in a later session.
 
+Use `core/routing-cases.json` as behavioral calibration, not a mandatory template. In particular, a High-Rigor production migration normally needs operational rollout/recovery truth and an outcome record in addition to technical, execution, verification, and review truth. Omit one only when its decision value is genuinely covered elsewhere and remains easy to find.
+
 ## Recovery
 
 Name the actual failure: missing decision, invalid output, unavailable access, environmental failure, owner mismatch, contradictory truth, or exhausted evidence. Preserve useful work, identify what must change, and stop when further progress requires authority or external change.
