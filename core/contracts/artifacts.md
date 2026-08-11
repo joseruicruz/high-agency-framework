@@ -1,0 +1,35 @@
+# Canonical Artifact Contract
+
+HAF treats documentation as a navigable layer of current project truth, not a second backlog and not a diary.
+
+## Scopes
+
+- `docs/high-agency/`: project-wide current truth.
+- `docs/high-agency/initiatives/<date>-<slug>/`: current truth for one initiative.
+- Git history and an initiative's bounded history notes: why accepted truth changed.
+
+## Project truth
+
+- `PROJECT.md`: purpose, current product, navigation, and active initiatives.
+- `product/context.md`: stable problem, users, value, constraints, and Product principles.
+- `design/context.md`, `design/system.md`, `design/tokens.md`: experience and design-system truth.
+- `architecture/overview.md`, `architecture/stack.md`, `architecture/standards.md`: structural and stack truth.
+- `engineering/development.md`, `engineering/codebase.md`, `engineering/conventions.md`: implementation guidance and codebase map.
+- `quality/strategy.md`, `quality/review.md`: verification and review policy.
+- `operations/health.md`, `operations/automation.md`: health and recurring-work contracts.
+- `decisions/`: only consequential, durable decision records.
+
+## Initiative truth
+
+- Always for an Initiative: `MANIFEST.md` and `STATE.md`.
+- Create when needed: `product.md`, `evidence.md`, `experience.md`, `technical.md`, `plan.md`, `verification.md`, `review.md`, `operations.md`, and `outcome.md`.
+- Update one canonical file in place. Do not create `product-v2.md` or parallel competing truth.
+- Put code, tests, tokens, screenshots, logs, and reports in their native locations; link them instead of copying them into prose.
+
+## Change flow
+
+1. The artifact owner updates current truth after an accepted change.
+2. Record a short decision note when the reason is consequential or would otherwise be lost.
+3. Reconcile dependent artifacts named in the change; do not silently leave contradictions.
+4. At closure, promote genuinely durable learning into project truth and leave initiative-specific evidence in the initiative.
+5. Git preserves ordinary history. Add manual history files only for evidence Git cannot express.

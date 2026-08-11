@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Orchestrator"
+  short_description: "Route the smallest reliable product workflow"
+  default_prompt: "Use $haf to coordinate this work proportionally."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Engineer"
+  short_description: "Implement the smallest sound solution"
+  default_prompt: "Use $haf-engineer to implement and verify this change."

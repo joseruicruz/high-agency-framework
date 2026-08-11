@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Steward"
+  short_description: "Protect product and system health over time"
+  default_prompt: "Use $haf-steward to assess this health signal."

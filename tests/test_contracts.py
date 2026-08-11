@@ -1,0 +1,96 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ROLE_IDS = {
+    "orchestrator",
+    "product",
+    "designer",
+    "architect",
+    "engineer",
+    "qa",
+    "reviewer",
+    "steward",
+    "researcher",
+}
+
+
+class ContractTests(unittest.TestCase):
+    def test_team_registry_has_complete_role_contracts(self):
+        data = json.loads((ROOT / "core/team.json").read_text())
+        roles = {role["id"]: role for role in data["roles"]}
+        self.assertEqual(set(roles), ROLE_IDS)
+        self.assertFalse(roles["researcher"]["standing"])
+        self.assertTrue(all(roles[name]["standing"] for name in ROLE_IDS - {"researcher"}))
+        for role in roles.values():
+            for field in (
+                "purpose",
+                "capabilities",
+                "owns",
+                "does_not_own",
+                "outputs",
+                "default_model_tier",
+            ):
+                self.assertTrue(role[field], f"{role['id']} missing {field}")
+            self.assertGreaterEqual(len(role["capabilities"]), 5)
+
+    def test_only_two_approved_model_tiers_exist(self):
+        data = json.loads((ROOT / "core/model-routing.json").read_text())
+        self.assertEqual(set(data["tiers"]), {"standard", "deep"})
+        rendered = json.dumps(data).lower()
+        self.assertIn("gpt-5.6-terra", rendered)
+        self.assertIn("gpt-5.6-sol", rendered)
+        self.assertIn('"sonnet"', rendered)
+        self.assertIn('"opus"', rendered)
+        for forbidden in ("haiku", "luna"):
+            self.assertNotIn(f'"model": "{forbidden}"', rendered)
+
+    def test_every_role_has_skill_and_both_agent_adapters(self):
+        for role in ROLE_IDS:
+            skill_name = "haf" if role == "orchestrator" else f"haf-{role}"
+            skill = ROOT / "skills" / skill_name / "SKILL.md"
+            codex_agent = ROOT / "adapters/codex/agents" / f"haf-{role}.toml"
+            claude_agent = ROOT / "agents" / f"haf-{role}.md"
+            self.assertTrue(skill.is_file(), skill)
+            self.assertTrue(codex_agent.is_file(), codex_agent)
+            self.assertTrue(claude_agent.is_file(), claude_agent)
+
+            frontmatter = skill.read_text().split("---", 2)[1]
+            self.assertRegex(frontmatter, rf"(?m)^name: {re.escape(skill_name)}$")
+            self.assertRegex(frontmatter, r"(?m)^description: .{20,}$")
+
+            codex_text = codex_agent.read_text()
+            self.assertIn(f'name = "haf_{role}"', codex_text)
+            self.assertRegex(codex_text, r'(?m)^description = ".+"$')
+            self.assertIn("plain language", codex_text.lower())
+
+            claude_text = claude_agent.read_text()
+            self.assertIn(f"name: haf-{role}", claude_text)
+            self.assertIn("plain language", claude_text.lower())
+
+    def test_shared_communication_contract_is_pm_friendly(self):
+        text = (ROOT / "core/contracts/communication.md").read_text().lower()
+        for phrase in (
+            "lead with the outcome",
+            "plain language",
+            "technical term",
+            "do not patronize",
+            "material decision",
+        ):
+            self.assertIn(phrase, text)
+
+    def test_behavioral_cases_cover_adaptive_depth(self):
+        cases = json.loads((ROOT / "core/routing-cases.json").read_text())["cases"]
+        by_id = {case["id"]: case for case in cases}
+        self.assertEqual(by_id["button-copy"]["artifacts"], [])
+        self.assertEqual(by_id["button-copy"]["track"], "micro")
+        self.assertIn("architect", by_id["production-migration"]["roles"])
+        self.assertEqual(by_id["production-migration"]["rigor"], "high")
+        self.assertIn("outcome.md", by_id["prototype-to-production"]["artifacts"])
+
+
+if __name__ == "__main__":
+    unittest.main()

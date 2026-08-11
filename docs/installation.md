@@ -1,0 +1,96 @@
+# Installation
+
+## Recommendation
+
+Use the included installer for Codex. It installs the skills, custom agents, and a short global routing block as one reversible unit. Use the native Claude marketplace commands for Claude Code.
+
+## Codex: inspect before changing anything
+
+```bash
+python3 scripts/install.py audit --platform codex
+```
+
+The audit is read-only. It reports standalone skills, custom agents, whether HAF already exists, and what a clean profile would quarantine or disable.
+
+## Codex profiles
+
+### Preserve
+
+```bash
+python3 scripts/install.py install --platform codex --profile preserve
+```
+
+Preserve installs HAF alongside existing skills, agents, and plugins. It:
+
+1. copies the plugin to `~/.codex/plugins/high-agency-framework`;
+2. adds its local personal marketplace entry;
+3. copies `haf-*.toml` custom agents to `~/.codex/agents`;
+4. inserts or refreshes one marked HAF block in `~/.codex/AGENTS.md`;
+5. asks the Codex CLI to install the plugin from the marketplace;
+6. records backups and a receipt under `~/.codex/haf-backups/`.
+
+### Clean
+
+```bash
+python3 scripts/install.py install --platform codex --profile clean --yes
+```
+
+Clean performs the preserve installation and also:
+
+- moves standalone user skills from `~/.codex/skills/` except `.system` into quarantine;
+- moves skills from `~/.agents/skills/` into quarantine;
+- moves non-HAF custom agents into quarantine;
+- changes enabled third-party plugin entries to disabled;
+- preserves first-party OpenAI bundled/runtime plugins because they provide tools such as documents, browser, PDF, and spreadsheets rather than a competing product-development workflow.
+
+Quarantine is deliberate: “clean” means a HAF-only behavioral setup, not irreversible deletion.
+
+## Restore
+
+Each install prints a `receipt_path`. Restore the exact previous configuration with:
+
+```bash
+python3 scripts/install.py restore --platform codex \
+  --receipt ~/.codex/haf-backups/<timestamp>/receipt.json
+```
+
+If `--receipt` is omitted, the installer uses the latest receipt.
+
+## Codex marketplace-only alternative
+
+```bash
+codex plugin marketplace add joseruicruz/high-agency-framework
+codex plugin add high-agency-framework@high-agency-framework
+```
+
+This installs the plugin skills. It does not copy the Codex custom-agent TOML files or add the global HAF routing block, so it is not the recommended full-team installation.
+
+## Claude Code
+
+Inside Claude Code:
+
+```text
+/plugin marketplace add joseruicruz/high-agency-framework
+/plugin install high-agency-framework@high-agency-framework
+/reload-plugins
+```
+
+The Claude plugin contains `agents/`, `skills/`, and `settings.json`. The settings select `haf-orchestrator` as the default plugin agent. Other teammates remain directly addressable by name or `@` mention.
+
+## Verify
+
+Codex:
+
+```bash
+codex plugin list --json
+ls ~/.codex/agents/haf-*.toml
+```
+
+Claude Code:
+
+```bash
+claude plugin list
+claude plugin validate .
+```
+
+Both platforms should be tested in a new session because agent catalogs and persistent guidance are resolved at session start.

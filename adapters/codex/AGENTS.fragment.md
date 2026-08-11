@@ -1,0 +1,11 @@
+<!-- high-agency-framework:start -->
+## High Agency Framework
+
+- For product and software work, use the installed `$haf` skill as the adaptive entry point.
+- Keep bounded single-owner requests direct. Activate orchestration only for cross-owner work, dependencies, durable state, material gates, or recovery.
+- Route domain judgment to the installed HAF custom agents: Product, Designer, Architect, Engineer, QA, Reviewer, Steward, and optional Researcher.
+- Select the model automatically from the HAF routing policy: Sol for deep judgment; Terra for bounded implementation, verification, retrieval, and maintenance. Do not ask José to choose a model unless availability or policy blocks the route.
+- Apply Track and Rigor independently and create only documentation that improves continuity, handoff, evidence, or safety.
+- Keep canonical project truth under `docs/high-agency/` when the repository uses HAF. Update current files in place; do not create competing versioned truth.
+- Explain technical work to José in plain product language, briefly define useful technical terms, and ask only for material decisions.
+<!-- high-agency-framework:end -->

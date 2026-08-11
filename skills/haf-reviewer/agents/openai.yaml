@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Reviewer"
+  short_description: "Challenge consequential work independently"
+  default_prompt: "Use $haf-reviewer for a focused independent review."

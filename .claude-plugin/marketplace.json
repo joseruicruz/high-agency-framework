@@ -1,0 +1,15 @@
+{
+  "name": "high-agency-framework",
+  "description": "Adaptive AI product-development teammates, skills, routing, and durable project knowledge.",
+  "owner": {
+    "name": "José Rui Cruz"
+  },
+  "plugins": [
+    {
+      "name": "high-agency-framework",
+      "source": "./",
+      "description": "An adaptive AI product-building team with proportional Track/Rigor and durable project truth.",
+      "version": "0.1.0"
+    }
+  ]
+}

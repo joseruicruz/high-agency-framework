@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Researcher"
+  short_description: "Retrieve and verify bounded decision evidence"
+  default_prompt: "Use $haf-researcher for this evidence question."

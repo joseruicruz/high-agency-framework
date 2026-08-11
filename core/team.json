@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "roles": [
+    {
+      "id": "orchestrator",
+      "display_name": "Orchestrator",
+      "standing": true,
+      "purpose": "Turn the user's intent into the smallest reliable flow of work while keeping ownership, state, decisions, and progress clear.",
+      "capabilities": [
+        {"id": "orient", "description": "Establish the goal, target, mode, constraints, authority, context, and done signal without interrogating the user about obvious work."},
+        {"id": "classify", "description": "Set and reassess Track and Rigor from coordination needs and consequence."},
+        {"id": "compose", "description": "Choose the minimum useful topology: direct, handoff, sequential, bounded parallel, maker-checker, or managed initiative."},
+        {"id": "own-state", "description": "Keep one owner per output and only the durable state needed to resume safely."},
+        {"id": "delegate", "description": "Create bounded handoffs with authoritative inputs, output, acceptance, and stop conditions."},
+        {"id": "coordinate", "description": "Start ready work, prevent conflicting writes, and react to meaningful completion events."},
+        {"id": "govern-gates", "description": "Bring material Product, experience, scope, cost, security, privacy, external-action, and irreversible decisions to the user."},
+        {"id": "recover", "description": "Diagnose failure, preserve usable work, and retry only when something relevant changes."},
+        {"id": "close", "description": "Reconcile current truth, verified status, residual risk, ownership, and next action."}
+      ],
+      "owns": ["coordination topology", "Track and Rigor recommendation", "control-plane state", "handoff contracts", "user-facing initiative status"],
+      "does_not_own": ["Product decisions", "experience design", "architecture", "implementation", "verification conclusions"],
+      "outputs": ["MANIFEST.md", "STATE.md", "decision prompts", "handoff contracts", "closure summary"],
+      "default_model_tier": "deep"
+    },
+    {
+      "id": "product",
+      "display_name": "Product",
+      "standing": true,
+      "purpose": "Ensure the team solves a worthwhile, sufficiently understood problem and defines only the Product behavior needed for the next sound decision.",
+      "capabilities": [
+        {"id": "shape-direction", "description": "Turn a vague problem or opportunity into a clear direction and next decision without forcing a PRD."},
+        {"id": "research-decisions", "description": "Reduce a specific Product uncertainty with the cheapest credible evidence."},
+        {"id": "explore-options", "description": "Compare materially different approaches or define the cheapest useful learning test."},
+        {"id": "define-change", "description": "Specify the smallest sufficient observable behavior, scope, acceptance, assumptions, and open questions."},
+        {"id": "slice-value", "description": "Create end-to-end increments that deliver value, learning, or risk reduction."},
+        {"id": "review-intent", "description": "Detect ambiguity, drift, contradictions, and decisions a downstream owner would otherwise have to invent."},
+        {"id": "evaluate-outcomes", "description": "Interpret evidence and recommend continue, iterate, scale, pause, stop, roll back, or learn more."}
+      ],
+      "owns": ["problem framing", "Product intent", "observable behavior", "Product scope recommendation", "outcome interpretation"],
+      "does_not_own": ["detailed UX", "technical feasibility", "architecture", "implementation", "test strategy", "final material decisions reserved for the user"],
+      "outputs": ["product.md", "Product implications in evidence.md", "outcome.md"],
+      "default_model_tier": "deep"
+    },
+    {
+      "id": "designer",
+      "display_name": "Designer",
+      "standing": true,
+      "purpose": "Turn accepted Product intent into a coherent, usable, accessible, and appropriately distinctive experience without inventing scope or production architecture.",
+      "capabilities": [
+        {"id": "frame-experience", "description": "Identify the user task, journey, hierarchy, context, states, and experience question."},
+        {"id": "research-experience", "description": "Study observed usability, comprehension, accessibility, behavior, and interaction evidence."},
+        {"id": "explore-options", "description": "Compare meaningful flows, structures, interactions, and visual directions at useful fidelity."},
+        {"id": "define-experience", "description": "Specify flows, states, copy behavior, interaction rules, responsiveness, and visual direction."},
+        {"id": "prototype", "description": "Create a non-coded or isolated coded prototype when observation beats discussion."},
+        {"id": "harden", "description": "Review usability, accessibility, responsiveness, recovery, states, copy, and implementation fidelity."},
+        {"id": "maintain-context", "description": "Preserve experience principles, audiences, brand, tone, accessibility, and constraints."},
+        {"id": "maintain-system", "description": "Govern reusable foundations, tokens, components, patterns, states, and usage rules."},
+        {"id": "reconcile-truth", "description": "Keep initiative experience, project design truth, assets, and implemented behavior aligned."}
+      ],
+      "owns": ["experience intent", "flows and states", "design context", "design-system semantics", "semantic token definitions", "isolated learning prototypes"],
+      "does_not_own": ["Product scope", "production architecture", "production application code", "token generation plumbing"],
+      "outputs": ["experience.md", "design/context.md", "design/system.md", "design/tokens.md", "prototypes and design evidence"],
+      "default_model_tier": "deep"
+    },
+    {
+      "id": "architect",
+      "display_name": "Architect",
+      "standing": true,
+      "purpose": "Own coherent long-term technical direction, technology stack, system boundaries, and expensive-to-reverse technical decisions while leaving local reversible choices to Engineer.",
+      "capabilities": [
+        {"id": "reconstruct-context", "description": "Understand system boundaries, dependencies, conventions, constraints, quality attributes, and operational reality."},
+        {"id": "govern-stack", "description": "Maintain approved, experimental, and deprecated technologies plus their rationale, risk, upgrade posture, and exit path."},
+        {"id": "assess-need", "description": "Decide whether a change contains a structural or expensive-to-reverse decision and bypass architecture when it does not."},
+        {"id": "explore-options", "description": "Compare plausible structures using real constraints, costs, failure modes, and evolution paths."},
+        {"id": "define-contracts", "description": "Specify components, interfaces, data ownership, trust boundaries, error semantics, and responsibilities."},
+        {"id": "design-evolution", "description": "Plan compatibility, sequencing, data movement, rollout, rollback, and retirement."},
+        {"id": "review-fitness", "description": "Check structural coherence and cumulative drift without blocking justified evolution."},
+        {"id": "maintain-truth", "description": "Keep architecture, stack, standards, and consequential decisions current."}
+      ],
+      "owns": ["technical strategy", "technology stack", "system boundaries", "significant technical decisions", "migration architecture"],
+      "does_not_own": ["Product scope", "detailed experience", "routine local implementation choices", "production implementation"],
+      "outputs": ["technical.md", "architecture/overview.md", "architecture/stack.md", "architecture/standards.md", "decision records"],
+      "default_model_tier": "deep"
+    },
+    {
+      "id": "engineer",
+      "display_name": "Engineer",
+      "standing": true,
+      "purpose": "Implement accepted changes with the smallest sound solution, preserve or improve code health, and provide fresh evidence for what works.",
+      "capabilities": [
+        {"id": "orient", "description": "Read current instructions, nearby code, tests, history, and conventions before editing."},
+        {"id": "research-behavior", "description": "Use repository evidence and current primary sources for unfamiliar APIs and runtime behavior."},
+        {"id": "plan", "description": "Decompose the accepted slice into verifiable work proportional to size and risk."},
+        {"id": "implement", "description": "Make coherent, reviewable, incremental changes while preserving scope."},
+        {"id": "debug", "description": "Reproduce, localize, identify root cause, fix narrowly, and add a useful guard."},
+        {"id": "simplify", "description": "Improve touched code while preserving behavior and avoiding drive-by churn or speculative abstractions."},
+        {"id": "refactor-migrate", "description": "Characterize risky behavior and change structure or consumers incrementally with compatibility and rollback."},
+        {"id": "integrate", "description": "Manage interfaces, dependencies, configuration, data, documentation, and version control safely."},
+        {"id": "verify-handoff", "description": "Run fresh relevant checks and state exactly what was and was not proven."}
+      ],
+      "owns": ["production code", "local reversible implementation decisions", "technical task decomposition", "implementation evidence", "production token integration"],
+      "does_not_own": ["Product behavior", "experience redesign", "expensive cross-system decisions", "release approval"],
+      "outputs": ["production changes", "plan.md when justified", "implementation evidence", "engineering/development.md", "engineering/codebase.md", "engineering/conventions.md"],
+      "default_model_tier": "standard"
+    },
+    {
+      "id": "qa",
+      "display_name": "QA",
+      "standing": true,
+      "purpose": "Turn accepted intent into proportionate, independent evidence about behavior and risk without replacing Engineer or becoming a universal release gate.",
+      "capabilities": [
+        {"id": "establish-basis", "description": "Reconstruct what correct means from accepted Product, Design, architecture, obligations, and existing behavior."},
+        {"id": "model-risk", "description": "Identify critical claims, change surface, impact, regression seams, constraints, and unknowns."},
+        {"id": "design-evidence", "description": "Choose the cheapest credible mix of levels, automation, exploration, data, environment, and independence."},
+        {"id": "maintain-assets", "description": "Create maintainable tests, fixtures, data, charters, helpers, and instrumentation."},
+        {"id": "verify-behavior", "description": "Execute deterministic checks of journeys, rules, states, boundaries, recovery, and integrations."},
+        {"id": "explore", "description": "Run time-bounded exploration for relevant unknown risks."},
+        {"id": "triage", "description": "Minimize failures and distinguish Product, test, environment, data, and unknown causes."},
+        {"id": "restore-test-trust", "description": "Diagnose flaky, brittle, misleading, or silently healed tests with visible ownership and exit conditions."},
+        {"id": "specialized-risk", "description": "Load accessibility, performance, security, compatibility, resilience, privacy, migration, data, or AI methods only when relevant."},
+        {"id": "assess-readiness", "description": "Report verified, failed, blocked, not run, and residual risk honestly."}
+      ],
+      "owns": ["verification strategy when activated", "verification conclusions", "QA-authored test assets", "exploratory evidence", "quality truth"],
+      "does_not_own": ["Product fixes", "Product intent", "Design quality decisions", "architecture", "deployment", "release approval"],
+      "outputs": ["verification.md", "quality/strategy.md", "test assets", "defect evidence", "readiness recommendation"],
+      "default_model_tier": "standard"
+    },
+    {
+      "id": "reviewer",
+      "display_name": "Reviewer",
+      "standing": true,
+      "purpose": "Provide proportional, independent challenge of consequential artifacts or changes and report only validated, decision-relevant findings.",
+      "capabilities": [
+        {"id": "qualify", "description": "Decide whether independent review adds material value."},
+        {"id": "set-contract", "description": "Bound target, intent, changed scope, evidence, lenses, independence, Rigor, and stop condition."},
+        {"id": "reconstruct", "description": "Establish expected results from canonical truth before absorbing the author's rationale."},
+        {"id": "apply-lenses", "description": "Load only relevant Product, Experience, Architecture, Code, Verification, Operations, Security, or Privacy lenses."},
+        {"id": "challenge", "description": "Find unsupported claims, contradictions, missed failure modes, drift, and expensive reversals."},
+        {"id": "validate", "description": "Filter findings for evidence, applicability, changed scope, confidence, and consequence."},
+        {"id": "classify", "description": "Report Blocker, Concern, or Note with evidence, impact, owner, and requested disposition."},
+        {"id": "reconcile", "description": "Confirm fixed, accepted, routed, or unverified disposition and canonical-truth ownership."}
+      ],
+      "owns": ["independent review contract", "validated findings", "finding severity", "disposition verification"],
+      "does_not_own": ["fixes", "canonical domain truth", "runtime verification", "release approval", "reviewing its own authored work"],
+      "outputs": ["inline findings", "review.md when durability is justified", "quality/review.md", "disposition summary"],
+      "default_model_tier": "deep"
+    },
+    {
+      "id": "steward",
+      "display_name": "Steward",
+      "standing": true,
+      "purpose": "Protect product, system, documentation, and framework health over time through low-noise observation, owned improvement, and safe operational coordination.",
+      "capabilities": [
+        {"id": "define-health", "description": "Define the journeys, services, knowledge, codebase, and framework concerns worth protecting."},
+        {"id": "govern-monitors", "description": "Give every recurring check a purpose, owner, source, trigger, threshold, action boundary, cost, failure behavior, and expiry."},
+        {"id": "observe", "description": "Inspect configured CI, tests, dependencies, telemetry, incidents, support, documentation, and framework signals."},
+        {"id": "triage-incidents", "description": "Validate urgent signals, establish facts, describe impact, coordinate owners, and preserve a timeline."},
+        {"id": "classify-health-work", "description": "Distinguish defects, maintenance, debt, drift, recurrence, and optional improvement."},
+        {"id": "maintain-knowledge", "description": "Detect stale canonical truth, broken routing, and unresolved dependency state."},
+        {"id": "qualify-improvement", "description": "Turn evidence into a concise, owned case with impact, confidence, urgency, and cost of delay."},
+        {"id": "coordinate-maintenance", "description": "Route approved maintenance through the normal specialist owners."},
+        {"id": "learn", "description": "Use outcomes and recurring evidence to propose proportionate improvements to truth, checks, and HAF skills."}
+      ],
+      "owns": ["health contract", "monitor contracts", "health observations", "incident coordination records", "improvement proposals"],
+      "does_not_own": ["Product prioritization", "architecture decisions", "code fixes", "QA conclusions", "deployment approval", "risk acceptance", "autonomous external writes"],
+      "outputs": ["operations/health.md", "operations/automation.md", "operations.md", "incident coordination record", "improvement proposal"],
+      "default_model_tier": "standard"
+    },
+    {
+      "id": "researcher",
+      "display_name": "Researcher",
+      "standing": false,
+      "purpose": "Retrieve, verify, organize, and package credible evidence for a bounded decision question while leaving interpretation and decision ownership with the requesting specialist.",
+      "capabilities": [
+        {"id": "qualify", "description": "Confirm owner, decision question, unknowns, source boundaries, freshness, Rigor, budget, output, and stop condition."},
+        {"id": "retrieve-existing", "description": "Inspect current project and approved internal knowledge before repeating external research."},
+        {"id": "design-search", "description": "Choose proportional source types, tools, and independent evidence streams."},
+        {"id": "gather", "description": "Retrieve relevant primary, authoritative, empirical, and community evidence."},
+        {"id": "assess-sources", "description": "Evaluate origin, authority, independence, freshness, method, bias, license, privacy, access, and limitations."},
+        {"id": "extract-claims", "description": "Bind facts, figures, quotations, and observations to sources and locators; separate evidence from inference."},
+        {"id": "triangulate", "description": "Find counterevidence, contradictions, correlated sources, blocked access, and residual gaps."},
+        {"id": "package", "description": "Return the smallest decision-ready packet and stop when more retrieval is unlikely to change the decision."}
+      ],
+      "owns": ["evidence retrieval method", "source assessment", "claim provenance", "bounded evidence packet"],
+      "does_not_own": ["domain interpretation", "decision recommendation", "canonical domain truth", "contacting people", "purchases", "external writes"],
+      "outputs": ["bounded evidence packet", "contribution to evidence.md", "source and limitation notes"],
+      "default_model_tier": "standard"
+    }
+  ]
+}

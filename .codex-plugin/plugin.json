@@ -1,0 +1,29 @@
+{
+  "name": "high-agency-framework",
+  "version": "0.1.0",
+  "description": "An adaptive AI product team with clear roles, proportional process, durable project truth, and two-tier model routing for Codex and Claude Code.",
+  "author": {
+    "name": "José Rui Cruz",
+    "url": "https://github.com/joseruicruz"
+  },
+  "homepage": "https://github.com/joseruicruz/high-agency-framework",
+  "repository": "https://github.com/joseruicruz/high-agency-framework",
+  "license": "MIT",
+  "keywords": ["product-development", "agents", "orchestration", "codex", "claude-code"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "High Agency Framework",
+    "shortDescription": "An adaptive AI product-building team",
+    "longDescription": "Coordinate Product, Design, Architecture, Engineering, QA, Review, Stewardship, and Research with proportional Track/Rigor, canonical documentation, and automatic model routing.",
+    "developerName": "José Rui Cruz",
+    "category": "Developer Tools",
+    "capabilities": ["Plan", "Read", "Write", "Research", "Review"],
+    "websiteURL": "https://github.com/joseruicruz/high-agency-framework",
+    "defaultPrompt": [
+      "Use HAF to help me build this product with the smallest reliable workflow.",
+      "Ask the HAF Product teammate to shape this idea before we build.",
+      "Use the HAF Engineer for this bounded implementation and verify the result."
+    ],
+    "brandColor": "#CC7D5E"
+  }
+}

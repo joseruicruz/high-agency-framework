@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Architect"
+  short_description: "Guide consequential technical decisions"
+  default_prompt: "Use $haf-architect to assess this technical direction."

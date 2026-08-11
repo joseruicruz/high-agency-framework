@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF QA"
+  short_description: "Build proportionate confidence in behavior"
+  default_prompt: "Use $haf-qa to design the necessary evidence."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Product"
+  short_description: "Frame problems and define Product intent"
+  default_prompt: "Use $haf-product to shape this Product decision."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Evidence"
+  short_description: "Resolve genuine uncertainty with evidence"
+  default_prompt: "Use $haf-evidence to find the cheapest discriminating check."

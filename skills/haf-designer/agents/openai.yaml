@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Designer"
+  short_description: "Define coherent, accessible product experiences"
+  default_prompt: "Use $haf-designer to shape this experience."

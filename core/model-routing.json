@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy": "The Orchestrator selects the tier. Never ask the user to choose a model unless availability, cost, or policy prevents the recommended route.",
+  "tiers": {
+    "standard": {
+      "use_for": ["implementation", "bounded verification", "evidence retrieval", "maintenance observation", "well-specified execution"],
+      "codex": {"model": "gpt-5.6-terra", "reasoning_effort": "medium"},
+      "claude": {"model": "sonnet", "effort": "medium"}
+    },
+    "deep": {
+      "use_for": ["problem framing", "Product judgment", "experience synthesis", "architecture", "consequential review", "ambiguous or difficult-to-reverse decisions"],
+      "codex": {"model": "gpt-5.6-sol", "reasoning_effort": "high"},
+      "claude": {"model": "opus", "effort": "high"}
+    }
+  },
+  "role_defaults": {
+    "orchestrator": "deep",
+    "product": "deep",
+    "designer": "deep",
+    "architect": "deep",
+    "engineer": "standard",
+    "qa": "standard",
+    "reviewer": "deep",
+    "steward": "standard",
+    "researcher": "standard"
+  },
+  "escalate_standard_work_to_deep_when": [
+    "the task contains unresolved Product, Design, or Architecture judgment",
+    "several plausible explanations survive the cheapest discriminating checks",
+    "the decision is security-, privacy-, data-, migration-, or money-critical",
+    "a failure is contested, cross-system, recurrent, or expensive to reverse",
+    "independent review finds a consequential contradiction",
+    "the user explicitly asks for deep analysis"
+  ],
+  "deescalate_when": [
+    "accepted intent and constraints make execution mechanical",
+    "a deep teammate has resolved the decision and handed off a bounded implementation contract",
+    "remaining work is retrieval, verification, or routine maintenance"
+  ],
+  "forbidden_tiers": ["haiku", "luna", "low-cost third tier"],
+  "adapter_note": "Claude agent files can carry a default model alias and accept per-invocation overrides. Codex role files omit a fixed model so the Orchestrator can pass the selected model explicitly at spawn time."
+}

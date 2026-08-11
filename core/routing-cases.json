@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "button-copy", "request": "Change the accepted label on one existing button", "track": "micro", "rigor": "light", "roles": ["engineer"], "model_tier": "standard", "artifacts": []},
+    {"id": "new-prototype", "request": "Explore and prototype a new product concept", "track": "standard", "rigor": "light", "roles": ["product", "designer", "engineer"], "model_tier": "mixed", "artifacts": ["product.md", "experience.md", "plan.md", "outcome.md"]},
+    {"id": "production-feature", "request": "Build a meaningful production feature with accepted intent", "track": "initiative", "rigor": "standard", "roles": ["product", "designer", "engineer", "qa"], "model_tier": "mixed", "artifacts": ["MANIFEST.md", "STATE.md", "product.md", "experience.md", "plan.md", "verification.md", "outcome.md"]},
+    {"id": "production-migration", "request": "Migrate a production data path with compatibility and rollback needs", "track": "initiative", "rigor": "high", "roles": ["architect", "engineer", "qa", "reviewer"], "model_tier": "mixed", "artifacts": ["MANIFEST.md", "STATE.md", "technical.md", "plan.md", "verification.md", "review.md", "operations.md", "outcome.md"]},
+    {"id": "prototype-to-production", "request": "Turn a validated prototype into a production product", "track": "initiative", "rigor": "standard", "roles": ["product", "designer", "architect", "engineer", "qa", "steward"], "model_tier": "mixed", "artifacts": ["MANIFEST.md", "STATE.md", "product.md", "evidence.md", "experience.md", "technical.md", "plan.md", "verification.md", "operations.md", "outcome.md"]},
+    {"id": "bounded-bug", "request": "Fix a reproducible local bug", "track": "micro", "rigor": "standard", "roles": ["engineer"], "model_tier": "standard", "artifacts": []},
+    {"id": "health-review", "request": "Review recurring CI failures and stale documentation", "track": "standard", "rigor": "standard", "roles": ["steward", "engineer"], "model_tier": "standard", "artifacts": ["operations.md"]}
+  ]
+}
