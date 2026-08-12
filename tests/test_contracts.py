@@ -71,6 +71,48 @@ class ContractTests(unittest.TestCase):
             self.assertIn(f"name: haf-{role}", claude_text)
             self.assertIn("plain language", claude_text.lower())
 
+    def test_systematic_debugging_is_a_selective_engineering_method(self):
+        skill = ROOT / "skills/haf-systematic-debugging/SKILL.md"
+        interface = ROOT / "skills/haf-systematic-debugging/agents/openai.yaml"
+        self.assertTrue(skill.is_file(), skill)
+        self.assertTrue(interface.is_file(), interface)
+
+        text = skill.read_text().lower()
+        frontmatter = skill.read_text().split("---", 2)[1]
+        self.assertRegex(frontmatter, r"(?m)^name: haf-systematic-debugging$")
+        self.assertIn("use when", frontmatter.lower())
+        for phrase in (
+            "failure boundary",
+            "falsifiable hypothesis",
+            "containment",
+            "failed fixes",
+            "regression",
+        ):
+            self.assertIn(phrase, text)
+
+        engineer = (ROOT / "skills/haf-engineer/SKILL.md").read_text()
+        self.assertIn("haf-systematic-debugging", engineer)
+        self.assertIn("$haf-systematic-debugging", interface.read_text())
+
+    def test_debugging_cases_cover_positive_and_negative_activation(self):
+        cases = json.loads((ROOT / "core/debugging-cases.json").read_text())["cases"]
+        by_id = {case["id"]: case for case in cases}
+        self.assertFalse(by_id["bounded-evidenced-defect"]["activate_systematic_debugging"])
+        self.assertEqual(by_id["bounded-evidenced-defect"]["next"], "normal-engineer-workflow")
+        self.assertTrue(by_id["parallel-ci-flake"]["activate_systematic_debugging"])
+        self.assertEqual(by_id["parallel-ci-flake"]["owner"], "engineer")
+        self.assertTrue(by_id["moving-corruption-symptom"]["activate_systematic_debugging"])
+        self.assertEqual(by_id["moving-corruption-symptom"]["owner"], "architect")
+
+    def test_release_manifests_are_version_aligned(self):
+        expected = "0.1.1"
+        codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
+        claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+        marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        self.assertEqual(codex["version"], expected)
+        self.assertEqual(claude["version"], expected)
+        self.assertEqual(marketplace["plugins"][0]["version"], expected)
+
     def test_shared_communication_contract_is_pm_friendly(self):
         text = (ROOT / "core/contracts/communication.md").read_text().lower()
         for phrase in (

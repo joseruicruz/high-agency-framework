@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "bounded-evidenced-defect",
+      "request": "A unit test reproduces a crash and repository evidence confirms one renamed configuration key caused it",
+      "activate_systematic_debugging": false,
+      "owner": "engineer",
+      "next": "normal-engineer-workflow"
+    },
+    {
+      "id": "parallel-ci-flake",
+      "request": "An integration test fails only on parallel CI runners and several timing or shared-state causes remain plausible",
+      "activate_systematic_debugging": true,
+      "owner": "engineer",
+      "next": "failure-boundary-and-discriminating-experiment"
+    },
+    {
+      "id": "moving-corruption-symptom",
+      "request": "Two local fixes for intermittent data corruption moved the symptom across components",
+      "activate_systematic_debugging": true,
+      "owner": "architect",
+      "next": "stop-local-patching-and-reconstruct-boundaries"
+    }
+  ]
+}

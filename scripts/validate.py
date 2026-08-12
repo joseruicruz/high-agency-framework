@@ -65,6 +65,14 @@ def validate(root):
         if re.search(rf'"model"\s*:\s*"[^"]*{model}', routing_text):
             errors.append(f"forbidden model selected: {model}")
 
+    debugging_cases = _json(root / "core/debugging-cases.json", errors)
+    activations = {
+        case.get("activate_systematic_debugging")
+        for case in debugging_cases.get("cases", [])
+    }
+    if activations != {False, True}:
+        errors.append("debugging cases must cover positive and negative activation")
+
     for role in ROLE_IDS:
         skill_name = "haf" if role == "orchestrator" else f"haf-{role}"
         skill_path = root / "skills" / skill_name / "SKILL.md"
@@ -101,6 +109,17 @@ def validate(root):
                 errors.append(f"{claude_agent}: wrong agent name")
             if metadata.get("model") not in {"opus", "sonnet"}:
                 errors.append(f"{claude_agent}: model must be opus or sonnet")
+
+    for skill_path in sorted((root / "skills").glob("*/SKILL.md")):
+        metadata = _frontmatter(skill_path, errors)
+        expected_name = skill_path.parent.name
+        if metadata.get("name") != expected_name:
+            errors.append(f"{skill_path}: skill name must match its directory")
+        if len(metadata.get("description", "")) < 20:
+            errors.append(f"{skill_path}: description too short")
+        extra = set(metadata) - {"name", "description"}
+        if extra:
+            errors.append(f"{skill_path}: unsupported frontmatter keys {sorted(extra)}")
 
     for required in (
         "core/contracts/communication.md",

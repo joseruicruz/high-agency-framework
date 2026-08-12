@@ -157,6 +157,8 @@ HAF deliberately does not provide:
 - automatic skill mutation from one bad outcome;
 - duplicate Claude and Codex frameworks maintained by hand.
 
+For uncertain, intermittent, recurrent, cross-system, consequential, or repeatedly misdiagnosed failures, HAF includes a selectively triggered `haf-systematic-debugging` method. Bounded defects with an evidenced cause stay in the normal Engineer workflow.
+
 ## Extending the team
 
 Add or change a role through the canonical registry, role skill, both adapters, routing cases, and contract tests. The Orchestrator reads the registry instead of hard-coding every future teammate. See [extending HAF](docs/extending.md).
@@ -167,7 +169,7 @@ HAF uses original role and capability packages. It selectively adapts public met
 
 ## Status
 
-Version `0.1.0` is the first installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
+Version `0.1.1` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
 
 ## License
 

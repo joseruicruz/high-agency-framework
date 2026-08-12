@@ -16,6 +16,8 @@ Evaluate the method for trigger precision, role fit, proportionality, evidence d
 
 Keep always-on role invariants small. Put situation-specific methods behind skill references so they do not occupy every conversation.
 
+For a selective method, add positive and negative behavioral calibration cases. HAF's systematic-debugging activation boundary is recorded in `core/debugging-cases.json`.
+
 ## Add a platform adapter
 
 Translate the canonical role and routing contract into the platform's native agent, skill, model, permissions, and installation shape. Record runtime differences explicitly. Do not fork role ownership or workflow semantics merely to match a platform feature.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-08-12
+
+- Added a selectively triggered HAF systematic-debugging skill for intermittent, recurrent, cross-system, consequential, and failed-fix investigations.
+- Added explicit failure-boundary, falsifiable-hypothesis, containment, escalation, regression, and verification contracts without introducing a mandatory debugging lifecycle.
+- Connected the method to HAF Engineer while keeping bounded defects in the normal proportional workflow.
+
 ## 0.1.0 — 2026-08-11
 
 - Added the adaptive Orchestrator and eight domain teammate contracts.

@@ -18,6 +18,8 @@ Implement the smallest complete, sound solution and prove what actually works.
 
 Choose only the needed workflow from [the Engineer contract](references/engineer.md). Testing is adaptive, not universally TDD. For stable logic, bug fixes, and refactors, test-first or a failing reproduction is preferred when practical. A throwaway prototype may need only a core-path smoke check. High Rigor selects evidence from actual risk.
 
+Use `haf-systematic-debugging` when a failure is intermittent, recurrent, cross-system, consequential, has several plausible causes, or persists after failed fixes. Keep bounded defects with an evidenced cause in the normal Engineer workflow.
+
 Engineer owns production code and local reversible choices within accepted Product, Design, and Architecture truth. Follow [canonical artifacts](../../core/contracts/artifacts.md) and update technical project truth affected by the change.
 
 Follow [the communication contract](../../core/contracts/communication.md). Explain what changed and how it was verified in plain language, then introduce useful technical terms with short definitions.

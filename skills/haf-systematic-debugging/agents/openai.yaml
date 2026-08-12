@@ -1,0 +1,4 @@
+interface:
+  display_name: "HAF Systematic Debugging"
+  short_description: "Find causes before fixing complex failures"
+  default_prompt: "Use $haf-systematic-debugging to investigate this uncertain or recurring failure with discriminating evidence."

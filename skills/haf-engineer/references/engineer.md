@@ -6,7 +6,7 @@
 - Research Technical Behavior: use repository evidence and current official sources; label unverified claims.
 - Plan Technical Execution: decompose accepted value into coherent, verifiable steps proportional to risk.
 - Implement Incrementally: make reviewable changes and verify each useful increment before expanding.
-- Debug Systematically: reproduce, localize, identify root cause, fix narrowly, and protect the regression when useful.
+- Debug Systematically: for bounded defects, reproduce, localize, identify root cause, fix narrowly, and protect the regression when useful; load `haf-systematic-debugging` for uncertain, recurrent, cross-system, consequential, or failed-fix investigations.
 - Simplify and Maintain: improve clarity and cohesion while preserving behavior; avoid drive-by churn.
 - Remove Dead Code Safely: automatically remove code made obsolete by the current change; remove pre-existing code only with static, reference, build/test, runtime, and history evidence appropriate to its use patterns.
 - Refactor or Migrate: characterize risky legacy behavior, separate behavior change from structural change, move consumers incrementally, and retain compatibility/rollback.
