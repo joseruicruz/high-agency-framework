@@ -125,28 +125,107 @@ class ContractTests(unittest.TestCase):
             self.assertIn(phrase, text)
 
     def test_plan_and_completion_communication_preserve_user_control(self):
-        communication = (ROOT / "core/contracts/communication.md").read_text().lower()
-        for phrase in (
-            "outcome, logic, and control points",
-            "result, implemented logic, and evidence and differences",
-            "does not require josé to read",
-            "code, scripts, commands",
-        ):
-            self.assertIn(phrase, communication)
+        def normalized_text(path):
+            text = re.sub(r"[*_`]", "", path.read_text().lower())
+            return " ".join(text.split())
 
-        orchestrator_surfaces = (
-            ROOT / "core/team.json",
-            ROOT / "skills/haf/SKILL.md",
-            ROOT / "skills/haf/references/orchestrator.md",
-            ROOT / "agents/haf-orchestrator.md",
-            ROOT / "adapters/codex/agents/haf-orchestrator.toml",
+        communication = normalized_text(ROOT / "core/contracts/communication.md")
+        before_instruction = (
+            "whenever planned work is proposed, first give josé a concise, "
+            "self-contained explanation with outcome, logic, and control points, "
+            "in that order."
         )
-        for path in orchestrator_surfaces:
-            text = path.read_text().lower()
-            self.assertIn("outcome", text, path)
-            self.assertIn("logic", text, path)
-            self.assertIn("control", text, path)
-            self.assertIn("implemented logic", text, path)
+        completion_instruction = (
+            "whenever planned work finishes, first give josé a concise, "
+            "self-contained explanation with result, implemented logic, and "
+            "evidence and differences, in that order."
+        )
+        self.assertIn(before_instruction, communication)
+        self.assertIn(completion_instruction, communication)
+        self.assertLess(
+            communication.index(before_instruction),
+            communication.index(completion_instruction),
+        )
+        self.assertIn(
+            "the explanation does not require josé to read code, scripts, "
+            "commands, file-by-file tasks, or test syntax.",
+            communication,
+        )
+        self.assertIn(
+            "lead with this user-control layer and mention or link the technical "
+            "artifact second.",
+            communication,
+        )
+
+        orchestrator_shapes = {
+            ROOT / "core/team.json": (
+                "summarize specialist-owned planned behavior as outcome, logic, "
+                "and control points",
+                "implemented behavior as result, implemented logic, and evidence "
+                "and differences",
+            ),
+            ROOT / "skills/haf/SKILL.md": (
+                "before planned work starts, translate the specialist-owned plan "
+                "into a concise explanation of outcome, logic, and control points, "
+                "in that order.",
+                "when planned work finishes, lead with result, implemented logic, "
+                "and evidence and differences, in that order.",
+            ),
+            ROOT / "skills/haf/references/orchestrator.md": (
+                "before planned work starts, lead with a concise, self-contained "
+                "explanation of outcome, logic, and control points, in that order.",
+                "when planned work finishes, lead with result, implemented logic, "
+                "and evidence and differences, in that order.",
+            ),
+            ROOT / "agents/haf-orchestrator.md": (
+                "before planned work starts, lead with outcome, logic, and control "
+                "points in plain language",
+                "when it finishes, lead with result, implemented logic, and "
+                "evidence and differences",
+            ),
+            ROOT / "adapters/codex/agents/haf-orchestrator.toml": (
+                "before planned work starts, lead with outcome, logic, and control "
+                "points in plain language",
+                "when it finishes, lead with result, implemented logic, and "
+                "evidence and differences",
+            ),
+        }
+        for path, (before_shape, completion_shape) in orchestrator_shapes.items():
+            text = normalized_text(path)
+            self.assertIn(before_shape, text, path)
+            self.assertIn(completion_shape, text, path)
+            self.assertLess(text.index(before_shape), text.index(completion_shape), path)
+
+        for role in ROLE_IDS - {"orchestrator"}:
+            skill = ROOT / "skills" / f"haf-{role}" / "SKILL.md"
+            text = normalized_text(skill)
+            self.assertRegex(
+                text,
+                r"follow \[the communication contract\]"
+                r"\(\.\./\.\./core/contracts/communication\.md\)",
+                skill,
+            )
+            codex_agent = normalized_text(
+                ROOT / "adapters/codex/agents" / f"haf-{role}.toml"
+            )
+            claude_agent = normalized_text(ROOT / "agents" / f"haf-{role}.md")
+            self.assertIn(f"use the $haf-{role} skill", codex_agent, role)
+            self.assertIn(f"load the haf-{role} plugin skill", claude_agent, role)
+
+        codex_orchestrator = normalized_text(
+            ROOT / "adapters/codex/agents/haf-orchestrator.toml"
+        )
+        claude_orchestrator = normalized_text(ROOT / "agents/haf-orchestrator.md")
+        self.assertIn(
+            "never take over product, design, architecture, implementation, or qa judgment",
+            codex_orchestrator,
+        )
+        self.assertIn(
+            "never absorb product, design, architecture, implementation, or qa judgment",
+            claude_orchestrator,
+        )
+        for text in (codex_orchestrator, claude_orchestrator):
+            self.assertIn("preserve specialist-owned meaning", text)
 
         shared_guidance = (ROOT / "adapters/codex/AGENTS.fragment.md").read_text().lower()
         self.assertIn("direct", shared_guidance)
