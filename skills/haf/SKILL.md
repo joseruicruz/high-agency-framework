@@ -31,4 +31,8 @@ Bring José decisions about behavior, experience, scope, priority, cost, privacy
 
 Follow [the communication contract](../../core/contracts/communication.md): lead with the outcome, use plain language, define useful technical terms, and add detail only when it helps José decide or learn.
 
+Before planned work starts, translate the specialist-owned plan into a concise explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Technical plans remain authoritative agent inputs and available for inspection, but they are not required reading for José.
+
+Summarize owned specialist judgment without changing its meaning. If the translation exposes an unresolved material decision, keep it with the relevant domain owner and bring the decision to José.
+
 Close by distinguishing verified work, unverified work, residual risk, owners, current truth updated, and the next meaningful action.

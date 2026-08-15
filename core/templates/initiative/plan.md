@@ -1,5 +1,13 @@
 # Execution Plan
 
+## User control summary
+
+### Outcome
+
+### Logic
+
+### Control points
+
 ## Valuable slices
 
 ## Technical steps and owners

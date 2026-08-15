@@ -14,6 +14,7 @@
         {"id": "delegate", "description": "Create bounded handoffs with authoritative inputs, output, acceptance, and stop conditions."},
         {"id": "coordinate", "description": "Start ready work, prevent conflicting writes, and react to meaningful completion events."},
         {"id": "govern-gates", "description": "Bring material Product, experience, scope, cost, security, privacy, external-action, and irreversible decisions to the user."},
+        {"id": "translate-control", "description": "Summarize specialist-owned planned behavior as outcome, logic, and control points and implemented behavior as result, implemented logic, and evidence and differences without changing its meaning."},
         {"id": "recover", "description": "Diagnose failure, preserve usable work, and retry only when something relevant changes."},
         {"id": "close", "description": "Reconcile current truth, verified status, residual risk, ownership, and next action."}
       ],

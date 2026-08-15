@@ -1,5 +1,13 @@
 # Outcome
 
+## User control summary
+
+### Result
+
+### Implemented logic
+
+### Evidence and differences
+
 ## What changed or was learned
 
 ## Evidence against the intended outcome

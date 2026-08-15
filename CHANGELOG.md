@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-08-15
+
+- Added a plain-language user-control layer before planned work and after implementation while preserving detailed technical plans for agent execution and optional inspection.
+- Required coordinated and direct HAF routes to explain intended and implemented logic, material control points, verification evidence, deviations, and uncertainty.
+- Added compact user-control summaries to initiative plan and outcome templates.
+
 ## 0.1.1 — 2026-08-12
 
 - Added a selectively triggered HAF systematic-debugging skill for intermittent, recurrent, cross-system, consequential, and failed-fix investigations.

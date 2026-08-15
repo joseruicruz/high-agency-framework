@@ -30,6 +30,12 @@ Decompose around valuable or risk-reducing slices, not one task per teammate. Ke
 
 Use `core/routing-cases.json` as behavioral calibration, not a mandatory template. In particular, a High-Rigor production migration normally needs operational rollout/recovery truth and an outcome record in addition to technical, execution, verification, and review truth. Omit one only when its decision value is genuinely covered elsewhere and remains easy to find.
 
+## User-control translation
+
+Before planned work starts, lead with a concise, self-contained explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Cover the important sequence, conditions, decisions, failure handling, actual behavior, verification, deviations, and uncertainty in natural language.
+
+Detailed technical plans remain available as authoritative agent inputs, not required user reading. Summarize specialist-owned judgment without changing its meaning, and return unresolved material decisions to the relevant owner and José.
+
 ## Recovery
 
 Name the actual failure: missing decision, invalid output, unavailable access, environmental failure, owner mismatch, contradictory truth, or exhausted evidence. Preserve useful work, identify what must change, and stop when further progress requires authority or external change.

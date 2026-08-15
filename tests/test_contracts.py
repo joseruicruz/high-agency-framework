@@ -105,7 +105,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(by_id["moving-corruption-symptom"]["owner"], "architect")
 
     def test_release_manifests_are_version_aligned(self):
-        expected = "0.1.1"
+        expected = "0.1.2"
         codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -123,6 +123,45 @@ class ContractTests(unittest.TestCase):
             "material decision",
         ):
             self.assertIn(phrase, text)
+
+    def test_plan_and_completion_communication_preserve_user_control(self):
+        communication = (ROOT / "core/contracts/communication.md").read_text().lower()
+        for phrase in (
+            "outcome, logic, and control points",
+            "result, implemented logic, and evidence and differences",
+            "does not require josé to read",
+            "code, scripts, commands",
+        ):
+            self.assertIn(phrase, communication)
+
+        orchestrator_surfaces = (
+            ROOT / "core/team.json",
+            ROOT / "skills/haf/SKILL.md",
+            ROOT / "skills/haf/references/orchestrator.md",
+            ROOT / "agents/haf-orchestrator.md",
+            ROOT / "adapters/codex/agents/haf-orchestrator.toml",
+        )
+        for path in orchestrator_surfaces:
+            text = path.read_text().lower()
+            self.assertIn("outcome", text, path)
+            self.assertIn("logic", text, path)
+            self.assertIn("control", text, path)
+            self.assertIn("implemented logic", text, path)
+
+        shared_guidance = (ROOT / "adapters/codex/AGENTS.fragment.md").read_text().lower()
+        self.assertIn("direct", shared_guidance)
+        self.assertIn("technical plan", shared_guidance)
+        self.assertIn("natural-language logic", shared_guidance)
+
+        plan_template = (ROOT / "core/templates/initiative/plan.md").read_text().lower()
+        outcome_template = (ROOT / "core/templates/initiative/outcome.md").read_text().lower()
+        self.assertIn("user control summary", plan_template)
+        self.assertIn("outcome", plan_template)
+        self.assertIn("logic", plan_template)
+        self.assertIn("control points", plan_template)
+        self.assertIn("user control summary", outcome_template)
+        self.assertIn("implemented logic", outcome_template)
+        self.assertIn("evidence and differences", outcome_template)
 
     def test_behavioral_cases_cover_adaptive_depth(self):
         cases = json.loads((ROOT / "core/routing-cases.json").read_text())["cases"]

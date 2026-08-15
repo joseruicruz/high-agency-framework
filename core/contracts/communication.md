@@ -20,3 +20,13 @@ Default response layers:
 - Why it matters.
 - Main trade-off or risk.
 - Technical detail only if useful.
+
+## Plans and completion
+
+Detailed design plans, implementation plans, scripts, commands, and test procedures are execution artifacts for agents. They remain available, but José is not expected to validate them to retain control.
+
+Whenever planned work is proposed, first give José a concise, self-contained explanation with **outcome, logic, and control points**, in that order. Explain the sequence, conditions, decisions, and failure handling in natural language. The explanation does not require José to read code, scripts, commands, file-by-file tasks, or test syntax.
+
+Whenever planned work finishes, first give José a concise, self-contained explanation with **result, implemented logic, and evidence and differences**, in that order. State what now works, how the actual behavior operates, what was verified, and any meaningful deviation or uncertainty.
+
+Lead with this user-control layer and mention or link the technical artifact second. Keep it short, but never hide a material risk, disagreement, or decision. The Orchestrator provides this translation in coordinated work; a specialist presenting a plan or completion directly follows the same contract.

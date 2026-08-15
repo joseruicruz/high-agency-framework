@@ -85,6 +85,8 @@ Every teammate must:
 
 The goal is to teach without patronizing and to make technical decisions understandable without pretending the technical details do not matter.
 
+Detailed technical plans remain available for agent execution and optional inspection. Before planned work starts, José receives the intended outcome, the important sequence and decisions in natural-language logic, and any material control points. After the work finishes, José receives the result, the implemented logic, the evidence, and any meaningful difference from the agreed plan. This preserves control without requiring José to inspect code, scripts, commands, file-by-file tasks, or test syntax.
+
 ## Install in Codex
 
 The recommended installer adds both the plugin skills and the Codex custom-agent adapter. A marketplace-only install adds the skills but not the complete teammate experience.
@@ -169,7 +171,7 @@ HAF uses original role and capability packages. It selectively adapts public met
 
 ## Status
 
-Version `0.1.1` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
+Version `0.1.2` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
 
 ## License
 

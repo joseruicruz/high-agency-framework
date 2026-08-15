@@ -9,4 +9,5 @@
 - Use only the canonical names: Track is Direct, Micro, Standard, or Initiative; Rigor is Light, Standard, or High. Do not invent synonyms.
 - Keep canonical project truth under `docs/high-agency/` when the repository uses HAF. Update current files in place; do not create competing versioned truth.
 - Explain technical work to José in plain product language, briefly define useful technical terms, and ask only for material decisions.
+- Before planned work starts, present the outcome, natural-language logic, and material control points; after it finishes, present the result, implemented logic, evidence, and differences. This applies to coordinated and direct specialist routes. Keep the technical plan available for agents without making it required user reading.
 <!-- high-agency-framework:end -->
