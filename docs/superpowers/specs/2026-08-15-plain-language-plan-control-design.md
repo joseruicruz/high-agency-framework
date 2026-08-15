@@ -74,6 +74,10 @@ Three fresh Orchestrator responses were sampled against HAF 0.1.1 before changin
 
 The failure is therefore output shape and omission, not deliberate rule-breaking. The remedy is a positive required recipe with named fields, reinforced in the templates and adapters, rather than a long prohibition list.
 
+## Post-change behavior evidence
+
+Five fresh candidate-contract samples were run after the change: two coordinated plan scenarios, one direct Engineer plan scenario, and two completion scenarios. All five preserved the required semantic order, did not require José to read technical artifacts, kept technical detail available for execution or optional inspection, and preserved specialist ownership. The headings need not be literal when the intended or implemented logic remains clear and follows the required order.
+
 ## Acceptance
 
 1. The canonical communication contract requires the before-work and after-work explanation shapes.
