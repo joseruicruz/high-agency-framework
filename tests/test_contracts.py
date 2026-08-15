@@ -157,13 +157,36 @@ class ContractTests(unittest.TestCase):
             communication,
         )
 
+        team = json.loads((ROOT / "core/team.json").read_text())
+        orchestrator = next(
+            role for role in team["roles"] if role["id"] == "orchestrator"
+        )
+        translate_control = next(
+            capability
+            for capability in orchestrator["capabilities"]
+            if capability["id"] == "translate-control"
+        )["description"].lower()
+        before_shape = "outcome, logic, and control points"
+        completion_shape = "result, implemented logic, and evidence and differences"
+        self.assertIn(before_shape, translate_control)
+        self.assertIn(completion_shape, translate_control)
+        self.assertLess(
+            translate_control.index(before_shape),
+            translate_control.index(completion_shape),
+        )
+        self.assertIn("without changing its meaning", translate_control)
+        self.assertSetEqual(
+            set(orchestrator["does_not_own"]),
+            {
+                "Product decisions",
+                "experience design",
+                "architecture",
+                "implementation",
+                "verification conclusions",
+            },
+        )
+
         orchestrator_shapes = {
-            ROOT / "core/team.json": (
-                "summarize specialist-owned planned behavior as outcome, logic, "
-                "and control points",
-                "implemented behavior as result, implemented logic, and evidence "
-                "and differences",
-            ),
             ROOT / "skills/haf/SKILL.md": (
                 "before planned work starts, translate the specialist-owned plan "
                 "into a concise explanation of outcome, logic, and control points, "
@@ -195,6 +218,29 @@ class ContractTests(unittest.TestCase):
             self.assertIn(before_shape, text, path)
             self.assertIn(completion_shape, text, path)
             self.assertLess(text.index(before_shape), text.index(completion_shape), path)
+
+        haf_skill = normalized_text(ROOT / "skills/haf/SKILL.md")
+        orchestrator_reference = normalized_text(
+            ROOT / "skills/haf/references/orchestrator.md"
+        )
+        self.assertIn(
+            "summarize owned specialist judgment without changing its meaning",
+            haf_skill,
+        )
+        self.assertIn("keep it with the relevant domain owner", haf_skill)
+        self.assertIn(
+            "never own product, design, architecture, implementation, or "
+            "verification judgment",
+            orchestrator_reference,
+        )
+        self.assertIn(
+            "summarize specialist-owned judgment without changing its meaning",
+            orchestrator_reference,
+        )
+        self.assertIn(
+            "return unresolved material decisions to the relevant owner and josé",
+            orchestrator_reference,
+        )
 
         for role in ROLE_IDS - {"orchestrator"}:
             skill = ROOT / "skills" / f"haf-{role}" / "SKILL.md"
