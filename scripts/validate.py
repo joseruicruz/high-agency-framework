@@ -135,9 +135,19 @@ def validate(root):
         if not (root / required).is_file():
             errors.append(f"missing required file: {required}")
 
-    runtime_roots = [root / "core", root / "skills", root / "agents", root / "adapters", root / "scripts"]
+    behavioral_runtime_roots = [root / "core", root / "skills", root / "agents", root / "adapters"]
+    path_safety_roots = [*behavioral_runtime_roots, root / "scripts"]
+    if (root / "docs/superpowers").exists():
+        errors.append("legacy docs/superpowers execution artifacts must not be distributed")
     current_home_prefix = str(Path.home().resolve()) + "/"
-    for runtime_root in runtime_roots:
+    for runtime_root in behavioral_runtime_roots:
+        for path in runtime_root.rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".json", ".toml", ".py", ".yaml"}:
+                text = path.read_text(errors="replace")
+                if "superpowers" in text.lower():
+                    errors.append(f"legacy Superpowers runtime requirement: {path}")
+
+    for runtime_root in path_safety_roots:
         for path in runtime_root.rglob("*"):
             if path.is_file() and path.suffix in {".md", ".json", ".toml", ".py", ".yaml"}:
                 text = path.read_text(errors="replace")

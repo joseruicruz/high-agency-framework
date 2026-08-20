@@ -43,6 +43,8 @@ Clean performs the preserve installation and also:
 - changes enabled third-party plugin entries to disabled;
 - preserves first-party OpenAI bundled/runtime plugins because they provide tools such as documents, browser, PDF, and spreadsheets rather than a competing product-development workflow.
 
+This deactivates every Superpowers source the Codex installer manages where HAF replaces it: standalone skills are quarantined and configured third-party plugin entries are disabled. It does not delete them, and the receipt restores the previous state.
+
 Quarantine is deliberate: “clean” means a HAF-only behavioral setup, not irreversible deletion.
 
 ## Restore
@@ -76,6 +78,8 @@ Inside Claude Code:
 ```
 
 The Claude plugin contains `agents/`, `skills/`, and `settings.json`. The settings select `haf-orchestrator` as the default plugin agent. Other teammates remain directly addressable by name or `@` mention.
+
+For a clean personal profile in Claude Code, use its installed-plugin and local-configuration settings to deactivate any Superpowers plugin or standalone source that HAF replaces; this repository does not assume an unsupported uninstall command. Then run `/reload-plugins` and start a new session so the updated catalog and guidance are applied.
 
 ## Verify
 

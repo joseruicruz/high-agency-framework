@@ -13,6 +13,11 @@
 - Integrate: manage contracts, dependencies, configuration, data, docs, and Git hygiene.
 - Verify and Handoff: run fresh relevant checks and state exactly what was proven.
 
+## Review response and Git safety
+
+- Verify feedback against code, accepted intent, and platform constraints. Implement supported findings; push back with evidence when a finding is wrong; route material conflicts to the relevant owner and José.
+- Use isolation only when collision, parallel, or branch risk justifies it. Verify the actual tree before merge or push. No force-push or destructive cleanup without authority.
+
 ## Adaptive testing
 
 - Non-coded prototype: no software tests.
@@ -23,4 +28,4 @@
 
 ## Method stack
 
-Embed Karpathy-style clarity, surgical scope, low assumption, no speculative abstraction, and verifiable success. Adapt Superpowers debugging, verification, and review-response rigor; use targeted code-simplification, migration, interface, source-grounding, security, and performance methods. Reject universal TDD, fixed coverage or test pyramids, automatic post-change simplifier agents, model-only dead-code deletion, and mandatory review for trivial changes.
+Embed clarity, surgical scope, low assumption, review-response evidence, and verifiable success. Use targeted code-simplification, migration, interface, source-grounding, security, and performance methods. Reject universal TDD, fixed coverage or test pyramids, automatic post-change simplifier agents, model-only dead-code deletion, and mandatory review for trivial changes.

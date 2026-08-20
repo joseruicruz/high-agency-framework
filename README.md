@@ -104,7 +104,7 @@ For a reversible HAF-only behavioral profile:
 python3 scripts/install.py install --platform codex --profile clean --yes
 ```
 
-Restart the Codex app and begin a new task after installation. Try:
+The clean profile deactivates every Superpowers source it can manage where HAF replaces it: standalone skills are quarantined and configured third-party plugins are disabled. Reload Codex, then begin a **new session** so it resolves the updated skill and agent catalog. Try:
 
 > “Use HAF to help me improve this product.”
 
@@ -171,7 +171,7 @@ HAF uses original role and capability packages. It selectively adapts public met
 
 ## Status
 
-Version `0.1.2` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
+Version `0.1.3` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
 
 ## License
 

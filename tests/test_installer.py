@@ -66,6 +66,42 @@ class InstallerTests(unittest.TestCase):
             self.assertTrue(legacy_agent.is_file())
             self.assertEqual(config.read_text(), '[plugins."superpowers@community"]\nenabled = true\n')
 
+    def test_plugin_copy_excludes_legacy_superpowers_execution_artifacts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            target = root / "target"
+            backup = root / "backup"
+            (source / "docs/superpowers").mkdir(parents=True)
+            (source / "docs/superpowers/plan.md").write_text("legacy workflow")
+            (source / "skills/haf/SKILL.md").parent.mkdir(parents=True)
+            (source / "skills/haf/SKILL.md").write_text("native HAF")
+            receipt = {"moved": [], "created": []}
+
+            self.installer._copy_plugin(source, target, backup, receipt)
+
+            self.assertTrue((target / "skills/haf/SKILL.md").is_file())
+            self.assertFalse((target / "docs/superpowers").exists())
+
+    def test_clean_install_disables_commented_plugin_entry_and_restores_it_exactly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            config = home / ".codex/config.toml"
+            original = '[plugins."superpowers@community"]\nenabled = true # retained note\n'
+            config.parent.mkdir(parents=True, exist_ok=True)
+            config.write_text(original)
+
+            receipt = self.installer.install_codex(
+                source_root=ROOT,
+                home=home,
+                profile="clean",
+                run_host_command=False,
+            )
+
+            self.assertIn("enabled = false # retained note", config.read_text())
+            self.installer.restore_codex(home, Path(receipt["receipt_path"]))
+            self.assertEqual(config.read_text(), original)
+
 
 if __name__ == "__main__":
     unittest.main()

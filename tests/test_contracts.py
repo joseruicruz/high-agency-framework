@@ -105,7 +105,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(by_id["moving-corruption-symptom"]["owner"], "architect")
 
     def test_release_manifests_are_version_aligned(self):
-        expected = "0.1.2"
+        expected = "0.1.3"
         codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -293,9 +293,44 @@ class ContractTests(unittest.TestCase):
         by_id = {case["id"]: case for case in cases}
         self.assertEqual(by_id["button-copy"]["artifacts"], [])
         self.assertEqual(by_id["button-copy"]["track"], "micro")
+        self.assertEqual(by_id["button-copy"]["roles"], ["engineer"])
+        self.assertFalse(by_id["button-copy"]["independent_evidence"])
+
+        bounded_bug = by_id["bounded-bug"]
+        self.assertEqual(bounded_bug["roles"], ["engineer"])
+        self.assertEqual(bounded_bug["verification"], "focused reproduction and verification")
+
+        auth_change = by_id["authentication-boundary-change"]
+        self.assertEqual(auth_change["rigor"], "high")
+        self.assertIn("qa", auth_change["roles"])
+        self.assertTrue(auth_change["independent_evidence"])
+        self.assertTrue(any("security" in item for item in auth_change["evidence"]))
+
         self.assertIn("architect", by_id["production-migration"]["roles"])
         self.assertEqual(by_id["production-migration"]["rigor"], "high")
         self.assertIn("outcome.md", by_id["prototype-to-production"]["artifacts"])
+
+    def test_engineer_contract_keeps_review_and_git_safeguards_proportional(self):
+        text = (ROOT / "skills/haf-engineer/references/engineer.md").read_text().lower()
+        for phrase in (
+            "verify feedback against code, accepted intent, and platform constraints",
+            "implement supported findings",
+            "push back with evidence",
+            "route material conflicts",
+            "isolation only when collision, parallel, or branch risk justifies it",
+            "verify the actual tree before merge or push",
+            "no force-push or destructive cleanup without authority",
+            "mandatory review for trivial changes",
+        ):
+            self.assertIn(phrase, text)
+
+    def test_distribution_has_no_legacy_superpowers_execution_artifacts(self):
+        self.assertFalse((ROOT / "docs/superpowers").exists())
+        runtime_roots = [ROOT / name for name in ("core", "skills", "agents", "adapters")]
+        for runtime_root in runtime_roots:
+            for path in runtime_root.rglob("*"):
+                if path.is_file() and path.suffix in {".md", ".json", ".toml", ".py", ".yaml"}:
+                    self.assertNotIn("superpowers", path.read_text(errors="replace").lower(), path)
 
 
 if __name__ == "__main__":

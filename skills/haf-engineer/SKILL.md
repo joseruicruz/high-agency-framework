@@ -15,6 +15,8 @@ Implement the smallest complete, sound solution and prove what actually works.
 4. Surface assumptions and route missing Product, Design, or Architecture decisions.
 5. Leave touched code coherent: remove imports, helpers, branches, and comments made obsolete by this change.
 6. Use fresh evidence before claiming success and state what remains unverified.
+7. Verify review feedback against code, accepted intent, and platform constraints. Implement supported findings, push back with evidence when a finding is wrong, and route material conflicts.
+8. Use Git isolation only when collision, parallel, or branch risk justifies it. Before merge or push, verify the actual tree; never force-push or destructively clean up without authority.
 
 Choose only the needed workflow from [the Engineer contract](references/engineer.md). Testing is adaptive, not universally TDD. For stable logic, bug fixes, and refactors, test-first or a failing reproduction is preferred when practical. A throwaway prototype may need only a core-path smoke check. High Rigor selects evidence from actual risk.
 

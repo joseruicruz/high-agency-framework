@@ -124,10 +124,11 @@ def _configure_codex(home, backup_root, receipt, clean, marketplace_name):
             current_plugin = match.group(1)
         elif line.startswith("["):
             current_plugin = None
-        if clean and current_plugin and re.match(r"^enabled\s*=\s*true\s*$", line.strip()):
+        enabled = re.match(r"^(\s*enabled\s*=\s*)true(\s*(?:#.*)?)$", line)
+        if clean and current_plugin and enabled:
             marketplace = _plugin_marketplace(current_plugin)
             if marketplace not in FIRST_PARTY_MARKETPLACES and current_plugin != f"{PLUGIN_NAME}@{marketplace_name}":
-                line = re.sub(r"true\s*$", "false", line)
+                line = f"{enabled.group(1)}false{enabled.group(2)}"
         output.append(line)
 
     haf_header = f'[plugins."{PLUGIN_NAME}@{marketplace_name}"]'
@@ -183,8 +184,11 @@ def _copy_plugin(source_root, target, backup_root, receipt):
 
     ignored_names = {".git", "__pycache__", ".pytest_cache", ".DS_Store"}
 
-    def ignore(_directory, names):
-        return [name for name in names if name in ignored_names]
+    def ignore(directory, names):
+        ignored = [name for name in names if name in ignored_names]
+        if Path(directory).resolve() == (source_root / "docs").resolve() and "superpowers" in names:
+            ignored.append("superpowers")
+        return ignored
 
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source_root, target, ignore=ignore)

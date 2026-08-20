@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-08-20
+
+- Replaced legacy Superpowers execution artifacts with native, proportional Engineer safeguards for review response, Git integration, adaptive testing, and high-risk evidence.
+- Added routing calibration for trivial changes, bounded bugs, and authentication or sensitive-data changes.
+- Updated clean-profile guidance to deactivate replaced Superpowers sources, reload the platform, and verify in a fresh session.
+
 ## 0.1.2 — 2026-08-15
 
 - Added a plain-language user-control layer before planned work and after implementation while preserving detailed technical plans for agent execution and optional inspection.

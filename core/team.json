@@ -97,6 +97,8 @@
         {"id": "simplify", "description": "Improve touched code while preserving behavior and avoiding drive-by churn or speculative abstractions."},
         {"id": "refactor-migrate", "description": "Characterize risky behavior and change structure or consumers incrementally with compatibility and rollback."},
         {"id": "integrate", "description": "Manage interfaces, dependencies, configuration, data, documentation, and version control safely."},
+        {"id": "respond-to-review", "description": "Verify review feedback against code, accepted intent, and platform constraints; implement supported findings, evidence unsupported ones, and route material conflicts."},
+        {"id": "guard-integration", "description": "Use Git isolation only for collision, parallel, or branch risk; verify the actual tree before merge or push and never force-push or destructively clean up without authority."},
         {"id": "verify-handoff", "description": "Run fresh relevant checks and state exactly what was and was not proven."}
       ],
       "owns": ["production code", "local reversible implementation decisions", "technical task decomposition", "implementation evidence", "production token integration"],
