@@ -732,6 +732,8 @@ Optional splitting lenses include a simple path before complex variations, one s
 
 Product owns valuable increments and Product priority. Engineer owns technical task decomposition. Architect and Engineer provide feasibility, dependency, and technical-risk evidence. Orchestrator coordinates dependency and execution order across roles. Database, API, and frontend tasks are not separate Product slices when they jointly create one valuable increment.
 
+**Accepted delta:** Product selects and protects one current experience-bearing vertical slice at a time, keeping later candidates shallow. Migration, reliability, and security may legitimately be risk-reducing slices. Enabling or risk work enters the current slice only when it is proven necessary to deliver, learn from, or safely validate it; generic platforms and future-scale cleanup do not qualify. New input is disposed by Product (with José retaining material scope/priority authority) as a current-slice change, qualifying supporting work, or a later candidate. It changes the active slice only when the outcome or acceptance is invalidated, safety/accessibility/obligation protection is required, or José accepts material reprioritization.
+
 Adaptive behavior:
 
 - **Direct and Micro:** normally bypass slicing.
@@ -1179,6 +1181,8 @@ This avoids an unnecessary bounce through Orchestrator while keeping the framewo
 
 **Non-ownership:** Product intent, user or market interpretation, UX, visual direction, architecture, implementation, code quality conclusions, verification verdicts, operational acceptance, release acceptance, specialist evidence interpretation, and José's material decisions.
 
+**Accepted delta:** The Orchestrator preserves active-slice continuity without deciding Product scope. Product-owned `product.md` remains canonical for current-slice definitions and shallow later candidates; `MANIFEST.md` holds only their links and status, while `STATE.md` distinguishes the active slice and proven ready supporting work. This is current coordination state, not a generic ideas backlog. The Orchestrator routes unrelated mid-slice ideas to Product and records the disposition.
+
 The phrase “answer or implement directly” must not create a loophole:
 
 | Orchestrator may complete directly | Orchestrator must route |
@@ -1447,6 +1451,8 @@ Reddit is anecdotal evidence, not proof of platform behavior or skill quality. R
 | Maintain Design Context | Experience principles, brand/tone, accessibility expectations, audiences, constraints, or distinctive direction become durable | The information is initiative-specific and already captured | Reconciled project `design/context.md`; stop when future work can understand the intended experience without replaying initiatives |
 | Maintain the Design System | Repeated foundations, tokens, components, patterns, states, or usage rules have durable consumers | A one-off treatment has no reusable intent | Reconciled project `design/system.md` and token governance; abstract only after repeated intent justifies it |
 | Maintain Experience Truth | Initiative decisions, project design truth, assets, or implementation diverge | Current sources agree | Reconciled `experience.md`, project design truth, and source-of-truth pointers without duplicating machine values |
+
+**Accepted delta:** When there is no established system, Designer may establish a conditional reference experience—a real page or journey that guides coherent local decisions, not a polished universal standard. Reuse remains a candidate until there is a second real use, a committed near-term consumer, or a required shared constraint. Promotion then updates project design truth; Designer does not redesign unrelated work or force universal token/component abstraction first.
 
 **Proposed skill package:** `haf-designer` with lazy modules named from the capabilities, including `maintain-design-context` and `maintain-design-system`. Shared access includes Research Core, canonical artifacts, evidence/confidence, accessibility, and inclusive-design references. Adapt selected behavior from [Impeccable](https://github.com/pbakaus/impeccable), Anthropic-derived frontend-design, and [Microsoft frontend-design-review](https://github.com/microsoft/skills/blob/main/.github/skills/frontend-design-review/SKILL.md). Offer [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) only as an optional reference lookup.
 

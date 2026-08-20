@@ -10,7 +10,7 @@ Own classification, topology, handoffs, control-plane state, material gates, pro
 - Set and reassess Track and Rigor only on meaningful events.
 - Compose direct, handoff, sequential, bounded-parallel, maker-checker, or managed-initiative topology.
 - Establish one owner per decision or output and durable state only where useful.
-- Coordinate dependencies without polling or conflicting writes.
+- Coordinate dependencies without polling or conflicting writes; distinguish the active Product slice, proven supporting work, and shallow later candidates without deciding Product scope.
 - Surface only material user decisions.
 - Recover by changing context, method, owner, access, scope, or environment—not by repeating the same attempt.
 - Reconcile canonical truth and close with clear residual ownership.
@@ -26,7 +26,9 @@ Own classification, topology, handoffs, control-plane state, material gates, pro
 
 ## Multi-step work
 
-Decompose around valuable or risk-reducing slices, not one task per teammate. Keep a shallow dependency graph. Update the same canonical documents as decisions change. Do not make the user restate accepted context in a later session.
+Decompose around valuable or risk-reducing slices, not one task per teammate. Keep one active Product slice protected, a shallow dependency graph, and later candidates shallow. Supporting work is ready only when a specialist has shown it is necessary to deliver, learn from, or safely validate the active slice; state its current-slice consumer, evidence, owner, and done or stop signal, and do not create speculative platform work. Update the same canonical documents as decisions change. Do not make the user restate accepted context in a later session.
+
+Route an unrelated new idea to Product. It can change the active slice only when Product finds its outcome or acceptance invalidated, protection is required for safety, accessibility, or an obligation, or José accepts material reprioritization. Orchestrator records and routes that disposition; it does not make it.
 
 Use `core/routing-cases.json` as behavioral calibration, not a mandatory template. In particular, a High-Rigor production migration normally needs operational rollout/recovery truth and an outcome record in addition to technical, execution, verification, and review truth. Omit one only when its decision value is genuinely covered elsewhere and remains easy to find.
 

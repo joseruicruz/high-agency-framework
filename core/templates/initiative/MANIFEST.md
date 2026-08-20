@@ -11,6 +11,10 @@
 
 ## Scope
 
+## Shallow slice roadmap
+
+Links and status for the current slice and shallow later candidates. Product definitions remain canonical in `product.md`; do not restate them here.
+
 ## Owners and outputs
 
 ## Dependencies and gates

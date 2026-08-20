@@ -105,7 +105,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(by_id["moving-corruption-symptom"]["owner"], "architect")
 
     def test_release_manifests_are_version_aligned(self):
-        expected = "0.1.3"
+        expected = "0.1.4"
         codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -309,6 +309,92 @@ class ContractTests(unittest.TestCase):
         self.assertIn("architect", by_id["production-migration"]["roles"])
         self.assertEqual(by_id["production-migration"]["rigor"], "high")
         self.assertIn("outcome.md", by_id["prototype-to-production"]["artifacts"])
+
+    def test_slice_continuity_keeps_current_work_coherent_without_a_backlog(self):
+        team = json.loads((ROOT / "core/team.json").read_text())
+        roles = {role["id"]: role for role in team["roles"]}
+        product_slice = next(
+            item["description"] for item in roles["product"]["capabilities"]
+            if item["id"] == "slice-value"
+        ).lower()
+        coordinate = next(
+            item["description"] for item in roles["orchestrator"]["capabilities"]
+            if item["id"] == "coordinate"
+        ).lower()
+        own_state = next(
+            item["description"] for item in roles["orchestrator"]["capabilities"]
+            if item["id"] == "own-state"
+        ).lower()
+        self.assertIn("one current experience-bearing vertical slice", product_slice)
+        for risk_slice in ("migration", "reliability", "security"):
+            self.assertIn(risk_slice, product_slice)
+        self.assertIn("proven supporting work", coordinate)
+        self.assertIn("without deciding product scope", coordinate)
+        self.assertIn("later candidates", own_state)
+
+        product = (ROOT / "skills/haf-product/references/product.md").read_text().lower()
+        self.assertIn("possible future scale, a generic platform, or cleanup preference", product)
+        self.assertIn("current-slice change", product)
+        self.assertIn("later candidates are not accepted scope or a separate backlog", product)
+
+        orchestrator = (ROOT / "skills/haf/references/orchestrator.md").read_text().lower()
+        self.assertIn("do not create speculative platform work", orchestrator)
+        self.assertIn("route an unrelated new idea to product", orchestrator)
+
+        state_template = (ROOT / "core/templates/initiative/STATE.md").read_text().lower()
+        plan_template = (ROOT / "core/templates/initiative/plan.md").read_text().lower()
+        for phrase in ("current-slice consumer", "evidence", "owner", "done or stop signal"):
+            self.assertIn(phrase, state_template)
+            self.assertIn(phrase, plan_template)
+
+    def test_reference_first_design_evolves_only_with_promotion_evidence(self):
+        designer = (ROOT / "skills/haf-designer/references/designer.md").read_text().lower()
+        self.assertIn("conditional reference experience", designer)
+        self.assertIn("second real use, committed near-term consumer, or required shared constraint", designer)
+        self.assertIn("do not redesign unrelated screens or create a universal system", designer)
+
+        system_template = (ROOT / "core/templates/project/design/system.md").read_text().lower()
+        tokens_template = (ROOT / "core/templates/project/design/tokens.md").read_text().lower()
+        self.assertIn("candidate reuse evidence", system_template)
+        self.assertIn("accepted semantic and reuse evidence", tokens_template)
+
+    def test_slice_calibration_avoids_ceremony_and_generic_backlogs(self):
+        cases = {case["id"]: case for case in json.loads((ROOT / "core/routing-cases.json").read_text())["cases"]}
+        self.assertEqual(cases["button-copy"]["artifacts"], [])
+        self.assertEqual(cases["button-copy"]["roles"], ["engineer"])
+        self.assertEqual(cases["unrelated-idea-mid-slice"]["artifacts"], [])
+        self.assertEqual(cases["unrelated-idea-mid-slice"]["track"], "direct")
+        self.assertIn("later candidate", cases["unrelated-idea-mid-slice"]["disposition"])
+        self.assertEqual(cases["first-ui-reference-experience"]["rigor"], "light")
+        self.assertEqual(
+            cases["first-ui-reference-experience"]["roles"],
+            ["product", "designer", "engineer"],
+        )
+
+        self.assertSetEqual(
+            {case.get("risk_slice") for case in cases.values() if case.get("risk_slice")},
+            {"migration", "reliability", "security"},
+        )
+        for case_id in (
+            "production-migration",
+            "authentication-boundary-change",
+            "health-review",
+        ):
+            self.assertNotIn("designer", cases[case_id]["roles"])
+
+        manifest = (ROOT / "core/templates/initiative/MANIFEST.md").read_text().lower()
+        plan = (ROOT / "core/templates/initiative/plan.md").read_text().lower()
+        haf_skill = (ROOT / "skills/haf/SKILL.md").read_text().lower()
+        self.assertIn("product definitions remain canonical in `product.md`", manifest)
+        self.assertNotIn("later slices", plan)
+        self.assertIn("link product-owned shallow later candidates instead of restating them", haf_skill)
+
+        for path in (
+            ROOT / "core/templates/initiative/MANIFEST.md",
+            ROOT / "core/templates/initiative/STATE.md",
+            ROOT / "core/templates/initiative/product.md",
+        ):
+            self.assertNotIn("## ideas backlog", path.read_text().lower(), path)
 
     def test_engineer_contract_keeps_review_and_git_safeguards_proportional(self):
         text = (ROOT / "skills/haf-engineer/references/engineer.md").read_text().lower()

@@ -10,4 +10,4 @@ Link the single machine-readable token source and its generation/integration pat
 
 ## Governance
 
-Designer owns semantics. Engineer owns production integration. Record compatibility and migration notes here.
+Designer owns semantics. Engineer owns production integration. Promote a token only after accepted semantic and reuse evidence; record compatibility and migration notes here.

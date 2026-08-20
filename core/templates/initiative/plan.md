@@ -8,7 +8,11 @@
 
 ### Control points
 
-## Valuable slices
+## Current valuable slice
+
+## Supporting enabling or risk work
+
+For each item, link the current-slice consumer and record the proven constraint or risk, evidence, owner, and done or stop signal.
 
 ## Technical steps and owners
 

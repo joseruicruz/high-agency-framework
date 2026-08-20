@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-08-20
+
+- Protected one active Product slice, qualified only proven supporting work, and kept later candidates shallow without creating a separate ideas backlog.
+- Added Product disposition of mid-slice ideas and conditional reference-experience rules for evidence-led design-system evolution.
+- Added slice, design, and release-alignment behavioral coverage.
+
 ## 0.1.3 — 2026-08-20
 
 - Replaced legacy Superpowers execution artifacts with native, proportional Engineer safeguards for review response, Git integration, adaptive testing, and high-risk evidence.

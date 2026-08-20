@@ -6,7 +6,7 @@
 
 ## States, content, recovery, and responsiveness
 
-## Accessibility and design-system use
+## Accessibility, current-system use, and reusable candidates
 
 ## Prototype or design evidence
 

@@ -2,6 +2,10 @@
 
 ## Foundations
 
+## Reference experience and reuse evidence
+
+Record the real page or journey used as the conditional reference experience, candidate reuse evidence, and promotions. Promote only after a second real use, committed near-term consumer, or required shared constraint; do not treat this as a universal design standard.
+
 ## Components and patterns
 
 ## States and behavior

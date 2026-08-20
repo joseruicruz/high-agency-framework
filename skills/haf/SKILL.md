@@ -23,7 +23,7 @@ One owner writes each output. Parallelize only independent, non-overlapping work
 
 ## State and decisions
 
-Follow [canonical artifacts](../../core/contracts/artifacts.md). For Direct and Micro work, normally answer or change directly with inline evidence. For an Initiative, maintain `MANIFEST.md` and `STATE.md`; create domain artifacts only when another step, owner, or session needs them.
+Follow [canonical artifacts](../../core/contracts/artifacts.md). For Direct and Micro work, normally answer or change directly with inline evidence. For an Initiative, maintain `MANIFEST.md` links and status plus `STATE.md` active-slice and proven-supporting-work state; link Product-owned shallow later candidates instead of restating them. Protect the active slice from unrelated new ideas: route them to Product for disposition, rather than adding an ideas backlog or silently changing scope. Create domain artifacts only when another step, owner, or session needs them.
 
 Bring José decisions about behavior, experience, scope, priority, cost, privacy, security, external actions, meaningful risk, or difficult-to-reverse direction. Make ordinary implementation decisions autonomously.
 

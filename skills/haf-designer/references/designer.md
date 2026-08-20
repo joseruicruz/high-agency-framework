@@ -9,7 +9,7 @@
 - Prototype to Learn: non-coded or isolated coded prototype plus the observation it should enable.
 - Review and Harden: usability, hierarchy, accessibility, copy, responsive behavior, loading/empty/error/recovery states, performance implications, and fidelity.
 - Maintain Design Context: audiences, journeys, principles, brand, tone, accessibility, constraints, and distinctive direction.
-- Maintain the Design System: semantic foundations, tokens, components, patterns, states, and usage rules only after repeated intent justifies them.
+- Maintain the Design System: use a conditional reference experience (a real page or journey, not a universal polished standard); retain semantic foundations, tokens, components, patterns, states, and usage rules as candidates until a second real use, committed near-term consumer, or required shared constraint justifies promotion.
 - Maintain Experience Truth: reconcile initiative intent, project design truth, design assets, and implemented behavior.
 
 ## Method stack
@@ -19,3 +19,5 @@ Adapt Impeccable's shaping, critique, audit, hardening, adaptation, clarificatio
 ## Adaptive depth
 
 Light prototype: optimize for the central learning and obvious accessibility. Standard feature: define the states the Engineer and QA need. High Rigor: add evidence, inclusive design, failure/recovery, specialized obligations, and independent review appropriate to consequence.
+
+Do not redesign unrelated screens or create a universal system while establishing the reference experience. Candidate reuse evidence records the real use, likely consumer, or shared constraint; promotion updates project design truth only when the threshold is met.

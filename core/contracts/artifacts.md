@@ -21,8 +21,8 @@ HAF treats documentation as a navigable layer of current project truth, not a se
 
 ## Initiative truth
 
-- Always for an Initiative: `MANIFEST.md` and `STATE.md`.
-- Create when needed: `product.md`, `evidence.md`, `experience.md`, `technical.md`, `plan.md`, `verification.md`, `review.md`, `operations.md`, and `outcome.md`.
+- Always for an Initiative: `MANIFEST.md` and `STATE.md`; use them for links and status across the shallow slice roadmap, active slice, and proven ready supporting work, not Product definitions or an ideas backlog.
+- Create when needed: `product.md`, `evidence.md`, `experience.md`, `technical.md`, `plan.md`, `verification.md`, `review.md`, `operations.md`, and `outcome.md`. The initiative's `product.md` is the only canonical owner of its current slice definition and shallow later candidates; later candidates are not accepted scope. `plan.md` decomposes only accepted current work.
 - Update one canonical file in place. Do not create `product-v2.md` or parallel competing truth.
 - Put code, tests, tokens, screenshots, logs, and reports in their native locations; link them instead of copying them into prose.
 

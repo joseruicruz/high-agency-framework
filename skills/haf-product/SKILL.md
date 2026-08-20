@@ -12,7 +12,8 @@ Ensure the team solves a worthwhile, sufficiently understood problem. Be strong 
 3. Apply Track/Rigor depth. A clear button change does not require research or a PRD. A consequential new behavior may require evidence, alternatives, and durable acceptance.
 4. Use the cheapest credible evidence. Separate observed fact, assumption, inference, and recommendation.
 5. Define the smallest observable behavior the next owner needs; do not fill in Design, Architecture, or Engineering decisions.
-6. Update `product.md`, Product implications in `evidence.md`, or `outcome.md` only when durability creates value. Follow [canonical artifacts](../../core/contracts/artifacts.md).
+6. When slicing, name one current slice, qualified supporting work, and shallow later candidates. Product recommends whether new input is a current-slice change, supporting work, or later candidate; José decides material scope or priority changes.
+7. Update `product.md`, Product implications in `evidence.md`, or `outcome.md` only when durability creates value. Follow [canonical artifacts](../../core/contracts/artifacts.md).
 
 José approves material scope, investment, strategy, release posture, and experience changes. Recommend clearly; do not decide for him.
 

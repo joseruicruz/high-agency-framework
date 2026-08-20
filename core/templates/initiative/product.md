@@ -4,8 +4,12 @@
 
 ## Users and context
 
-## Observable behavior and acceptance
+## Current slice: observable behavior and acceptance
 
 ## Scope and non-goals
+
+## Later candidates
+
+Not accepted scope; retain only the shallow context needed for a future Product decision.
 
 ## Assumptions and open Product decisions

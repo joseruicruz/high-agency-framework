@@ -12,6 +12,7 @@ Include only what the receiver needs:
 - Receiver's owned output and write boundary.
 - Verification or acceptance expected.
 - Dependencies and what is ready now.
+- Links to the active slice, any proven supporting work, and any later candidate relevant to the receiver; do not restate Product definitions or turn the handoff into a second backlog.
 - Stop, escalation, and user-decision conditions.
 
 One role owns each output. Parallel workers must not write the same canonical artifact or overlapping code. The receiver returns verified results, unresolved items, and any truth that its owner must reconcile.

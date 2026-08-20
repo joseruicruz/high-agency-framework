@@ -14,6 +14,8 @@ You can talk to the team in Product language:
 
 HAF decides who should own the work, how much coordination and evidence it needs, which approved model tier to use, and which current-truth documents are worth maintaining.
 
+For multi-step Product work, Product protects one current experience-bearing slice at a time, with only proven supporting work ready now and later candidates kept shallow. Migration, reliability, and security work may instead form legitimate risk-reducing slices. A first meaningful UI experience can serve as a conditional reference for local consistency; it becomes broader design-system truth only when real reuse evidence justifies it.
+
 ## The core idea
 
 The framework separates three things that agent setups often mix together:
@@ -171,7 +173,7 @@ HAF uses original role and capability packages. It selectively adapts public met
 
 ## Status
 
-Version `0.1.3` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
+Version `0.1.4` is the current installable foundation. It is intentionally opinionated about ownership and evidence, but conservative about ceremony and autonomous action.
 
 ## License
 
