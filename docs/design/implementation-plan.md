@@ -4,7 +4,7 @@ Status: approved for implementation on 2026-08-11.
 
 ## Outcome
 
-Publish and install a portable, adaptive product-development team that José can direct in product language. The same role contracts, Track/Rigor rules, capability definitions, artifact lifecycle, and communication policy must drive both Codex and Claude Code.
+Publish and install a portable, adaptive product-development team that the user can direct in product language. The same role contracts, Track/Rigor rules, capability definitions, artifact lifecycle, and communication policy must drive both Codex and Claude Code.
 
 ## Product decisions locked for v0.1
 
@@ -14,7 +14,7 @@ Publish and install a portable, adaptive product-development team that José can
 - Work is classified by Track (Direct, Micro, Standard, Initiative) and Rigor (Light, Standard, High).
 - Minimum Sufficient Process: create only the coordination and evidence the work needs.
 - Canonical documents hold current truth; history records why the truth changed.
-- José is the product decision-maker. Teammates explain technical concepts plainly, introduce useful technical terms, and ask only about material product choices.
+- the user is the product decision-maker. Teammates explain technical concepts plainly, introduce useful technical terms, and ask only about material product choices.
 - Model routing is automatic and limited to two tiers:
   - Deep: Codex Sol / Claude Opus.
   - Standard: Codex Terra / Claude Sonnet.
@@ -32,7 +32,7 @@ Publish and install a portable, adaptive product-development team that José can
 7. Implement validators and behavioral contract tests before declaring the package ready.
 8. Validate with the Codex plugin validator, Claude plugin validator, Python tests, and a clean temporary-home installation.
 9. Initialize Git, commit v0.1, create the public GitHub repository, and push `main`.
-10. Run José's personal Codex clean-profile installation, verify plugin and agent discovery, and provide the first-use commands.
+10. Run the user's personal Codex clean-profile installation, verify plugin and agent discovery, and provide the first-use commands.
 
 ## Verification gates
 

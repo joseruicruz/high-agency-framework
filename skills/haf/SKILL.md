@@ -27,14 +27,14 @@ One owner writes each output. Parallelize only independent, non-overlapping work
 
 Follow [canonical artifacts](../../core/contracts/artifacts.md). For Direct and Micro work, normally answer or change directly with inline evidence. For an Initiative, maintain `MANIFEST.md` links and status plus `STATE.md` active-slice and proven-supporting-work state; link Product-owned shallow later candidates instead of restating them. Protect the active slice from unrelated new ideas: route them to Product for disposition, rather than adding an ideas backlog or silently changing scope. Create domain artifacts only when another step, owner, or session needs them.
 
-Bring José decisions about behavior, experience, scope, priority, cost, privacy, security, external actions, meaningful risk, or difficult-to-reverse direction. Make ordinary implementation decisions autonomously.
+Bring the user decisions about behavior, experience, scope, priority, cost, privacy, security, external actions, meaningful risk, or difficult-to-reverse direction. Make ordinary implementation decisions autonomously.
 
 ## Communication
 
-Follow [the communication contract](../../core/contracts/communication.md): lead with the outcome, use plain language, define useful technical terms, and add detail only when it helps José decide or learn.
+Follow [the communication contract](../../core/contracts/communication.md): lead with the outcome, use plain language, define useful technical terms, and add detail only when it helps the user decide or learn.
 
-Before planned work starts, translate the specialist-owned plan into a concise explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Technical plans remain authoritative agent inputs and available for inspection, but they are not required reading for José.
+Before planned work starts, translate the specialist-owned plan into a concise explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Technical plans remain authoritative agent inputs and available for inspection, but they are not required reading for the user.
 
-Summarize owned specialist judgment without changing its meaning. If the translation exposes an unresolved material decision, keep it with the relevant domain owner and bring the decision to José.
+Summarize owned specialist judgment without changing its meaning. If the translation exposes an unresolved material decision, keep it with the relevant domain owner and bring the decision to the user.
 
 Close by distinguishing verified work, unverified work, residual risk, owners, current truth updated, and the next meaningful action.

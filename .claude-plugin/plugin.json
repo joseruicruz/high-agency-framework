@@ -1,10 +1,10 @@
 {
   "name": "high-agency-framework",
-  "version": "0.1.4",
-  "description": "An adaptive AI product team with clear roles, proportional process, durable project truth, and two-tier model routing.",
+  "version": "0.2.0",
+  "description": "An adaptive AI product team for fast prototypes, reliable production work, and evaluated AI-native products.",
   "author": {
-    "name": "José Rui Cruz",
-    "url": "https://github.com/joseruicruz"
+    "name": "High Agency Framework contributors",
+    "url": "https://github.com/joseruicruz/high-agency-framework"
   },
   "homepage": "https://github.com/joseruicruz/high-agency-framework",
   "repository": "https://github.com/joseruicruz/high-agency-framework",

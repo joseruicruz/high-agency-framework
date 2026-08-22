@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document role | Concise approval view |
-| Status | Proposed for José's review |
+| Status | Proposed for the user's review |
 | Updated | 2026-08-11 |
 | Detailed source of truth | `high-agency-framework-design-ledger.md` |
 
@@ -13,15 +13,15 @@ Keep the eight named teammates, but do **not** run them as an eight-stage workfl
 
 Keep **Researcher** as an optional helper rather than a ninth standing teammate. Research is a capability every specialist needs; the helper is useful only when retrieving, checking, and packaging evidence can be separated from interpreting it.
 
-Let José call any teammate directly. The Orchestrator is the default entry and the coordination fallback—not a compulsory hop. It becomes visible only when work crosses owners, needs durable state or dependencies, reaches a material gate, or requires recovery.
+Let the user call any teammate directly. The Orchestrator is the default entry and the coordination fallback—not a compulsory hop. It becomes visible only when work crosses owners, needs durable state or dependencies, reaches a material gate, or requires recovery.
 
-This preserves the mental model José wants—knowing who owns what—without turning a button change into a product-development ceremony.
+This preserves the mental model the user wants—knowing who owns what—without turning a button change into a product-development ceremony.
 
 ## How the team stays adaptive
 
 ```mermaid
 flowchart LR
-    J["José's request"] --> EN{"Entry route"}
+    J["the user's request"] --> EN{"Entry route"}
     EN -->|"Default HAF"| O["Orchestrator performs lightweight intake"]
     EN -->|"Named teammate"| N["Specialist handles in-domain work"]
     N --> C{"Cross-owner coordination, durable state, or material gate?"}
@@ -140,21 +140,21 @@ It does **not** activate for routine execution and it does not replace role expe
 
 ### Purpose
 
-Act as an **adaptive coordination kernel**: turn José's intent into the smallest reliable flow of work, keep current state legible, and return every specialist decision to its real owner. The Orchestrator is not a mandatory boss agent and never becomes a hidden generalist implementer.
+Act as an **adaptive coordination kernel**: turn the user's intent into the smallest reliable flow of work, keep current state legible, and return every specialist decision to its real owner. The Orchestrator is not a mandatory boss agent and never becomes a hidden generalist implementer.
 
-José can enter through default HAF or call a teammate directly. A named teammate handles bounded in-domain work without bouncing through Orchestrator. Orchestrator activates when the work crosses owners, needs durable state or dependencies, reaches a material gate, or requires recovery.
+The user can enter through default HAF or call a teammate directly. A named teammate handles bounded in-domain work without bouncing through Orchestrator. Orchestrator activates when the work crosses owners, needs durable state or dependencies, reaches a material gate, or requires recovery.
 
 ### Capabilities
 
 | Capability | Brief description |
 |---|---|
-| Orient and establish the work contract | Establish the goal, target, mode, constraints, authority, current context, material assumptions, and done signal without interrogating José about obvious work. |
+| Orient and establish the work contract | Establish the goal, target, mode, constraints, authority, current context, material assumptions, and done signal without interrogating the user about obvious work. |
 | Set and reassess Track and Rigor | Recommend coordination shape and protection level independently; reclassify only on meaningful events. |
 | Compose the minimum execution topology | Choose direct response, one-owner handoff, sequential dependency, bounded parallel work, maker-checker, or a managed initiative. |
 | Establish ownership and durable state | Keep one owner per output or decision and maintain only the dependency and session state needed to resume safely. |
 | Delegate and hand off with contracts | Give each specialist authoritative inputs, scope, access, expected output, acceptance, and stop/escalation conditions. |
 | Coordinate dependencies, parallelism, and progress | Start ready work, prevent conflicting writes, use parallel agents only for independent work, and react to meaningful completion events rather than polling. |
-| Govern gates and user decisions | Surface material Product, experience, scope, cost, security, privacy, external-action, or difficult-to-reverse choices to José. |
+| Govern gates and user decisions | Surface material Product, experience, scope, cost, security, privacy, external-action, or difficult-to-reverse choices to the user. |
 | Recover and replan | Diagnose blocks or invalid outputs, preserve usable work, and retry only when the context, method, owner, access, scope, or environment changes. |
 | Reconcile and close | Distinguish verified from unverified work, reconcile current truth, record residuals and owners, and make the next action understandable. |
 
@@ -214,7 +214,7 @@ Product on Purpose provides unusually clear triggers, non-triggers, templates, a
 
 ### Authority and outputs
 
-Product owns `product.md`, Product interpretation in `evidence.md`, and `outcome.md`. It can recommend Product scope and priorities, but José approves material scope, investment, strategy, release posture, and user-experience changes. Product does not decide detailed UX, technical feasibility, implementation, test strategy, or operational controls.
+Product owns `product.md`, Product interpretation in `evidence.md`, and `outcome.md`. It can recommend Product scope and priorities, but the user approves material scope, investment, strategy, release posture, and user-experience changes. Product does not decide detailed UX, technical feasibility, implementation, test strategy, or operational controls.
 
 ### Main trade-off
 
@@ -322,7 +322,7 @@ Implement accepted changes with the smallest sound solution, preserve or improve
 | Access | Skills or method sources | Decision |
 |---|---|---|
 | HAF core | `orient-to-codebase`, `source-grounded-implementation`, `plan-technical-execution`, `implement-incrementally`, `adaptive-testing`, `systematic-debugging`, `simplify-code-safely`, `remove-dead-code-safely`, `refactor-and-migrate-safely`, `verify-and-handoff` | Build as original HAF modules; several are targeted workflows, not automatic stages |
-| Embedded engineering behavior | José's installed Karpathy Guidelines, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876): clarify, keep changes surgical, avoid speculative abstraction, define verifiable success | Adapt as concise role invariants |
+| Embedded engineering behavior | the user's installed Karpathy Guidelines, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876): clarify, keep changes surgical, avoid speculative abstraction, define verifiable success | Adapt as concise role invariants |
 | Strong reusable methods | [Superpowers](https://github.com/obra/superpowers) debugging, verification, and review-response behavior; [Addy Osmani agent-skills](https://github.com/addyosmani/agent-skills) incremental implementation, source grounding, interfaces, [code simplification](https://github.com/addyosmani/agent-skills/blob/main/skills/code-simplification/SKILL.md), migration, security, performance, and Git methods; Anthropic's [code-simplifier](https://github.com/anthropics/claude-code/blob/main/plugins/pr-review-toolkit/agents/code-simplifier.md) | Adapt selectively; keep touched-code scope and behavior preservation, but do not run a separate simplifier automatically after every trivial change |
 | Explicit cleanup pack | [JUNERDD exhaustive-code-slimmer](https://github.com/JUNERDD/skills/tree/main/skills/exhaustive-code-slimmer) | Research/adapt its deletion-first candidates, deterministic oracle and architecture gate for explicit cleanup initiatives; do not install by default or infer dead code from model judgment alone |
 | Optional project packs | Detected framework, database, cloud, API, frontend, security, performance, migration, or CI/CD packs based on official sources | Configure per project |
@@ -464,7 +464,7 @@ Provide fresh, independent challenge to consequential work without becoming a se
 
 ### Authority and outputs
 
-Reviewer is read-only during independent review. It may run non-mutating inspection or static checks to validate a finding, but runtime verification remains QA's responsibility. The owning specialist changes canonical truth or implementation; Reviewer cannot approve José's material decisions, replace QA evidence, or independently review its own authored work.
+Reviewer is read-only during independent review. It may run non-mutating inspection or static checks to validate a finding, but runtime verification remains QA's responsibility. The owning specialist changes canonical truth or implementation; Reviewer cannot approve the user's material decisions, replace QA evidence, or independently review its own authored work.
 
 Simple findings stay in the handoff or inline review surface. One canonical initiative `review.md` is created and updated in place only when findings must survive sessions, support a consequential handoff, or preserve High-Rigor traceability. Project `quality/review.md` holds reusable review policy, project-specific lenses, severity semantics, independence expectations, and validated recurring lessons—not initiative findings.
 
@@ -650,7 +650,7 @@ Delegation saves specialist context and can accelerate large searches, but every
 
 ## Approval checklist
 
-The detailed behavioral contracts, source decisions, boundaries, and future tests are preserved in the design ledger. José's review can focus on these material decisions:
+The detailed behavioral contracts, source decisions, boundaries, and future tests are preserved in the design ledger. The user's review can focus on these material decisions:
 
 - [x] Approve the eight standing teammates.
 - [x] Approve Researcher as an optional helper, not a standing teammate.
@@ -671,4 +671,4 @@ The detailed behavioral contracts, source decisions, boundaries, and future test
 - [x] Approve Reviewer as proportional independent challenge rather than a universal gate.
 - [x] Approve Steward's read-only-by-default scheduled behavior, incident-coordination role, and lack of implementation authority.
 
-José approved the team design on 2026-08-11. The runtime packages may refine wording without changing these locked role boundaries and operating decisions.
+The user approved the team design on 2026-08-11. The runtime packages may refine wording without changing these locked role boundaries and operating decisions.

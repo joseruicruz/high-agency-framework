@@ -105,7 +105,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(by_id["moving-corruption-symptom"]["owner"], "architect")
 
     def test_release_manifests_are_version_aligned(self):
-        expected = "0.1.4"
+        expected = "0.2.0"
         codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
         marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
@@ -131,12 +131,12 @@ class ContractTests(unittest.TestCase):
 
         communication = normalized_text(ROOT / "core/contracts/communication.md")
         before_instruction = (
-            "whenever planned work is proposed, first give josé a concise, "
+            "whenever planned work is proposed, first give the user a concise, "
             "self-contained explanation with outcome, logic, and control points, "
             "in that order."
         )
         completion_instruction = (
-            "whenever planned work finishes, first give josé a concise, "
+            "whenever planned work finishes, first give the user a concise, "
             "self-contained explanation with result, implemented logic, and "
             "evidence and differences, in that order."
         )
@@ -147,7 +147,7 @@ class ContractTests(unittest.TestCase):
             communication.index(completion_instruction),
         )
         self.assertIn(
-            "the explanation does not require josé to read code, scripts, "
+            "the explanation does not require the user to read code, scripts, "
             "commands, file-by-file tasks, or test syntax.",
             communication,
         )
@@ -238,7 +238,7 @@ class ContractTests(unittest.TestCase):
             orchestrator_reference,
         )
         self.assertIn(
-            "return unresolved material decisions to the relevant owner and josé",
+            "return unresolved material decisions to the relevant owner and the user",
             orchestrator_reference,
         )
 

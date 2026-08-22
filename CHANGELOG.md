@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-08-22
 
 - Made Exploration, Prototype, and Production operational without adding a new classification scale or ceremony to Direct work.
 - Added conditional Prototype Appetite, first-visible, progressive-truth, simplification, disposition, and Production-promotion contracts.
 - Added an AI Product Development contract covering architecture selection, deterministic authority, context/tools, earned complexity, four evidence lanes, user verification, and Production monitoring without adding an AI teammate.
 - Added AI-native and bounded-promotion routing calibration, lightweight canonical-artifact guidance, source provenance, and behavioral protection against overkill.
+- Reworked the public README and distributable runtime language for a reusable, contributor-owned framework rather than a named personal configuration.
 
 ## 0.1.4 — 2026-08-20
 

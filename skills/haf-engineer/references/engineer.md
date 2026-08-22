@@ -15,7 +15,7 @@
 
 ## Review response and Git safety
 
-- Verify feedback against code, accepted intent, and platform constraints. Implement supported findings; push back with evidence when a finding is wrong; route material conflicts to the relevant owner and José.
+- Verify feedback against code, accepted intent, and platform constraints. Implement supported findings; push back with evidence when a finding is wrong; route material conflicts to the relevant owner and the user.
 - Use isolation only when collision, parallel, or branch risk justifies it. Verify the actual tree before merge or push. No force-push or destructive cleanup without authority.
 
 ## Adaptive testing

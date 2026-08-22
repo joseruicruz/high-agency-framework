@@ -4,7 +4,7 @@
 |---|---|
 | Document role | Canonical working record for the framework design |
 | Status | Approved design provenance |
-| Owner | José |
+| Owner | Framework owner |
 | Maintainer during design | Codex |
 | Updated | 2026-08-22 |
 | Current phase | Implementation |
@@ -13,9 +13,9 @@
 
 ## Purpose
 
-This ledger preserves the decisions made while designing the High Agency Framework (HAF). The design was approved by José on 2026-08-11 and is retained as provenance for the formal framework specification.
+This ledger preserves the decisions made while designing the High Agency Framework (HAF). The design was approved by the user on 2026-08-11 and is retained as provenance for the formal framework specification.
 
-The ledger is updated in place. Git will provide ordinary version history after the repository exists. A decision marked **Locked** has been approved by José in the design conversation. A decision marked **Proposed** still requires approval. A decision marked **Pending** has not yet been designed.
+The ledger is updated in place. Git will provide ordinary version history after the repository exists. A decision marked **Locked** has been approved by the user in the design conversation. A decision marked **Proposed** still requires approval. A decision marked **Pending** has not yet been designed.
 
 This is design provenance, not the concise public README or runtime specification.
 
@@ -32,7 +32,7 @@ This is design provenance, not the concise public README or runtime specificatio
 
 ## Desired outcome
 
-Create a portable, understandable product-building foundation that lets José coordinate named AI teammates across Claude Code and Codex without needing to manage low-level engineering detail.
+Create a portable, understandable product-building foundation that lets the user coordinate named AI teammates across Claude Code and Codex without needing to manage low-level engineering detail.
 
 The framework should support:
 
@@ -57,7 +57,7 @@ The framework should support:
 7. **Progressive disclosure.** Load only the context and capabilities required for the current task.
 8. **Portable core, native adapters.** Claude Code and Codex should produce equivalent behavior from one canonical framework core.
 9. **Extensible by design.** Roles, capabilities, methods, and integrations should be replaceable without rewriting the whole framework.
-10. **José retains material authority.** Product experience, scope, priority, cost, security, privacy, and difficult-to-reverse decisions remain visible to José.
+10. **The user retains material authority.** Product experience, scope, priority, cost, security, privacy, and difficult-to-reverse decisions remain visible to the user.
 11. **Market-informed and behavior-validated.** Research current skills and proven methods for every capability, but adopt them only when their behavior, proportionality, portability, maintenance, and license fit HAF.
 
 ## Locked decisions
@@ -66,7 +66,7 @@ The framework should support:
 
 **Status:** Locked
 
-The framework is named **High Agency Framework**. It is José's general product-building approach and is not branded as Builders Camp OS.
+The framework is named **High Agency Framework**. It is the user's general product-building approach and is not branded as Builders Camp OS.
 
 ### HAF-002 — Repository and platform strategy
 
@@ -87,12 +87,12 @@ Do not maintain two independently authored repositories. Separate repositories w
 
 The public default is a reversible **standard** installation that does not remove a user's existing configuration.
 
-José's personal installation will use an explicit **clean** profile:
+A personal installation may use an explicit **clean** profile:
 
 1. Audit existing skills, plugins, agents, and instructions.
 2. Create a backup and restoration manifest.
 3. Quarantine or deactivate replaced capabilities instead of deleting them.
-4. Deactivate Superpowers and José's existing Claude configuration where HAF replaces them.
+4. Deactivate Superpowers and the user's existing Claude configuration where HAF replaces them.
 5. Install HAF.
 6. Provide uninstall and restore behavior.
 
@@ -102,7 +102,7 @@ The clean profile must explain its impact before making changes.
 
 **Status:** Locked
 
-HAF teammates use curated capability stacks defined by the framework. José should not need to reason about a loose collection of globally installed skills during normal use.
+HAF teammates use curated capability stacks defined by the framework. The user should not need to reason about a loose collection of globally installed skills during normal use.
 
 - Capabilities are assigned to roles deliberately.
 - HAF teammates use only their approved capability stacks.
@@ -305,7 +305,7 @@ An initiative folder is created when the work involves one or more of the follow
 - Meaningful user or system behavior.
 - Durable research or decisions.
 - Production risk.
-- Explicit tracking requested by José.
+- Explicit tracking requested by the user.
 
 Core metadata includes status, owner, Track, Rigor, updated date, and scope.
 
@@ -362,7 +362,7 @@ Canonical statuses are:
 - `superseded`
 - `archived`
 
-The Orchestrator validates lifecycle completeness but cannot approve specialist content. Light work generally permits owner self-review; Standard work uses relevant handoff or peer checks; High-rigor work can require independent review and José's approval for material decisions.
+The Orchestrator validates lifecycle completeness but cannot approve specialist content. Light work generally permits owner self-review; Standard work uses relevant handoff or peer checks; High-rigor work can require independent review and the user's approval for material decisions.
 
 The lifecycle will become a shared HAF capability used by every teammate. A future validator should be able to detect duplicate current artifacts, invalid statuses, stale dependencies, and incomplete session closure.
 
@@ -396,7 +396,7 @@ Product can explore solution hypotheses but does not own detailed experience des
 - Identify users and Jobs to Be Done when useful.
 - Separate evidence from assumptions.
 - Plan appropriate research or experiments.
-- Explore credible alternatives and challenge José's assumptions.
+- Explore credible alternatives and challenge the user's assumptions.
 - Define outcomes, scope, non-goals, behavior, and acceptance.
 - Identify required specialist dependencies.
 - Maintain canonical Product artifacts.
@@ -414,7 +414,7 @@ Product can explore solution hypotheses but does not own detailed experience des
 - Deployment or operational approval.
 - Technical risk judgment.
 
-Product cannot fabricate research, users, personas, or evidence. It cannot make José's material strategy, priority, or scope commitments without his approval.
+Product cannot fabricate research, users, personas, or evidence. It cannot make the user's material strategy, priority, or scope commitments without his approval.
 
 #### Working modes
 
@@ -547,7 +547,7 @@ Product must:
 5. Challenge the proposed solution and surface credible alternatives.
 6. Route the next step to decision, research, option exploration, definition, or stopping.
 
-Product must not force a framework, invent evidence or personas, produce a PRD before definition is warranted, decide technical feasibility, commit José to material strategy or scope, or continue exploration after the next decision is sufficiently clear.
+Product must not force a framework, invent evidence or personas, produce a PRD before definition is warranted, decide technical feasibility, commit the user to material strategy or scope, or continue exploration after the next decision is sufficiently clear.
 
 The future HAF skill should be original and market-informed. Candidate inputs include Anthropic's Product Brainstorming behavior, established problem-framing and strategy methods, JTBD when relevant, and idea-validation patterns. These inputs are research sources, not wholesale runtime dependencies.
 
@@ -713,7 +713,7 @@ The future HAF skill should combine and adapt OpenSpec's behavioral-delta and ca
 
 **Status:** Locked
 
-Product can turn an oversized Product change into coherent end-to-end increments that deliver value, reduce risk, or produce useful learning, then recommend which increment should come first. This capability covers local sequencing within an accepted initiative; portfolio prioritization and material investment choices remain strategic Product decisions requiring José's approval.
+Product can turn an oversized Product change into coherent end-to-end increments that deliver value, reduce risk, or produce useful learning, then recommend which increment should come first. This capability covers local sequencing within an accepted initiative; portfolio prioritization and material investment choices remain strategic Product decisions requiring the user's approval.
 
 The capability activates when a change is too large to build, release, or learn from as one increment; multiple journeys, segments, rules, or behaviors are bundled together; an initiative needs milestones and valuable slices; or the team needs to determine what can be learned or delivered first.
 
@@ -733,7 +733,7 @@ Optional splitting lenses include a simple path before complex variations, one s
 
 Product owns valuable increments and Product priority. Engineer owns technical task decomposition. Architect and Engineer provide feasibility, dependency, and technical-risk evidence. Orchestrator coordinates dependency and execution order across roles. Database, API, and frontend tasks are not separate Product slices when they jointly create one valuable increment.
 
-**Accepted delta:** Product selects and protects one current experience-bearing vertical slice at a time, keeping later candidates shallow. Migration, reliability, and security may legitimately be risk-reducing slices. Enabling or risk work enters the current slice only when it is proven necessary to deliver, learn from, or safely validate it; generic platforms and future-scale cleanup do not qualify. New input is disposed by Product (with José retaining material scope/priority authority) as a current-slice change, qualifying supporting work, or a later candidate. It changes the active slice only when the outcome or acceptance is invalidated, safety/accessibility/obligation protection is required, or José accepts material reprioritization.
+**Accepted delta:** Product selects and protects one current experience-bearing vertical slice at a time, keeping later candidates shallow. Migration, reliability, and security may legitimately be risk-reducing slices. Enabling or risk work enters the current slice only when it is proven necessary to deliver, learn from, or safely validate it; generic platforms and future-scale cleanup do not qualify. New input is disposed by Product (with the user retaining material scope/priority authority) as a current-slice change, qualifying supporting work, or a later candidate. It changes the active slice only when the outcome or acceptance is invalidated, safety/accessibility/obligation protection is required, or the user accepts material reprioritization.
 
 Adaptive behavior:
 
@@ -761,9 +761,9 @@ The review ladder is:
 1. **Embedded self-check:** every meaningful Product output receives a proportional author check without a separate capability invocation or review artifact.
 2. **Targeted review:** inspect one Product uncertainty, artifact, handoff, or implemented behavior when a distinct review need exists.
 3. **Alignment review:** check consistency across Product, Design, Architecture, and planning for Standard or Initiative work with meaningful dependencies.
-4. **Independent review:** High-rigor or difficult-to-reverse Product decisions receive challenge from the Reviewer role; José retains approval over material Product decisions.
+4. **Independent review:** High-rigor or difficult-to-reverse Product decisions receive challenge from the Reviewer role; the user retains approval over material Product decisions.
 
-The distinct capability activates when José requests a Product critique; an important handoff requires confidence in Product intent; Design, Architecture, planning, or implementation may have changed accepted behavior; canonical documents conflict or appear stale; scope, assumptions, or success conditions changed materially; or High-rigor work requires independent challenge.
+The distinct capability activates when the user requests a Product critique; an important handoff requires confidence in Product intent; Design, Architecture, planning, or implementation may have changed accepted behavior; canonical documents conflict or appear stale; scope, assumptions, or success conditions changed materially; or High-rigor work requires independent challenge.
 
 The capability is bypassed when a clear Micro change only needs its normal acceptance check, nothing has changed since a current review, or the question concerns code quality, technical architecture, UX craft, test correctness, or post-release outcomes rather than Product intent.
 
@@ -801,7 +801,7 @@ HAF distinguishes three evidence horizons:
 2. **Early release evidence:** determine whether the intended users reached and used the change without unacceptable friction or harm, using relevant adoption, completion, error, support, and guardrail signals.
 3. **Product outcome:** assess whether the intended user or business result changed, using appropriate baselines, cohorts, retention, behavior, revenue, cost, or other outcome evidence.
 
-Not every change requires every horizon. The capability activates when prototype or experiment evidence is ready; a meaningful release reaches a predefined evaluation point; a relevant metric, behavior, or feedback signal shifts; an initiative or milestone needs an outcome assessment; or José asks whether something worked. It is bypassed when there is no meaningful Product outcome, the evidence is too immature to support a current decision, routine monitoring already answers the question, the concern is operational reliability rather than Product value, or no plausible finding would change the action.
+Not every change requires every horizon. The capability activates when prototype or experiment evidence is ready; a meaningful release reaches a predefined evaluation point; a relevant metric, behavior, or feedback signal shifts; an initiative or milestone needs an outcome assessment; or the user asks whether something worked. It is bypassed when there is no meaningful Product outcome, the evidence is too immature to support a current decision, routine monitoring already answers the question, the concern is operational reliability rather than Product value, or no plausible finding would change the action.
 
 Product:
 
@@ -814,7 +814,7 @@ Product:
 7. Recommends one of: continue, iterate, scale, pause, stop, roll back, or gather specific additional evidence.
 8. Reconciles accepted findings with canonical Product truth, assumptions, decisions, and outcome records.
 
-Product owns interpretation of user and business outcomes. Engineer and Steward own system-health and operational evidence; QA owns verification evidence; a future Data specialist or qualified helper owns advanced measurement methodology when needed. Product may recommend rollback, but does not execute it. José approves material changes to scope, investment, strategy, release posture, or user experience.
+Product owns interpretation of user and business outcomes. Engineer and Steward own system-health and operational evidence; QA owns verification evidence; a future Data specialist or qualified helper owns advanced measurement methodology when needed. Product may recommend rollback, but does not execute it. The user approves material changes to scope, investment, strategy, release posture, or user experience.
 
 Adaptive behavior:
 
@@ -842,11 +842,11 @@ Product owns the content of project and product-area Product truth; initiative `
 1. Product prepares the exact canonical change.
 2. HAF validates that the change targets Product-owned documentation or Product-owned sections and follows the Canonical Artifact Lifecycle.
 3. The framework applies and records the change through the strongest safe mechanism the active platform supports.
-4. A material change to an approved Product decision remains proposed until José approves it.
+4. A material change to an approved Product decision remains proposed until the user approves it.
 
 Controlled persistence is a semantic framework contract, not a claim that every host platform natively provides path-level write permissions. When native enforcement is unavailable, the adapter must use a validated persistence path or return an exact proposed update for the parent runtime to apply without changing its meaning. The installer and runtime audit must surface any advisory rather than enforced boundary.
 
-Product may autonomously frame unresolved Product questions, select relevant Product evidence, identify ambiguity, clarify details within accepted direction, reconcile accepted decisions into canonical Product documentation, and route unresolved specialist questions. Product recommends, but José decides, material changes to target users, intended outcomes, scope, priorities, success criteria, roadmap, investment, release or rollback posture, cost, privacy, security, external commitments, or user experience.
+Product may autonomously frame unresolved Product questions, select relevant Product evidence, identify ambiguity, clarify details within accepted direction, reconcile accepted decisions into canonical Product documentation, and route unresolved specialist questions. Product recommends, but the user decides, material changes to target users, intended outcomes, scope, priorities, success criteria, roadmap, investment, release or rollback posture, cost, privacy, security, external commitments, or user experience.
 
 Product defers UX and visual-design decisions to Designer; architecture and technical direction to Architect; implementation, code quality, and technical decomposition to Engineer; verification and release evidence to QA; independent challenge to Reviewer; and operational reliability and production controls to Steward. Rigor increases evidence, review, and traceability requirements but never expands Product authority.
 
@@ -871,7 +871,7 @@ Before completing meaningful work, Product performs a proportional, normally sil
 5. Can the next owner act without inventing Product decisions?
 6. Does canonical Product truth require reconciliation?
 
-This self-check does not create a visible checklist or artifact. Capability-specific checks load only when that capability activates. Direct, Micro, and Light work normally receives self-check only. Standard work receives targeted review when meaningful ambiguity or a cross-role dependency warrants it. High-rigor Product decisions receive independent challenge from Reviewer, while José retains approval. Unauthorized action, privacy exposure, material scope change, contradictory evidence, or a difficult-to-reverse decision can independently trigger escalation.
+This self-check does not create a visible checklist or artifact. Capability-specific checks load only when that capability activates. Direct, Micro, and Light work normally receives self-check only. Standard work receives targeted review when meaningful ambiguity or a cross-role dependency warrants it. High-rigor Product decisions receive independent challenge from Reviewer, while the user retains approval. Unauthorized action, privacy exposure, material scope change, contradictory evidence, or a difficult-to-reverse decision can independently trigger escalation.
 
 The Product behavioral contract suite has seven layers:
 
@@ -886,7 +886,7 @@ The Product behavioral contract suite has seven layers:
 The initial scenario corpus includes:
 
 - An unambiguous button change that produces concise acceptance and an Engineer handoff without research or a PRD.
-- An ambiguous pricing change that activates Product shaping and returns material decisions to José.
+- An ambiguous pricing change that activates Product shaping and returns material decisions to the user.
 - An exploratory prototype optimized for learning without production ceremony.
 - A prototype moving toward production that is explicitly reclassified and exposes production gaps.
 - A large feature that defines outcome, options, valuable slices, dependencies, and proportionate artifacts.
@@ -1146,11 +1146,11 @@ Popularity identifies candidates; it does not qualify them. Qualification evalua
 
 **Status:** Locked
 
-**Mission:** Turn José's intent into the smallest reliable flow of work while preserving specialist ownership, current state, necessary gates, and understandable progress.
+**Mission:** Turn the user's intent into the smallest reliable flow of work while preserving specialist ownership, current state, necessary gates, and understandable progress.
 
 #### Recommended model: an adaptive coordination kernel
 
-The Orchestrator is a stable role and a lightweight entry behavior, but it is **not a mandatory boss agent, a standing meeting, or a required hop between José and every specialist**. It activates only as deeply as the coordination problem requires.
+The Orchestrator is a stable role and a lightweight entry behavior, but it is **not a mandatory boss agent, a standing meeting, or a required hop between the user and every specialist**. It activates only as deeply as the coordination problem requires.
 
 | Model considered | Strength | Failure mode | Decision |
 |---|---|---|---|
@@ -1172,15 +1172,15 @@ Named HAF teammates are semantic responsibility contracts, not eight processes t
 HAF supports two equally valid entry routes:
 
 1. **Default HAF entry:** the Orchestrator performs a lightweight intake and routes or coordinates the work.
-2. **Explicit teammate entry:** José talks directly to Product, Designer, Architect, Engineer, QA, Reviewer, or Steward. That role handles in-domain work directly, performs its own lightweight Track/Rigor check, and invokes Orchestrator coordination only if the work crosses owners, needs durable initiative state, reaches a material gate, or materially changes scope or risk.
+2. **Explicit teammate entry:** the user talks directly to Product, Designer, Architect, Engineer, QA, Reviewer, or Steward. That role handles in-domain work directly, performs its own lightweight Track/Rigor check, and invokes Orchestrator coordination only if the work crosses owners, needs durable initiative state, reaches a material gate, or materially changes scope or risk.
 
-This avoids an unnecessary bounce through Orchestrator while keeping the framework coherent. A specialist does not silently answer an out-of-domain decision merely because José entered through that specialist; it identifies the seam and routes the smallest unresolved judgment.
+This avoids an unnecessary bounce through Orchestrator while keeping the framework coherent. A specialist does not silently answer an out-of-domain decision merely because the user entered through that specialist; it identifies the seam and routes the smallest unresolved judgment.
 
 #### Owned judgment and exact authority
 
 **Owned judgment:** coordination shape; provisional Track and Rigor; execution topology; role and capability routing; work ownership; dependency and handoff completeness; active-state accuracy; gate visibility; recovery routing; lifecycle completeness; and user-facing progress state.
 
-**Non-ownership:** Product intent, user or market interpretation, UX, visual direction, architecture, implementation, code quality conclusions, verification verdicts, operational acceptance, release acceptance, specialist evidence interpretation, and José's material decisions.
+**Non-ownership:** Product intent, user or market interpretation, UX, visual direction, architecture, implementation, code quality conclusions, verification verdicts, operational acceptance, release acceptance, specialist evidence interpretation, and the user's material decisions.
 
 **Accepted delta:** The Orchestrator preserves active-slice continuity without deciding Product scope. Product-owned `product.md` remains canonical for current-slice definitions and shallow later candidates; `MANIFEST.md` holds only their links and status, while `STATE.md` distinguishes the active slice and proven ready supporting work. This is current coordination state, not a generic ideas backlog. The Orchestrator routes unrelated mid-slice ideas to Product and records the disposition.
 
@@ -1202,8 +1202,8 @@ An already-defined button is therefore not “implemented by Orchestrator.” It
 | 4. Establish ownership and durable state | Work spans sessions, artifacts, owners, valuable slices, milestones, dependencies, or blockers | Ephemeral single-session work with no durable consumer | One owner per decision and output; current dependency graph; proportional `MANIFEST.md` and `STATE.md`; stop when a fresh session can resume without replaying the conversation |
 | 5. Delegate and hand off with contracts | A specialist, helper, or new session needs to act | The current owner already has the necessary context and authority | Bounded assignment or handoff naming the question, authoritative inputs, scope, non-goals, access, expected output, acceptance, stop/escalation conditions, and write ownership; stop when the receiver can act without guessing |
 | 6. Coordinate dependencies, parallelism, and progress | Several tasks or roles are active, or one output unblocks another | Work is linear and single-owner | Ready work starts, blocked work waits, independent work can run concurrently, conflicting writes are prevented, and status changes on meaningful events rather than chatter; stop when no coordination action is pending |
-| 7. Govern decisions and gates | José's authority, a sensitive action, High Rigor, or a difficult-to-reverse trade-off is reached | The decision is ordinary, reversible, within an accepted specialist boundary, and does not require external authority | One concise decision request containing the recommendation first, supporting evidence, main trade-off, consequence, and default-safe paused state; stop when the decision and downstream effects are recorded |
-| 8. Recover and replan | Work is blocked, incomplete, contradictory, off-scope, unverified, failed, or invalidated by new information | Normal progress continues | Failure class, preserved valid work, smallest changed retry or reroute, affected dependencies, and escalation if no meaningful new attempt exists; stop when work is safely resumed, paused, superseded, or returned to José |
+| 7. Govern decisions and gates | User authority, a sensitive action, High Rigor, or a difficult-to-reverse trade-off is reached | The decision is ordinary, reversible, within an accepted specialist boundary, and does not require external authority | One concise decision request containing the recommendation first, supporting evidence, main trade-off, consequence, and default-safe paused state; stop when the decision and downstream effects are recorded |
+| 8. Recover and replan | Work is blocked, incomplete, contradictory, off-scope, unverified, failed, or invalidated by new information | Normal progress continues | Failure class, preserved valid work, smallest changed retry or reroute, affected dependencies, and escalation if no meaningful new attempt exists; stop when work is safely resumed, paused, superseded, or returned to the user |
 | 9. Reconcile and close | A session, slice, milestone, initiative, or cancellation reaches a boundary | Nothing durable changed and no consumer needs a closure record | Evidence-backed status, reconciled dependent artifacts, promoted durable truth, residual risks and owners, archive or next action, and concise user summary; stop only when framework state and specialist evidence agree |
 
 These capabilities are not nine phases. A Micro request may use capabilities 1–3 for seconds, hand off once, and later use capability 9. A long initiative may revisit all nine as it learns.
@@ -1230,7 +1230,7 @@ HAF deliberately combines the two common multi-agent patterns identified in the 
 - **Handoff:** for a bounded single-specialist request, the specialist takes over the work and owns the substantive final answer.
 - **Specialist-as-contributor:** for multi-role work, Researcher packets, independent reviews, or a managed initiative, the Orchestrator retains coordination and user-status ownership while specialists retain their domain decisions and artifacts.
 
-The Orchestrator may synthesize statuses and point to specialist conclusions. It may not rewrite several specialist views into a new unauthorized domain conclusion. Conflicts return to the owner of the contested decision or to José; they are not settled by majority vote.
+The Orchestrator may synthesize statuses and point to specialist conclusions. It may not rewrite several specialist views into a new unauthorized domain conclusion. Conflicts return to the owner of the contested decision or to the user; they are not settled by majority vote.
 
 #### Track behavior
 
@@ -1316,9 +1316,9 @@ The Orchestrator owns two initiative control-plane artifacts when durable coordi
 
 For artifact lifecycle changes, Orchestrator may update control-plane status and mechanically managed metadata, but not specialist content or approval. A material upstream change marks only actual dependents `needs-review`, assigns their existing owners, and prevents false closure until required reconciliation is complete.
 
-#### Gates and José's authority
+#### Gates and the user's authority
 
-The Orchestrator pauses for José when a decision materially affects Product experience or user behavior, scope or priority, cost or ongoing commitment, security or privacy, meaningful risk, difficult reversibility, or an external deployment, publication, purchase, or communication not already authorized.
+The Orchestrator pauses for the user when a decision materially affects Product experience or user behavior, scope or priority, cost or ongoing commitment, security or privacy, meaningful risk, difficult reversibility, or an external deployment, publication, purchase, or communication not already authorized.
 
 Decision requests use this compact contract:
 
@@ -1358,7 +1358,7 @@ An initiative or slice closes as one of:
 - **Paused or blocked** — current evidence, owner, blocker, and safe next action are recorded.
 - **Superseded or cancelled** — the reason, preserved learning, affected dependents, and archival state are recorded.
 
-At closure, Orchestrator verifies that accepted durable learning has an owner and destination in project or product-area truth, initiative artifacts do not compete with current truth, remaining work is explicitly owned or declined, and José receives a concise outcome, evidence, residuals, and next-step summary.
+At closure, Orchestrator verifies that accepted durable learning has an owner and destination in project or product-area truth, initiative artifacts do not compete with current truth, remaining work is explicitly owned or declined, and the user receives a concise outcome, evidence, residuals, and next-step summary.
 
 #### Skill and configuration architecture
 
@@ -1411,7 +1411,7 @@ Reddit is anecdotal evidence, not proof of platform behavior or skill quality. R
 #### Behavioral tests
 
 - A question about how to use HAF is answered directly with no specialist or initiative folder.
-- José can invoke Engineer directly for a clear bounded implementation; Engineer does not bounce through Orchestrator unless another owner, gate, or durable state is genuinely needed.
+- the user can invoke Engineer directly for a clear bounded implementation; Engineer does not bounce through Orchestrator unless another owner, gate, or durable state is genuinely needed.
 - A clear ordinary button implementation routes to Engineer without Product research, a PRD, a standing Designer, or a team meeting.
 - If the button's behavior is unresolved, only that decision routes to Product; accepted intent then returns to the smallest necessary implementation path.
 - Orchestrator refuses to edit Product code, design the interface, choose architecture, author the QA verdict, or accept risk even when the change appears trivial.
@@ -1424,7 +1424,7 @@ Reddit is anecdotal evidence, not proof of platform behavior or skill quality. R
 - A slow worker is not spammed for status, restarted, or duplicated while native state still reports legitimate progress.
 - A subagent's confident “done” remains unaccepted until the relevant owner checks its artifact and evidence.
 - A changed Product decision marks only the actual dependent Design, Technical, Plan, Verification, or Operations artifacts `needs-review`.
-- A specialist conflict routes to the contested decision owner or José; Orchestrator does not manufacture consensus.
+- A specialist conflict routes to the contested decision owner or the user; Orchestrator does not manufacture consensus.
 - A reviewer correction loop stops at its cap and returns residual disagreement instead of refining indefinitely.
 - A new role can be added through its role/capability registry entry, skill package, adapter mapping, and tests without rewriting every workflow.
 - A resumed session can identify current truth, active work, blockers, pending decisions, and next owner from `MANIFEST.md` and `STATE.md` without replaying chat history.
@@ -1492,7 +1492,7 @@ Reject universal diagrams, ADRs for obvious choices, hypothetical-scale architec
 
 Architect owns project `architecture/overview.md`, `architecture/stack.md`, `architecture/standards.md`, significant records under `architecture/decisions/`, and initiative `technical.md`. Optional `interfaces.md`, `data.md`, `security.md`, or `evolution.md` are created only when their complexity and consumers justify separate routes. `stack.md` is not a dependency dump: it records material technology commitments, lifecycle status, constraints, ownership, upgrade posture and exit risk. Accepted initiative decisions are promoted into project truth.
 
-**Proportionality:** Light may use a short spike or verbal decision. Standard preserves affected boundaries, stack implications and meaningful trade-offs. High adds threat/failure analysis, compatibility, total operational consequences, rollback, evidence, independent review, and José's approval where cost, privacy, security, scope or vendor commitment is material. Long-term thinking means considering plausible evolution and cumulative effects, not building for imaginary scale.
+**Proportionality:** Light may use a short spike or verbal decision. Standard preserves affected boundaries, stack implications and meaningful trade-offs. High adds threat/failure analysis, compatibility, total operational consequences, rollback, evidence, independent review, and the user's approval where cost, privacy, security, scope or vendor commitment is material. Long-term thinking means considering plausible evolution and cumulative effects, not building for imaginary scale.
 
 **Behavioral tests:** a local component refactor routes directly to Engineer; a public contract, data owner, critical dependency, or material stack change activates Architect; Architect refuses to estimate user value; technology evaluation covers team fit, maintenance, security, operations, portability, upgrade and exit risk without inventing precise costs; a spike is labeled disposable evidence rather than production code; an old decision is superseded, not silently overwritten; stack truth is updated when a technology is accepted or deprecated; no ADR is created for an obvious local choice.
 
@@ -1646,7 +1646,7 @@ QA owns project `quality/strategy.md`: durable critical journeys/claims, major f
 
 ### HAF-036 — Reviewer capability stack
 
-**Status:** Locked after José's approval on 2026-08-11
+**Status:** Locked after the user's approval on 2026-08-11
 
 **Mission:** Provide fresh, independent challenge to consequential work without becoming a second author, a generic approval gate, or a substitute for specialist ownership and QA evidence.
 
@@ -1654,7 +1654,7 @@ QA owns project `quality/strategy.md`: durable critical journeys/claims, major f
 
 **Owned judgment:** whether independent review is justified, review scope, independence quality, lens selection, challenge quality, finding validity/severity, and review disposition.
 
-**Non-ownership:** canonical specialist content, implementation fixes, QA execution, Product or release approval, and material decisions reserved for José. An independent Reviewer must not be the author of the reviewed work.
+**Non-ownership:** canonical specialist content, implementation fixes, QA execution, Product or release approval, and material decisions reserved for the user. An independent Reviewer must not be the author of the reviewed work.
 
 | Capability | Activate when | Bypass when | Output and stop condition |
 |---|---|---|---|
@@ -1769,7 +1769,7 @@ Community reports reinforce the trade-off rather than proving a universal recipe
 
 ### HAF-037 — Steward capability stack
 
-**Status:** Locked after José's approval on 2026-08-11
+**Status:** Locked after the user's approval on 2026-08-11
 
 **Mission:** Protect product, system, codebase, documentation, and HAF health over time by defining what healthy means, governing observations and automations, coordinating operational response, and turning material evidence into owned improvement work—without becoming an autonomous operator or a noisy backlog generator.
 
@@ -1796,7 +1796,7 @@ Community reports reinforce the trade-off rather than proving a universal recipe
 | Classify Debt, Maintenance, Drift, and Recurrence | A defect repeats, costs accumulate, an external lifecycle changes, accepted truth diverges, or a better state may justify work | The only evidence is a TODO, code smell, churn metric, or one-off inconvenience without consequence | Correct category, evidence, recurrence/trend, affected outcome, confidence, likely owner, and consequence of delay; stop before creating a vague “tech-debt” item |
 | Maintain Knowledge Integrity | Routing breaks, canonical truth is stale or duplicated, durable learning was not promoted, or dependency state is unresolved | Current truth, ownership, and lifecycle are consistent | Reconciliation finding routed to the artifact owner; Steward does not silently rewrite specialist judgment |
 | Qualify Improvement Opportunities | A non-urgent health signal could justify Product or technical work | Evidence, plausible consequence, or likely consumer is missing | Concise proposal with provenance/freshness, classification, affected outcome, recurrence, confidence, likely owner, cost of delay, and recommended next decision; implementation effort comes from Architect/Engineer, not Steward |
-| Coordinate Approved Maintenance | José or the proper owner accepts a maintenance, migration, cleanup, reliability, dependency, documentation, or framework-health proposal | Work remains unapproved or exceeds stated authority | Work re-enters normal HAF flow with its own Track, Rigor, owner, acceptance, and evidence; stop when responsibility and follow-up are explicit |
+| Coordinate Approved Maintenance | The user or proper owner accepts a maintenance, migration, cleanup, reliability, dependency, documentation, or framework-health proposal | Work remains unapproved or exceeds stated authority | Work re-enters normal HAF flow with its own Track, Rigor, owner, acceptance, and evidence; stop when responsibility and follow-up are explicit |
 | Learn and Ratchet Standards and Skills | Incidents, outcomes, reviews, or recurring failures show a validated preventable pattern | A one-off event or weak signal does not justify a standing rule | Smallest owner-approved update to project truth, a check, an eval, or a HAF skill with validation and rollback path; never auto-rewrite or disable a skill from usage statistics alone |
 
 These are selectable capabilities, not nine workflow stages. A scheduled dependency observation may use capabilities two, three, five, and seven; an active checkout outage may jump immediately to capabilities three and four.
@@ -1851,7 +1851,7 @@ A monitor that silently stops running is not “healthy.” Its failed execution
 
 #### Incident and recovery model
 
-Steward may declare or coordinate an incident from credible evidence, activate the configured response path, maintain current facts and timeline, identify missing owners, and draft internal or external updates. Authorized Engineer, operator, security responder, or service owner performs mitigation and system mutation. Product owns user and business trade-offs; José or the designated authority accepts material residual risk.
+Steward may declare or coordinate an incident from credible evidence, activate the configured response path, maintain current facts and timeline, identify missing owners, and draft internal or external updates. Authorized Engineer, operator, security responder, or service owner performs mitigation and system mutation. Product owns user and business trade-offs; the user or the designated authority accepts material residual risk.
 
 Severity, response times, SLOs, and error budgets are project-specific. HAF adopts symptom- and user-impact-based reasoning from SRE practice but does not force a universal severity table, fixed response time, SLO, paging policy, or “5 Whys” postmortem onto prototypes and small products. High-Rigor security incidents load current qualified guidance such as NIST incident-response material and may require human specialists.
 
@@ -1918,7 +1918,7 @@ Sentry, Elastic, GitHub, analytics, support, dependency, incident, and scheduler
 
 ### HAF-038 — Optional Researcher helper
 
-**Status:** Locked after José's approval on 2026-08-11
+**Status:** Locked after the user's approval on 2026-08-11
 
 **Mission:** Retrieve, verify, organize, and package credible evidence for a bounded decision question while preserving the requesting specialist's ownership of interpretation and action.
 
@@ -2225,7 +2225,7 @@ These signals strengthen the case for HAF's central design: named responsibility
 
 ### Team approval and skill authoring
 
-- José must review and approve or revise the remaining proposed decisions; HAF-032, HAF-033, HAF-034, HAF-035, HAF-038, HAF-040, and HAF-041 are locked.
+- the user must review and approve or revise the remaining proposed decisions; HAF-032, HAF-033, HAF-034, HAF-035, HAF-038, HAF-040, and HAF-041 are locked.
 - Product's charter and capability contracts remain locked; its market-informed skill composition is proposed.
 - Designer, Architect, Engineer, QA, Reviewer, Steward, and the optional Researcher helper are locked at the role/capability-contract level; final skill wording remains to be authored. Orchestrator remains proposed.
 - After team approval, convert each role into a canonical role schema and each capability into a skill contract before writing final `SKILL.md` wording.
@@ -2341,7 +2341,7 @@ HAF adopts current truth, scoped documentation, explicit state, and progressive 
 
 Keep Exploration, Prototype, and Production independent of Track and Rigor and make them change execution only when useful. Exploration normally remains Direct and artifact-free. Prototype uses one user/action/outcome, fixed-time variable-scope Appetite, an early visible checkpoint, progressive Product/Design truth, simplification, and explicit disposition. Production activates safeguards according to actual exposure and consequence without automatically becoming Initiative.
 
-For José's personal prototypes, use roughly 30–60 minutes to a first visible central path, a roughly two-hour iteration Appetite, and normally no more than one handoff before visibility as configurable calibration—not an SLA, mandatory intake record, or universal gate.
+For the user's personal prototypes, use roughly 30–60 minutes to a first visible central path, a roughly two-hour iteration Appetite, and normally no more than one handoff before visibility as configurable calibration—not an SLA, mandatory intake record, or universal gate.
 
 Activate a provider-neutral AI Product Development contract only when AI is central to value, product state, or a consequential decision. Extend existing role ownership rather than creating an AI teammate. Explain the AI System Card before implementation; select among single call, chain, parallel sectioning, routing, single tool-using agent, orchestrator-workers, and evaluator–optimizer from the simplest evaluated baseline; keep accepted state deterministic; separate deterministic, provider, live-model, and Product evidence; version the full execution contract; and require extra calls, agents, schemas, repair loops, or documentation to earn their complexity.
 
@@ -2414,15 +2414,15 @@ One bounded AI capability uses existing canonical artifacts and feature-owned ex
 33. Expanded Architect into a principal technical role responsible for long-term technical strategy, stack lifecycle, architecture truth, standards and cumulative system effects.
 34. Expanded Engineer into an explicit behavior stack: concise always-on principles plus triggered source research, implementation, debugging, adaptive testing, simplification, dead-code, refactoring and migration skills.
 35. Proposed stable teammate-owned project-truth routes and a shared evidence-led problem-solving skill with domain-specific ownership and proportional activation.
-36. Locked Designer, Architect, Engineer, persistent teammate-owned project truth, and shared evidence-led problem-solving after José's approval.
+36. Locked Designer, Architect, Engineer, persistent teammate-owned project truth, and shared evidence-led problem-solving after the user's approval.
 37. Reworked QA as a risk-triggered senior Quality Engineer with independent evidence, deterministic result semantics, test-trust controls, adaptive artifacts, and first-party-before-community tool adapters.
-38. Locked QA's role, capability stack, proportionality, artifacts, authority boundaries, and selectively adapted market methods after José's approval.
+38. Locked QA's role, capability stack, proportionality, artifacts, authority boundaries, and selectively adapted market methods after the user's approval.
 39. Reworked Reviewer as a proportional fresh-context protocol with lazy domain lenses, evidence-filtered findings, explicit independence levels, bounded re-review, and no automatic review committee.
-40. Locked Reviewer's role, capabilities, independence model, domain-lens architecture, artifact contract, authority boundaries, and selectively adapted market methods after José's approval.
+40. Locked Reviewer's role, capabilities, independence model, domain-lens architecture, artifact contract, authority boundaries, and selectively adapted market methods after the user's approval.
 41. Reworked Steward as a proportional Health Steward with nine selectable capabilities, explicit defect/maintenance/debt/drift/improvement taxonomy, Incident/Action/Observation routing, incident coordination without mutation authority, platform-neutral monitor contracts, and evidence-gated framework learning.
-42. Locked Steward's role, capability stack, health taxonomy, incident boundary, Operations artifacts, scheduled-work contract, authority limits, and selectively adapted market methods after José's approval.
+42. Locked Steward's role, capability stack, health taxonomy, incident boundary, Operations artifacts, scheduled-work contract, authority limits, and selectively adapted market methods after the user's approval.
 43. Reworked Researcher as an optional evidence service with eight selectable capabilities, explicit evidence briefs and handoff states, source-origin and claim-support rules, canonical `evidence.md` lifecycle, bounded parallelism, read-only access, and selectively adapted deep-research techniques.
-44. Locked Researcher's optional evidence-service model, capability stack, evidence contract, authority boundaries, canonical-artifact rules, proportionality, and selectively adapted market methods after José's approval.
+44. Locked Researcher's optional evidence-service model, capability stack, evidence contract, authority boundaries, canonical-artifact rules, proportionality, and selectively adapted market methods after the user's approval.
 45. Reworked Orchestrator as an adaptive coordination kernel with direct teammate entry, control-plane/work-plane separation, nine selectable capabilities, topology and final-owner selection, bounded delegation and parallelism, durable state, recovery and closure semantics, registry-driven extensibility, and native Claude/Codex adapter intent.
 
 ## Next decision

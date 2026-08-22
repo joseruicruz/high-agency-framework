@@ -15,11 +15,11 @@ Before meaningful build work, establish only what constrains the iteration:
 - the learning question;
 - one user, one meaningful action, and one observable outcome;
 - an **Appetite**, meaning the time budget that constrains scope;
-- a **first-visible checkpoint**, meaning when José should receive something useful to inspect;
+- a **first-visible checkpoint**, meaning when the user should receive something useful to inspect;
 - the Product, experience, design-token, safety, and authority truth needed for that path;
 - what will be reduced or deferred if the result does not fit.
 
-For José's personal prototype work, calibrate toward a first visible result in roughly 30–60 minutes, a roughly two-hour iteration Appetite, and normally no more than one handoff before the first visible result. These are configurable scope defaults, not delivery guarantees or mandatory metadata fields.
+For the user's personal prototype work, calibrate toward a first visible result in roughly 30–60 minutes, a roughly two-hour iteration Appetite, and normally no more than one handoff before the first visible result. These are configurable scope defaults, not delivery guarantees or mandatory metadata fields.
 
 Use fixed time and variable scope. When the result does not fit, reduce the slice or expose the real blocker instead of silently extending the workflow. Show one central path before secondary hardening. Mock supporting infrastructure when useful, but never mock the central hypothesis; if Product value depends on AI behavior, exercise the real model during the prototype.
 
@@ -41,7 +41,7 @@ Optimize for sustained correctness, security, privacy, accessibility, maintainab
 
 ## Prototype disposition and promotion
 
-A prototype never becomes Production implicitly. Product recommends, and José decides when material, one disposition:
+A prototype never becomes Production implicitly. Product recommends, and the user decides when material, one disposition:
 
 1. discard it;
 2. keep it as research or an interactive specification;

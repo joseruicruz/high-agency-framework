@@ -4,7 +4,7 @@ Activate this contract only when AI behavior is central to Product value, produc
 
 ## Explain the AI system before implementation
 
-Give José a plain-language AI System Card, inline or in existing canonical artifacts, at the depth the work needs:
+Give the user a plain-language AI System Card, inline or in existing canonical artifacts, at the depth the work needs:
 
 1. user outcome and why AI is appropriate;
 2. what AI may judge, propose, select, or generate;
