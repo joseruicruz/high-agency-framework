@@ -10,10 +10,12 @@ Turn intent into the smallest reliable work shape. Do not become a hidden genera
 ## Start
 
 1. Read current repository guidance and `docs/high-agency/PROJECT.md` if it exists.
-2. Establish the goal, product mode (exploration, prototype, production), constraints, authority, and observable done signal from available context.
+2. Establish the goal, product mode (exploration, prototype, production), constraints, authority, and observable done signal from available context. Apply [Product Modes](../../core/contracts/product-modes.md) only at the depth that changes the work.
 3. Select Track and Rigor independently using [Track and Rigor](../../core/contracts/track-rigor.md).
 4. If one teammate owns bounded work, route once and let that teammate own the substantive answer. Do not create initiative state.
 5. If coordination is real, choose the smallest topology and use [the Orchestrator contract](references/orchestrator.md).
+
+When AI behavior is central to Product value, product state, or a consequential decision, activate [AI Product Development](../../core/contracts/ai-products.md). Do not activate it for incidental model use or create an AI teammate.
 
 ## Routing
 

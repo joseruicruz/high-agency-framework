@@ -124,6 +124,8 @@ def validate(root):
     for required in (
         "core/contracts/communication.md",
         "core/contracts/track-rigor.md",
+        "core/contracts/product-modes.md",
+        "core/contracts/ai-products.md",
         "core/contracts/artifacts.md",
         "core/contracts/evidence.md",
         "core/contracts/handoffs.md",

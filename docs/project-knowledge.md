@@ -30,6 +30,8 @@ initiatives/
 
 Empty routes are acceptable at initialization: they make ownership and navigation explicit. Remove a route if the product genuinely has no consumer for it.
 
+When several meaningful AI capabilities need a shared map, `docs/high-agency/ai/` may index accepted system and evaluation truth. A single bounded AI capability should use the existing owner artifacts instead. Keep executable prompts and evaluation cases with source code and link them; do not duplicate them into prose.
+
 ## Initiative scope
 
 Every managed Initiative has `MANIFEST.md` and `STATE.md`. Optional current-truth files are selected by need:
@@ -43,6 +45,8 @@ Every managed Initiative has `MANIFEST.md` and `STATE.md`. Optional current-trut
 - `review.md`: durable consequential findings and disposition.
 - `operations.md`: rollout, health, recovery, monitoring, maintenance.
 - `outcome.md`: observed result, decision, promoted truth, residual work.
+
+When AI is central, these existing files collectively carry the conditional AI System Card: Product capability and authority, verification/correction experience, technical workflow and context, evaluation evidence, and Production operations. AI presence alone does not make every file necessary.
 
 ## Canonical lifecycle
 

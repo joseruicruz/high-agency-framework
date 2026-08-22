@@ -6,7 +6,7 @@
 | Status | Approved design provenance |
 | Owner | José |
 | Maintainer during design | Codex |
-| Updated | 2026-08-11 |
+| Updated | 2026-08-22 |
 | Current phase | Implementation |
 | Current focus | v0.1 packaging, adapters, validation, and installation |
 | Implementation status | Started 2026-08-11 |
@@ -28,6 +28,7 @@ This is design provenance, not the concise public README or runtime specificatio
 - Researcher's optional evidence-service model, capabilities, access boundaries, outputs, market inputs, and proportionality rules are locked.
 - Orchestrator's adaptive-kernel charter, capability stack, access boundary, outputs, market inputs, and proportionality rules are approved.
 - The full team design and original-HAF/selective-market-method strategy are approved for v0.1 implementation.
+- Product modes now have proportional operational contracts, and central AI capabilities activate a provider-neutral AI Product Development profile without adding a teammate or mandatory artifact system.
 
 ## Desired outcome
 
@@ -2334,11 +2335,25 @@ The direction carried into HAF is to prefer behavior-focused, testable, progress
 
 HAF adopts current truth, scoped documentation, explicit state, and progressive context loading. It adds a generic cross-role dependency and reconciliation lifecycle so that Product, Design, Architecture, Engineering, QA, and Operations remain aligned.
 
+### HAF-042 — Operational Product modes and conditional AI Product Development
+
+**Status:** Locked
+
+Keep Exploration, Prototype, and Production independent of Track and Rigor and make them change execution only when useful. Exploration normally remains Direct and artifact-free. Prototype uses one user/action/outcome, fixed-time variable-scope Appetite, an early visible checkpoint, progressive Product/Design truth, simplification, and explicit disposition. Production activates safeguards according to actual exposure and consequence without automatically becoming Initiative.
+
+For José's personal prototypes, use roughly 30–60 minutes to a first visible central path, a roughly two-hour iteration Appetite, and normally no more than one handoff before visibility as configurable calibration—not an SLA, mandatory intake record, or universal gate.
+
+Activate a provider-neutral AI Product Development contract only when AI is central to value, product state, or a consequential decision. Extend existing role ownership rather than creating an AI teammate. Explain the AI System Card before implementation; select among single call, chain, parallel sectioning, routing, single tool-using agent, orchestrator-workers, and evaluator–optimizer from the simplest evaluated baseline; keep accepted state deterministic; separate deterministic, provider, live-model, and Product evidence; version the full execution contract; and require extra calls, agents, schemas, repair loops, or documentation to earn their complexity.
+
+One bounded AI capability uses existing canonical artifacts and feature-owned executable prompts/evals. A project-wide AI map or shared runtime appears only from demonstrated navigation or reuse need. Prototype-to-Production requires an explicit discard, reference, harden, selective-rewrite, or rebuild disposition and preserves validated learning regardless of code disposition.
+
 ## Risks being actively managed
 
 | Risk | Current response |
 |---|---|
 | Excessive ceremony | Two-stage capability routing, independent Track/Rigor, ceremony budget, stable artifacts with variable depth |
+| Prototype and AI controls recreate ceremony | Direct Exploration bypass, conditional Appetite and AI activation, existing-role ownership, no mandatory AI artifact, configurable timing, and behavioral no-overkill tests |
+| AI pipeline complexity hardens an unvalidated ontology | Simplest evaluated baseline, contract-surface test, deterministic bookkeeping, locally useful partial results, live Product evaluation, and earned-complexity removal conditions |
 | Orchestrator becomes an unaccountable generalist | Zero implementation authority and explicit role ownership |
 | Prototype shortcuts leak into production | Explicit prototype-to-production reclassification |
 | Documents become stale | Canonical lifecycle, dependency states, session-close reconciliation |

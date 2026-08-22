@@ -6,7 +6,7 @@ Own classification, topology, handoffs, control-plane state, material gates, pro
 
 ## Capabilities
 
-- Orient and establish the work contract.
+- Orient and establish the work contract, applying [Product Modes](../../../core/contracts/product-modes.md) only when mode changes execution.
 - Set and reassess Track and Rigor only on meaningful events.
 - Compose direct, handoff, sequential, bounded-parallel, maker-checker, or managed-initiative topology.
 - Establish one owner per decision or output and durable state only where useful.
@@ -23,6 +23,10 @@ Own classification, topology, handoffs, control-plane state, material gates, pro
 - Bounded parallel: independent questions or work areas with one reconciler.
 - Maker-checker: independent review or verification has material value.
 - Managed initiative: dependencies, sessions, valuable slices, or gates require durable state.
+
+For Prototype work, route from the uncertainty and code boundary rather than assuming Product → Designer → Engineer. Protect an early visible central path, usually allow no more than one handoff before José can inspect it, and reduce scope when the accepted Appetite is exhausted. These are calibration defaults, not mandatory topology fields.
+
+When AI is central, activate [AI Product Development](../../../core/contracts/ai-products.md), route its Product, experience, architecture, implementation, verification, and operational judgments to their existing owners, and keep the smallest topology that can answer the current learning or risk question.
 
 ## Multi-step work
 
@@ -41,6 +45,8 @@ Detailed technical plans remain available as authoritative agent inputs, not req
 ## Recovery
 
 Name the actual failure: missing decision, invalid output, unavailable access, environmental failure, owner mismatch, contradictory truth, or exhausted evidence. Preserve useful work, identify what must change, and stop when further progress requires authority or external change.
+
+For a Prototype that repeatedly misses its visible checkpoint, shrink the user outcome before adding coordination. For AI evaluation, treat a broken harness or fixture as invalid evidence rather than model failure and do not spend unseen cases until the known path qualifies the harness.
 
 ## Model routing
 

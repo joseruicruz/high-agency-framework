@@ -2,6 +2,8 @@
 
 Track controls coordination shape. Rigor controls the evidence and protection needed. They are independent.
 
+Product mode is a third, independent concern: Exploration optimizes for an answer or decision, Prototype for visible learning, and Production for sustained operation. Use [Product Modes](product-modes.md) to make the accepted mode operational without turning it into another coordination or evidence scale.
+
 ## Track
 
 - **Direct:** answer, inspect, explain, or perform one bounded action with no handoff or durable initiative state.
@@ -23,3 +25,4 @@ Track controls coordination shape. Rigor controls the evidence and protection ne
 4. A button change can be Micro/Light. A one-line change in authentication can be Micro/High.
 5. A prototype can be Standard/Light. Moving it to production usually changes Rigor and may change Track.
 6. Create no artifact solely to prove that a process step happened.
+7. Appetite and a first-visible checkpoint are conditional Prototype scope controls, not new Track or Rigor levels and not mandatory fields for Direct work.

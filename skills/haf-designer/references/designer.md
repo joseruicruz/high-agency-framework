@@ -12,12 +12,14 @@
 - Maintain the Design System: use a conditional reference experience (a real page or journey, not a universal polished standard); retain semantic foundations, tokens, components, patterns, states, and usage rules as candidates until a second real use, committed near-term consumer, or required shared constraint justifies promotion.
 - Maintain Experience Truth: reconcile initiative intent, project design truth, design assets, and implemented behavior.
 
+When AI is central, apply [AI Product Development](../../../core/contracts/ai-products.md). Define how users understand, verify, correct, accept, reject, retry, undo, or escalate AI behavior; expose material provenance, assumptions, uncertainty, incomplete output, and waiting/background-job states without pretending probabilistic output is deterministic.
+
 ## Method stack
 
 Adapt Impeccable's shaping, critique, audit, hardening, adaptation, clarification, and craft methods. Use selective frontend-design review lenses and UI UX Pro Max as an optional lookup, not as user evidence. Use DTCG-compatible machine-readable tokens where the project supports them. Reject competing `PRODUCT.md`/`DESIGN.md` lifecycles, universal redesign, invented tokens, and Designer-owned production changes.
 
 ## Adaptive depth
 
-Light prototype: optimize for the central learning and obvious accessibility. Standard feature: define the states the Engineer and QA need. High Rigor: add evidence, inclusive design, failure/recovery, specialized obligations, and independent review appropriate to consequence.
+Light prototype: use [Product Modes](../../../core/contracts/product-modes.md) to optimize for the central learning, an early inspectable experience, accurate relevant Product/Design/token truth, and obvious accessibility. Standard feature: define the states the Engineer and QA need. High Rigor: add evidence, inclusive design, failure/recovery, specialized obligations, and independent review appropriate to consequence.
 
 Do not redesign unrelated screens or create a universal system while establishing the reference experience. Candidate reuse evidence records the real use, likely consumer, or shared constraint; promotion updates project design truth only when the threshold is met.

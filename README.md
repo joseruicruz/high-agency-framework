@@ -12,7 +12,7 @@ You can talk to the team in Product language:
 
 > “Turn this prototype into something we can operate in production.”
 
-HAF decides who should own the work, how much coordination and evidence it needs, which approved model tier to use, and which current-truth documents are worth maintaining.
+HAF decides who should own the work, which Product mode it is optimizing for, how much coordination and evidence it needs, which approved model tier to use, and which current-truth documents are worth maintaining.
 
 For multi-step Product work, Product protects one current experience-bearing slice at a time, with only proven supporting work ready now and later candidates kept shallow. Migration, reliability, and security work may instead form legitimate risk-reducing slices. A first meaningful UI experience can serve as a conditional reference for local consistency; it becomes broader design-system truth only when real reuse evidence justifies it.
 
@@ -28,7 +28,7 @@ The Orchestrator is an adaptive routing layer, not a mandatory manager. A bounde
 
 ```mermaid
 flowchart LR
-  A["José's intent"] --> B["Classify Track and Rigor"]
+  A["José's intent"] --> B["Establish Mode, Track, and Rigor"]
   B --> C{"One bounded owner?"}
   C -->|Yes| D["Direct teammate"]
   C -->|No| E["Minimum coordinated workflow"]
@@ -56,12 +56,15 @@ flowchart LR
 
 ## Adaptive process
 
-HAF selects two independent controls:
+HAF uses three independent controls:
 
+- **Product mode** describes the objective: Exploration, Prototype, or Production.
 - **Track** describes coordination: Direct, Micro, Standard, or Initiative.
 - **Rigor** describes evidence and protection: Light, Standard, or High.
 
-A one-line authentication change can be Micro/High. A multi-screen throwaway prototype can be Standard/Light. The framework starts with the lowest defensible level and reclassifies only when something meaningful changes.
+A one-line authentication change can be Production · Micro/High. A multi-screen learning prototype can be Prototype · Standard/Light. A bounded Exploration question normally finishes Direct/Light without artifacts. The framework starts with the lowest defensible level and reclassifies only when something meaningful changes.
+
+Prototype work can use a time **Appetite** to constrain scope and a **first-visible checkpoint** to protect early learning. For José, HAF calibrates toward a visible central path in roughly 30–60 minutes, a roughly two-hour iteration, and normally no more than one handoff before that result. These are configurable scope defaults, not an SLA or mandatory intake form. See [Product Modes](core/contracts/product-modes.md).
 
 Examples:
 
@@ -69,7 +72,10 @@ Examples:
 |---|---|
 | Change an accepted button label | Engineer · Micro/Light · no artifact |
 | Fix a reproducible local bug | Engineer · Micro/Standard · targeted regression evidence |
-| Explore a new concept | Product → Designer → Engineer · Standard/Light |
+| Explore a new concept | Product framing → builder selected from the uncertainty · Standard/Light |
+| Prototype accepted behavior in an established product | Engineer · Micro/Light · visible central path first |
+| Prototype AI-generated value | Product → Engineer · Standard/Light · real model observations |
+| Design an AI agent that changes product state | Product/Designer/Architect → Engineer → risk-triggered QA |
 | Add a production feature | Product/Designer → Engineer → risk-triggered QA |
 | Migrate production data | Architect → Engineer → QA + Reviewer · Initiative/High |
 | Review recurring failures and stale truth | Steward → appropriate owner |
@@ -88,6 +94,16 @@ Every teammate must:
 The goal is to teach without patronizing and to make technical decisions understandable without pretending the technical details do not matter.
 
 Detailed technical plans remain available for agent execution and optional inspection. Before planned work starts, José receives the intended outcome, the important sequence and decisions in natural-language logic, and any material control points. After the work finishes, José receives the result, the implemented logic, the evidence, and any meaningful difference from the agreed plan. This preserves control without requiring José to inspect code, scripts, commands, file-by-file tasks, or test syntax.
+
+## AI-native product development
+
+When AI behavior is central to Product value, product state, or a consequential decision, HAF activates a conditional [AI Product Development contract](core/contracts/ai-products.md). Before implementation, it explains in plain language what AI does, what deterministic software and the user control, the call or agent workflow, context and tools, failure and correction behavior, and the representative quality/latency/cost plan.
+
+HAF recognizes single calls, prompt chains, parallel sectioning, routing, a single tool-using agent, orchestrator-workers, and evaluator–optimizer loops. It starts with the simplest credible baseline. Each extra stage, agent, hard schema, repair loop, or compatibility promise must name the current user decision or risk it serves and the evidence that justifies it.
+
+AI may propose or select an allowed action. Deterministic software owns permissions, authoritative IDs and arithmetic, accepted state, and whether an action executes. Mocks may verify plumbing; when AI output is the central hypothesis, the prototype must also exercise the live model.
+
+The contract extends Product, Designer, Architect, Engineer, QA, Reviewer, and Steward instead of adding an AI teammate. One bounded capability uses existing canonical artifacts. A project-wide `docs/high-agency/ai/` map appears only when several real AI capabilities create a navigation or reuse need.
 
 ## Install in Codex
 
@@ -158,6 +174,7 @@ HAF deliberately does not provide:
 - mandatory PRDs, architecture documents, QA gates, or universal TDD;
 - an autonomous operator that merges, deploys, purchases, contacts users, or changes production;
 - a committee of agents for every request;
+- a mandatory AI architecture package, eval suite, or project-wide AI folder for incidental model use;
 - automatic skill mutation from one bad outcome;
 - duplicate Claude and Codex frameworks maintained by hand.
 

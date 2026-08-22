@@ -396,6 +396,137 @@ class ContractTests(unittest.TestCase):
         ):
             self.assertNotIn("## ideas backlog", path.read_text().lower(), path)
 
+    def test_product_modes_make_prototypes_faster_without_taxing_direct_work(self):
+        modes = (ROOT / "core/contracts/product-modes.md").read_text().lower()
+        for phrase in (
+            "normally finishes direct with no artifact",
+            "one user, one meaningful action, and one observable outcome",
+            "fixed time and variable scope",
+            "30–60 minutes",
+            "roughly two-hour iteration appetite",
+            "no more than one handoff before the first visible result",
+            "not delivery guarantees or mandatory metadata fields",
+            "do not require product → designer → engineer sequencing",
+            "a prototype never becomes production implicitly",
+        ):
+            self.assertIn(phrase, modes)
+
+        cases = {
+            case["id"]: case
+            for case in json.loads(
+                (ROOT / "core/routing-cases.json").read_text()
+            )["cases"]
+        }
+        exploration = cases["exploration-question"]
+        self.assertEqual(exploration["mode"], "exploration")
+        self.assertEqual(exploration["track"], "direct")
+        self.assertEqual(exploration["artifacts"], [])
+        self.assertFalse(exploration["prototype_controls"])
+        self.assertFalse(exploration["ai_profile"])
+
+        accepted = cases["prototype-accepted-behavior"]
+        self.assertEqual(accepted["roles"], ["engineer"])
+        self.assertEqual(accepted["artifacts"], [])
+        self.assertEqual(accepted["rigor"], "light")
+
+        prototype = cases["new-prototype"]
+        self.assertEqual(prototype["max_handoffs_before_visible"], 1)
+        self.assertIn("configurable default", prototype["appetite"])
+        self.assertIn("configurable default", prototype["first_visible"])
+        self.assertIn("uncertainty", prototype["routing"])
+
+        promotion = cases["bounded-prototype-promotion"]
+        self.assertEqual(promotion["mode"], "production")
+        self.assertEqual(promotion["track"], "standard")
+        self.assertNotIn("MANIFEST.md", promotion["artifacts"])
+        self.assertIn("without automatically creating an Initiative", promotion["promotion"])
+
+        codex_guidance = (ROOT / "adapters/codex/AGENTS.fragment.md").read_text().lower()
+        self.assertIn("exploration normally stays direct and artifact-free", codex_guidance)
+        self.assertIn("appetite and a first-visible checkpoint only when", codex_guidance)
+        self.assertIn("reduce scope before adding ceremony", codex_guidance)
+
+    def test_ai_product_contract_is_conditional_evaluated_and_authority_bounded(self):
+        ai = (ROOT / "core/contracts/ai-products.md").read_text().lower()
+        for phrase in (
+            "activate this contract only when ai behavior is central",
+            "it does not create an ai teammate",
+            "single call",
+            "prompt chain",
+            "parallel sectioning",
+            "routing",
+            "single agent with tools",
+            "orchestrator with workers",
+            "evaluator–optimizer",
+            "start with the simplest credible baseline",
+            "ai output is an untrusted proposal",
+            "ordinary software owns which actions exist and whether they execute",
+            "ai execution contract",
+            "contract-surface and earned-complexity test",
+            "deterministic contracts",
+            "provider integration",
+            "live-model capability",
+            "product or domain judgment",
+            "mocks prove plumbing",
+            "makes the run **invalid**",
+            "six to ten cases are a useful starting calibration range, not a universal threshold",
+        ):
+            self.assertIn(phrase, ai)
+
+        team = json.loads((ROOT / "core/team.json").read_text())
+        self.assertNotIn("ai", {role["id"] for role in team["roles"]})
+        self.assertFalse((ROOT / "core/templates/initiative/ai-system.md").exists())
+
+        codex_guidance = (ROOT / "adapters/codex/AGENTS.fragment.md").read_text().lower()
+        self.assertIn("conditional ai product development contract", codex_guidance)
+        self.assertIn("do not add an ai teammate or mandatory ai artifact system", codex_guidance)
+
+        cases = {
+            case["id"]: case
+            for case in json.loads(
+                (ROOT / "core/routing-cases.json").read_text()
+            )["cases"]
+        }
+        bounded_ai = cases["ai-output-prototype"]
+        self.assertEqual(bounded_ai["roles"], ["product", "engineer"])
+        self.assertTrue(bounded_ai["ai_profile"])
+        self.assertIn("required", bounded_ai["live_model"])
+
+        state_agent = cases["ai-state-changing-agent"]
+        self.assertIn("deterministic software validates and executes", state_agent["authority"])
+        self.assertIn("single agent", state_agent["architecture"])
+
+        report = cases["ai-report-workflow"]
+        self.assertIn("sequential only for true dependencies", report["architecture"])
+        self.assertIn("parallel independent analyses", report["architecture"])
+        self.assertIn("each added call", report["complexity_gate"])
+
+    def test_ai_ownership_extends_existing_roles_and_current_truth(self):
+        role_contracts = {
+            "product": "capability claim",
+            "designer": "verify, correct, accept, reject, retry, undo",
+            "architect": "do not equate multiple calls with multiple agents",
+            "engineer": "keep deterministic authority",
+            "qa": "four lanes",
+            "reviewer": "unearned stages or agents",
+            "steward": "cost per successful outcome",
+        }
+        for role, phrase in role_contracts.items():
+            text = (
+                ROOT / f"skills/haf-{role}/references/{role}.md"
+            ).read_text().lower()
+            self.assertIn("ai product development", text, role)
+            self.assertIn(phrase, text, role)
+
+        artifacts = (ROOT / "core/contracts/artifacts.md").read_text().lower()
+        self.assertIn("optional map for several meaningful ai capabilities", artifacts)
+        self.assertIn("do not create a parallel ai artifact merely because ai is present", artifacts)
+        self.assertIn("executable prompts", artifacts)
+
+        project_knowledge = (ROOT / "docs/project-knowledge.md").read_text().lower()
+        self.assertIn("a single bounded ai capability should use the existing owner artifacts", project_knowledge)
+        self.assertIn("ai presence alone does not make every file necessary", project_knowledge)
+
     def test_engineer_contract_keeps_review_and_git_safeguards_proportional(self):
         text = (ROOT / "skills/haf-engineer/references/engineer.md").read_text().lower()
         for phrase in (

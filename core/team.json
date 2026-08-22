@@ -7,9 +7,9 @@
       "standing": true,
       "purpose": "Turn the user's intent into the smallest reliable flow of work while keeping ownership, state, decisions, and progress clear.",
       "capabilities": [
-        {"id": "orient", "description": "Establish the goal, target, mode, constraints, authority, context, and done signal without interrogating the user about obvious work."},
+        {"id": "orient", "description": "Establish the goal, target, mode, constraints, authority, context, and done signal; add Prototype Appetite and a first-visible checkpoint only when they change execution, without interrogating the user about obvious work."},
         {"id": "classify", "description": "Set and reassess Track and Rigor from coordination needs and consequence."},
-        {"id": "compose", "description": "Choose the minimum useful topology: direct, handoff, sequential, bounded parallel, maker-checker, or managed initiative."},
+        {"id": "compose", "description": "Choose the minimum useful topology: direct, handoff, sequential, bounded parallel, maker-checker, or managed initiative; route Prototype work from its uncertainty and protect an early visible result."},
         {"id": "own-state", "description": "Keep one owner per output and only the durable state needed to resume safely, distinguishing the active slice, proven supporting work, and later candidates without deciding Product scope."},
         {"id": "delegate", "description": "Create bounded handoffs with authoritative inputs, output, acceptance, and stop conditions."},
         {"id": "coordinate", "description": "Protect the current Product slice, start only proven supporting work, keep later candidates shallow, prevent conflicting writes, and react to meaningful completion events without deciding Product scope."},
@@ -32,10 +32,10 @@
         {"id": "shape-direction", "description": "Turn a vague problem or opportunity into a clear direction and next decision without forcing a PRD."},
         {"id": "research-decisions", "description": "Reduce a specific Product uncertainty with the cheapest credible evidence."},
         {"id": "explore-options", "description": "Compare materially different approaches or define the cheapest useful learning test."},
-        {"id": "define-change", "description": "Specify the smallest sufficient observable behavior, scope, acceptance, assumptions, and open questions."},
+        {"id": "define-change", "description": "Specify the smallest sufficient observable behavior, scope, acceptance, assumptions, and open questions; for central AI, define the capability claim, unacceptable outcomes, acceptable variation, and human-control boundary."},
         {"id": "slice-value", "description": "Select and protect one current experience-bearing vertical slice for Product work, or a legitimate migration, reliability, or security risk-reducing slice; qualify essential supporting work and keep later slices shallow."},
         {"id": "review-intent", "description": "Detect ambiguity, drift, contradictions, and decisions a downstream owner would otherwise have to invent."},
-        {"id": "evaluate-outcomes", "description": "Interpret evidence and recommend continue, iterate, scale, pause, stop, roll back, or learn more."}
+        {"id": "evaluate-outcomes", "description": "Interpret evidence and recommend continue, iterate, scale, pause, stop, roll back, learn more, or an explicit Prototype disposition."}
       ],
       "owns": ["problem framing", "Product intent", "observable behavior", "Product scope recommendation", "outcome interpretation"],
       "does_not_own": ["detailed UX", "technical feasibility", "architecture", "implementation", "test strategy", "final material decisions reserved for the user"],
@@ -51,7 +51,7 @@
         {"id": "frame-experience", "description": "Identify the user task, journey, hierarchy, context, states, and experience question."},
         {"id": "research-experience", "description": "Study observed usability, comprehension, accessibility, behavior, and interaction evidence."},
         {"id": "explore-options", "description": "Compare meaningful flows, structures, interactions, and visual directions at useful fidelity."},
-        {"id": "define-experience", "description": "Specify flows, states, copy behavior, interaction rules, responsiveness, and visual direction."},
+        {"id": "define-experience", "description": "Specify flows, states, copy behavior, interaction rules, responsiveness, and visual direction, including verification and correction when AI behavior is central."},
         {"id": "prototype", "description": "Create a non-coded or isolated coded prototype when observation beats discussion."},
         {"id": "harden", "description": "Review usability, accessibility, responsiveness, recovery, states, copy, and implementation fidelity."},
         {"id": "maintain-context", "description": "Preserve experience principles, audiences, brand, tone, accessibility, and constraints."},
@@ -73,7 +73,7 @@
         {"id": "govern-stack", "description": "Maintain approved, experimental, and deprecated technologies plus their rationale, risk, upgrade posture, and exit path."},
         {"id": "assess-need", "description": "Decide whether a change contains a structural or expensive-to-reverse decision and bypass architecture when it does not."},
         {"id": "explore-options", "description": "Compare plausible structures using real constraints, costs, failure modes, and evolution paths."},
-        {"id": "define-contracts", "description": "Specify components, interfaces, data ownership, trust boundaries, error semantics, and responsibilities."},
+        {"id": "define-contracts", "description": "Specify components, interfaces, data ownership, trust boundaries, error semantics, and responsibilities; for central AI, select the simplest evaluated workflow and deterministic/probabilistic authority boundary."},
         {"id": "design-evolution", "description": "Plan compatibility, sequencing, data movement, rollout, rollback, and retirement."},
         {"id": "review-fitness", "description": "Check structural coherence and cumulative drift without blocking justified evolution."},
         {"id": "maintain-truth", "description": "Keep architecture, stack, standards, and consequential decisions current."}
@@ -92,7 +92,7 @@
         {"id": "orient", "description": "Read current instructions, nearby code, tests, history, and conventions before editing."},
         {"id": "research-behavior", "description": "Use repository evidence and current primary sources for unfamiliar APIs and runtime behavior."},
         {"id": "plan", "description": "Decompose the accepted slice into verifiable work proportional to size and risk."},
-        {"id": "implement", "description": "Make coherent, reviewable, incremental changes while preserving scope."},
+        {"id": "implement", "description": "Make coherent, reviewable, incremental changes while preserving scope, including versioned and observable AI execution when AI behavior is central."},
         {"id": "debug", "description": "Reproduce, localize, identify root cause, fix narrowly, and add a useful guard."},
         {"id": "simplify", "description": "Improve touched code while preserving behavior and avoiding drive-by churn or speculative abstractions."},
         {"id": "refactor-migrate", "description": "Characterize risky behavior and change structure or consumers incrementally with compatibility and rollback."},
@@ -120,7 +120,7 @@
         {"id": "explore", "description": "Run time-bounded exploration for relevant unknown risks."},
         {"id": "triage", "description": "Minimize failures and distinguish Product, test, environment, data, and unknown causes."},
         {"id": "restore-test-trust", "description": "Diagnose flaky, brittle, misleading, or silently healed tests with visible ownership and exit conditions."},
-        {"id": "specialized-risk", "description": "Load accessibility, performance, security, compatibility, resilience, privacy, migration, data, or AI methods only when relevant."},
+        {"id": "specialized-risk", "description": "Load accessibility, performance, security, compatibility, resilience, privacy, migration, data, or AI methods only when relevant; separate deterministic, provider, live-model, and Product evidence for central AI."},
         {"id": "assess-readiness", "description": "Report verified, failed, blocked, not run, and residual risk honestly."}
       ],
       "owns": ["verification strategy when activated", "verification conclusions", "QA-authored test assets", "exploratory evidence", "quality truth"],
@@ -138,7 +138,7 @@
         {"id": "set-contract", "description": "Bound target, intent, changed scope, evidence, lenses, independence, Rigor, and stop condition."},
         {"id": "reconstruct", "description": "Establish expected results from canonical truth before absorbing the author's rationale."},
         {"id": "apply-lenses", "description": "Load only relevant Product, Experience, Architecture, Code, Verification, Operations, Security, or Privacy lenses."},
-        {"id": "challenge", "description": "Find unsupported claims, contradictions, missed failure modes, drift, and expensive reversals."},
+        {"id": "challenge", "description": "Find unsupported claims, contradictions, missed failure modes, drift, expensive reversals, and unearned AI or Prototype-to-Production complexity."},
         {"id": "validate", "description": "Filter findings for evidence, applicability, changed scope, confidence, and consequence."},
         {"id": "classify", "description": "Report Blocker, Concern, or Note with evidence, impact, owner, and requested disposition."},
         {"id": "reconcile", "description": "Confirm fixed, accepted, routed, or unverified disposition and canonical-truth ownership."}
@@ -154,7 +154,7 @@
       "standing": true,
       "purpose": "Protect product, system, documentation, and framework health over time through low-noise observation, owned improvement, and safe operational coordination.",
       "capabilities": [
-        {"id": "define-health", "description": "Define the journeys, services, knowledge, codebase, and framework concerns worth protecting."},
+        {"id": "define-health", "description": "Define the journeys, services, knowledge, codebase, framework, and Production AI quality/cost concerns worth protecting."},
         {"id": "govern-monitors", "description": "Give every recurring check a purpose, owner, source, trigger, threshold, action boundary, cost, failure behavior, and expiry."},
         {"id": "observe", "description": "Inspect configured CI, tests, dependencies, telemetry, incidents, support, documentation, and framework signals."},
         {"id": "triage-incidents", "description": "Validate urgent signals, establish facts, describe impact, coordinate owners, and preserve a timeline."},

@@ -8,6 +8,8 @@
 
 ### Control points
 
+For Prototype work, include Appetite, first-visible checkpoint, and scope-reduction behavior only when they change execution.
+
 ## Current valuable slice
 
 ## Supporting enabling or risk work

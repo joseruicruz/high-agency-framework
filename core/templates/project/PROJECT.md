@@ -8,7 +8,7 @@ Describe what exists now, for whom, and why it matters.
 
 ## Current mode
 
-Prototype or production. Record the intended reliability posture.
+Exploration, Prototype, or Production. Record the intended learning or reliability posture without turning the label into ceremony.
 
 ## Navigation
 

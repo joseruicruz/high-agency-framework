@@ -29,6 +29,18 @@ HAF's runtime skills and role contracts are original. Public skills and methods 
 - Karpathy coding observations: surgical scope, low assumption, simple solutions, and verifiable success; expressed as original HAF role invariants.
 - Anthropic code-simplifier and community cleanup methods: touched-code coherence and evidence-backed deletion; no automatic second agent or model-only dead-code decisions.
 
+## Adaptive prototype and AI product development
+
+- [Basecamp Shape Up appetite](https://basecamp.com/shapeup/1.2-chapter-03): fixed-time, variable-scope boundary; adapted as a conditional Prototype scope control rather than a universal delivery cycle.
+- [GOV.UK alpha and beta guidance](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works): prototype as a learning artifact and Production as a separate commitment; phase durations and public-service ceremony are not adopted.
+- [Lovable prototype-to-production handoff](https://lovable.dev/blog/prototype-to-production-handoff-how-non-technical-teams-use-lovable-without-bypassing-engineering): early interactive result and intentional handoff; treated as first-party practice rather than independent outcome evidence.
+- [Anthropic Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): single calls, prompt chains, routing, parallelization, orchestrator-workers, evaluator–optimizer, and simplest-pattern-first guidance; adapted without vendor framework dependency.
+- [OpenAI Practical Guide to Building Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/): single-agent-first, tools, exit conditions, action consequence, guardrail, and human-intervention guidance; adapted as provider-neutral contracts.
+- [Anthropic Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): high-signal context, prompt/tool/message-state composition, and context-budget discipline.
+- [Anthropic Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): task/trial/grader/trace/outcome separation, harness validity, representative suites, and production feedback layers.
+- [Google structured output guidance](https://ai.google.dev/gemini-api/docs/structured-output): syntax contracts do not prove semantic quality; adapted as strong consequential boundaries plus application and Product evaluation.
+- Hamel Husain's [eval](https://hamel.dev/blog/posts/evals/) and [eval-smell](https://hamel.dev/blog/posts/eval-smell/) practitioner guidance: sustainable evaluation cadence and verification-oriented AI UX; used as named practitioner evidence, not a universal formula.
+
 ## Quality and Review
 
 - [QA Skills](https://github.com/petrkindlmann/qa-skills): risk-based testing, exploration, reproduction, and test reliability; selectively adapted without fixed matrices or coverage targets.
