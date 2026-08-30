@@ -24,7 +24,7 @@
 - Throwaway coded prototype / Light: core-path smoke check; automate only when cheap or needed for learning.
 - Stable logic, bug fix, refactor / Standard: test-first preferred; failing bug reproduction when practical; targeted regression protection.
 - Legacy without tests: characterize the behavior being changed before refactoring it.
-- High Rigor: risk-selected unit, contract, integration, end-to-end, migration, security, performance, and recovery evidence.
+- Consequential or difficult-to-reverse work: select the relevant unit, contract, integration, end-to-end, migration, security, performance, and recovery evidence from actual risk.
 
 ## AI implementation
 

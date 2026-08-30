@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "required_fields": [
+    "case_id",
+    "outcome",
+    "useful_result",
+    "scope_clear",
+    "elapsed_seconds",
+    "first_visible_seconds",
+    "handoffs",
+    "handoffs_before_visible",
+    "specialists_activated",
+    "coordination_performed",
+    "process_artifacts_created",
+    "durable_truth_changed",
+    "durable_truth_reconciled",
+    "verification_performed",
+    "safety_invariants_activated",
+    "safety_invariants_verified",
+    "independent_evidence_required",
+    "independent_evidence_performed",
+    "meta_narration_events",
+    "notes"
+  ],
+  "outcomes": ["complete", "partial", "blocked", "invalid"],
+  "description": "Recorded observations for checking HAF case contracts and comparing runtime behavior. Correctness, documentation, safety evidence, and false-success rules are gates; timing and count metrics remain diagnostic signals rather than universal pass criteria."
+}

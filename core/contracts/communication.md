@@ -21,12 +21,14 @@ Default response layers:
 - Main trade-off or risk.
 - Technical detail only if useful.
 
-## Plans and completion
+## Consequential plans and completion
 
 Detailed design plans, implementation plans, scripts, commands, and test procedures are execution artifacts for agents. They remain available, but the user is not expected to validate them to retain control.
 
-Whenever planned work is proposed, first give the user a concise, self-contained explanation with **outcome, logic, and control points**, in that order. Explain the sequence, conditions, decisions, and failure handling in natural language. The explanation does not require the user to read code, scripts, commands, file-by-file tasks, or test syntax.
+For routine bounded work, lead with the useful answer or result and include only the evidence, risk, or next action that helps. Do not force a formal plan, framework narration, or repeated headings.
 
-Whenever planned work finishes, first give the user a concise, self-contained explanation with **result, implemented logic, and evidence and differences**, in that order. State what now works, how the actual behavior operates, what was verified, and any meaningful deviation or uncertainty.
+Before consequential, coordinated, or multi-session planned work, give the user a concise, self-contained explanation of the **outcome, natural-language logic, and material control points**. Explain decisions and failure handling without requiring the user to read code, scripts, file-by-file tasks, or test syntax.
 
-Lead with this user-control layer and mention or link the technical artifact second. Keep it short, but never hide a material risk, disagreement, or decision. The Orchestrator provides this translation in coordinated work; a specialist presenting a plan or completion directly follows the same contract.
+When consequential, coordinated, or multi-session work finishes, state the **result, implemented logic, fresh evidence, meaningful differences, residual risk, and changed durable truth**. Use natural prose or the smallest useful structure; these are information requirements, not mandatory headings.
+
+Lead with this user-control layer and mention or link a technical artifact second when one exists. Keep it short, but never hide a material risk, disagreement, or decision. The Orchestrator provides this translation in coordinated work; a specialist presenting consequential work directly follows the same contract.

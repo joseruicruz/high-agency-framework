@@ -1,7 +1,7 @@
 {
   "name": "high-agency-framework",
-  "version": "0.2.0",
-  "description": "An adaptive AI product team for fast prototypes, reliable production work, and evaluated AI-native products.",
+  "version": "0.3.0",
+  "description": "A direct-by-default product-building framework with continuous durable truth, targeted specialists, and an explicit safety kernel.",
   "author": {
     "name": "High Agency Framework contributors",
     "url": "https://github.com/joseruicruz/high-agency-framework"

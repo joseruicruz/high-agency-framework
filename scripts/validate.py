@@ -17,6 +17,18 @@ ROLE_IDS = {
     "steward",
     "researcher",
 }
+SAFETY_IDS = {
+    "identity-and-authorization",
+    "sensitive-data-boundary",
+    "proposal-acceptance-separation",
+    "allowed-state-transitions",
+    "deterministic-authority",
+    "duplicate-execution-protection",
+    "consequence-confirmation",
+    "bounded-actions-and-spend",
+    "accepted-change-provenance",
+    "truthful-failure-state",
+}
 
 
 def _json(path, errors):
@@ -52,11 +64,22 @@ def validate(root):
         errors.append("Codex and Claude manifest versions differ")
 
     team = _json(root / "core/team.json", errors)
+    if team.get("schema_version") != 2:
+        errors.append("team registry must use schema version 2")
+    if team.get("default_execution", {}).get("topology") != "direct-owner":
+        errors.append("team registry must default to direct-owner execution")
     roles = {role.get("id"): role for role in team.get("roles", [])}
     if set(roles) != ROLE_IDS:
         errors.append(f"team registry roles differ: {set(roles)}")
+    for role_id, role in roles.items():
+        if not role.get("activate_when"):
+            errors.append(f"team role {role_id} must define activate_when")
+        if "standing" in role or "default_model_tier" in role:
+            errors.append(f"team role {role_id} contains a removed role-first default")
 
     routing = _json(root / "core/model-routing.json", errors)
+    if routing.get("default", {}).get("selection") != "inherit":
+        errors.append("model routing must inherit by default")
     if set(routing.get("tiers", {})) != {"standard", "deep"}:
         errors.append("model routing must contain exactly standard and deep")
     allowed_models = {"gpt-5.6-sol", "gpt-5.6-terra", "opus", "sonnet"}
@@ -64,6 +87,24 @@ def validate(root):
     for model in ("haiku", "luna"):
         if re.search(rf'"model"\s*:\s*"[^"]*{model}', routing_text):
             errors.append(f"forbidden model selected: {model}")
+
+    routing_cases = _json(root / "core/routing-cases.json", errors)
+    if routing_cases.get("schema_version") != 3:
+        errors.append("routing cases must use behavioral schema version 3")
+    case_fields = {
+        "id", "request", "topology", "allowed_specialists", "required_specialists",
+        "coordination_required", "max_handoffs_before_visible",
+        "max_process_artifacts", "durable_truth_expectation",
+        "user_meta_narration_allowed", "required_safety_invariants",
+        "verification_required", "independent_evidence_required",
+    }
+    for case in routing_cases.get("cases", []):
+        missing = case_fields - set(case)
+        if missing:
+            errors.append(f"routing case {case.get('id')} missing fields {sorted(missing)}")
+        unknown_safety = set(case.get("required_safety_invariants", [])) - SAFETY_IDS
+        if unknown_safety:
+            errors.append(f"routing case {case.get('id')} has unknown safety ids {sorted(unknown_safety)}")
 
     debugging_cases = _json(root / "core/debugging-cases.json", errors)
     activations = {
@@ -107,8 +148,32 @@ def validate(root):
             metadata = _frontmatter(claude_agent, errors)
             if metadata.get("name") != f"haf-{role}":
                 errors.append(f"{claude_agent}: wrong agent name")
-            if metadata.get("model") not in {"opus", "sonnet"}:
-                errors.append(f"{claude_agent}: model must be opus or sonnet")
+            if metadata.get("model") not in {"inherit", "opus", "sonnet"}:
+                errors.append(f"{claude_agent}: model must inherit or use an approved override")
+            if "effort" in metadata:
+                errors.append(f"{claude_agent}: effort must inherit from consequence-based routing")
+
+        if role != "orchestrator":
+            for entry_path in (skill_path, codex_agent, claude_agent):
+                if entry_path.is_file() and "safety kernel" not in entry_path.read_text().lower():
+                    errors.append(f"{entry_path}: directly addressable specialist must apply the safety kernel")
+
+    safety = _json(root / "core/safety-invariants.json", errors)
+    invariants = {item.get("id"): item for item in safety.get("invariants", [])}
+    if set(invariants) != SAFETY_IDS:
+        errors.append(f"safety invariant ids differ: {set(invariants)}")
+    invariant_fields = {
+        "id",
+        "activating_boundary",
+        "invariant",
+        "deterministic_enforcement",
+        "responsibility_lenses",
+        "expected_evidence",
+        "independent_evidence_required",
+    }
+    for invariant_id, invariant in invariants.items():
+        if set(invariant) != invariant_fields:
+            errors.append(f"safety invariant {invariant_id} has wrong fields")
 
     for skill_path in sorted((root / "skills").glob("*/SKILL.md")):
         metadata = _frontmatter(skill_path, errors)
@@ -123,6 +188,8 @@ def validate(root):
 
     for required in (
         "core/contracts/communication.md",
+        "core/contracts/direct-work.md",
+        "core/contracts/safety-kernel.md",
         "core/contracts/track-rigor.md",
         "core/contracts/product-modes.md",
         "core/contracts/ai-products.md",
@@ -131,6 +198,8 @@ def validate(root):
         "core/contracts/handoffs.md",
         "scripts/install.py",
         "scripts/haf.py",
+        "scripts/replay.py",
+        "docs/design/lightweight-default.md",
         "README.md",
         "LICENSE",
     ):

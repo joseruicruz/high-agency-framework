@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 — 2026-08-30
+
+- Replaced role-pipeline defaults with one direct owner applying compact Product, Experience, Architecture, Engineering, Quality, and Documentation lenses in one context.
+- Kept all nine teammate IDs and lazy specialist skills; made `haf-orchestrator` a compatibility entry point that coordinates only when consequential judgment, independence, clean parallelism, or durable multi-owner work justifies it.
+- Added an explicit safety kernel and machine-readable ten-invariant mapping for authority, sensitive data, accepted state, deterministic control, duplicate effects, confirmation, bounded actions, provenance, and truthful failure.
+- Preserved the four AI evidence lanes and made sentinel claim limits explicit.
+- Made Product mode conditional, kept Track/Rigor as optional advanced compatibility vocabulary, and removed routine framework/model/classification narration.
+- Changed model routing to inherited/standard by default with consequence-based escalation instead of role-based fixed models.
+- Made project documentation progressive: `init-project` creates only `PROJECT.md`; `new-work` and the compatible `new-initiative` alias create one `WORK.md`; validation continues to accept legacy `MANIFEST.md`/`STATE.md` layouts.
+- Added operational replay diagnostics and behavioral tests for lightness, safety counter-invariants, and reversible installer upgrades.
+
 ## 0.2.0 — 2026-08-22
 
 - Made Exploration, Prototype, and Production operational without adding a new classification scale or ceremony to Direct work.

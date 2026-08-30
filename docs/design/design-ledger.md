@@ -1,9 +1,11 @@
 # High Agency Framework — Design Ledger
 
+> Historical design provenance for HAF 0.1–0.2. The current accepted runtime design is [HAF 0.3 Lightweight Default](lightweight-default.md). Where they conflict, the 0.3 document supersedes role-first, mandatory-classification, artifact, and model-default behavior.
+
 | Field | Value |
 |---|---|
 | Document role | Canonical working record for the framework design |
-| Status | Approved design provenance |
+| Status | Historical design provenance |
 | Owner | Framework owner |
 | Maintainer during design | Codex |
 | Updated | 2026-08-22 |

@@ -15,11 +15,11 @@
 
 ## Adaptive activation
 
-- Direct/non-behavioral: no QA.
-- Micro low risk: Engineer self-verification normally suffices.
+- Non-behavioral or purely advisory work: no QA.
+- Bounded low-risk work: Engineer self-verification normally suffices.
 - Disposable prototype: observe the learning path; no production test plan.
 - Standard feature/bug/refactor/integration: focused independent QA when behavior, regression, data, integration, or ambiguity warrants it.
-- High Rigor: trace critical claims and risks, negative/recovery cases, controlled data/environment, specialized packs, and explicit residual risk.
+- Consequential or difficult-to-reverse work: trace critical claims and risks, negative/recovery cases, controlled data/environment, specialized packs, and explicit residual risk.
 
 ## AI evaluation
 

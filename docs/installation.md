@@ -2,7 +2,7 @@
 
 ## Recommendation
 
-Use the included installer for Codex. It installs the skills, custom agents, and a short global routing block as one reversible unit. Use the native Claude marketplace commands for Claude Code.
+Use the included installer for Codex. It installs the direct-owner HAF skill, lazy specialist skills, custom agents, and a short global guidance block as one reversible unit. Re-running install upgrades the current HAF copy after moving the previous copy into the receipt backup. Use the native Claude marketplace commands for Claude Code.
 
 ## Codex: inspect before changing anything
 
@@ -49,7 +49,7 @@ Quarantine is deliberate: “clean” means a HAF-only behavioral setup, not irr
 
 ## Restore
 
-Each install prints a `receipt_path`. Restore the exact previous configuration with:
+Each install prints a `receipt_path`. Restore the exact previous configuration—including the prior HAF version during an upgrade—with:
 
 ```bash
 python3 scripts/install.py restore --platform codex \
@@ -77,7 +77,7 @@ Inside Claude Code:
 /reload-plugins
 ```
 
-The Claude plugin contains `agents/`, `skills/`, and `settings.json`. The settings select `haf-orchestrator` as the default plugin agent. Other teammates remain directly addressable by name or `@` mention.
+The Claude plugin contains `agents/`, `skills/`, and `settings.json`. The compatibility setting selects `haf-orchestrator`, which now completes bounded work directly and coordinates only when coordination has real value. Teammates remain lazy and directly addressable by name or `@` mention. Their model setting is `inherit`; consequence-based overrides remain available. If a future Claude plugin schema supports omitting the compatibility default without changing discovery, the setting can be removed rather than forcing an Orchestrator hop.
 
 For a clean personal profile in Claude Code, use its installed-plugin and local-configuration settings to deactivate any Superpowers plugin or standalone source that HAF replaces; this repository does not assume an unsupported uninstall command. Then run `/reload-plugins` and start a new session so the updated catalog and guidance are applied.
 
@@ -97,4 +97,4 @@ claude plugin list
 claude plugin validate .
 ```
 
-Both platforms should be tested in a new session because agent catalogs and persistent guidance are resolved at session start.
+Both platforms should be tested in a new session because agent catalogs and persistent guidance are resolved at session start. A healthy bounded-work smoke test should use one owner, avoid framework/classification narration, create no process artifacts, run relevant verification, and update durable truth only when it changed.

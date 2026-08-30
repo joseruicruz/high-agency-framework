@@ -1,140 +1,92 @@
 # High Agency Framework
 
-High Agency Framework (HAF) is an adaptive product-development system for AI coding agents.
+High Agency Framework (HAF) is a lightweight product-development playbook for AI coding agents.
 
-It gives an AI team clear Product, Design, Architecture, Engineering, QA, Review, Research, and Stewardship responsibilities—while keeping the workflow proportional to the request.
+HAF 0.3 defaults to **one capable owner completing bounded work end to end**. That owner applies Product, Experience, Architecture, Engineering, Quality, and Documentation lenses in one context. Separate specialists remain available for consequential judgment, independent evidence, clean parallel work, or real multi-owner coordination.
 
-A quick question should receive a quick answer. A prototype should produce something visible early. A production change should receive the protection its real risk requires.
-
-## Why HAF exists
-
-AI coding tools tend to fail in two opposite ways:
-
-- one general-purpose agent tries to make every kind of decision itself; or
-- every request is forced through a large multi-agent process with excessive plans, documents, reviews, and tests.
-
-HAF provides a middle path. It routes each decision to the right owner, coordinates only when coordination creates value, and keeps one current source of project truth without turning documentation into ceremony.
+The aim is simple: move quickly without losing durable product truth or weakening important safety boundaries.
 
 ## How it works
 
-For each request, HAF considers three independent controls:
-
-| Control | Question | Options |
-|---|---|---|
-| **Mode** | What is the work optimizing for? | Exploration, Prototype, Production |
-| **Track** | How much coordination is needed? | Direct, Micro, Standard, Initiative |
-| **Rigor** | How much evidence and protection are needed? | Light, Standard, High |
-
-These controls do not imply one another. A one-line authentication fix can be Micro/High. A substantial learning prototype can be Standard/Light. A bounded Product question can remain Direct/Light with no artifact at all.
-
 ```mermaid
-flowchart LR
-  A["User request"] --> B["Establish Mode, Track, and Rigor"]
-  B --> C{"One bounded owner?"}
-  C -->|"Yes"| D["Route directly"]
-  C -->|"No"| E["Use the smallest coordinated workflow"]
-  D --> F["Visible or verified result"]
-  E --> F
-  F --> G["Update durable truth only when useful"]
+flowchart TD
+  A["User outcome"] --> B["One direct owner"]
+  B --> C["Apply six compact lenses silently"]
+  C --> D{"Consequential uncertainty, independence, safety, or coordination needed?"}
+  D -->|"No"| E["Build or answer directly"]
+  D -->|"Yes"| F["Targeted specialist or coordinated work"]
+  F --> E
+  E --> G["Fresh verification"]
+  G --> H{"Accepted or implemented truth changed?"}
+  H -->|"Yes"| I["Update canonical docs"]
+  H -->|"No"| J["No documentation churn"]
+  I --> K["Result, evidence, residual risk"]
+  J --> K
+  L["Safety kernel"] -. "always protects activated boundaries" .-> C
 ```
 
-## The team
+The six lenses are short questions, not six handoffs:
 
-| Teammate | Owns |
-|---|---|
-| **Orchestrator** | Classification, routing, handoffs, state, gates, recovery, closure |
-| **Product** | Problem framing, Product intent, behavior, slicing, outcome decisions |
-| **Designer** | Experience, flows, accessibility, prototypes, design context, systems and tokens |
-| **Architect** | Long-term technical direction, stack, boundaries, contracts and migrations |
-| **Engineer** | Implementation, debugging, refactoring, integration and verification |
-| **QA** | Risk-based independent evidence and quality conclusions |
-| **Reviewer** | Proportional fresh-context challenge |
-| **Steward** | Health, monitoring, incidents, maintenance, debt and drift |
-| **Researcher** | Optional bounded evidence retrieval and source verification |
+- **Product:** What outcome or learning matters, and what behavior is accepted?
+- **Experience:** Is the central journey understandable, accessible, and complete?
+- **Architecture:** Does this respect boundaries and avoid an expensive dead end?
+- **Engineering:** What is the smallest complete implementation using current patterns?
+- **Quality:** What fresh evidence proves the central claim and relevant failure behavior?
+- **Documentation:** Which changed truth must remain accurate for future work?
 
-The Orchestrator is not a mandatory manager. A bounded request goes directly to one teammate. Coordination activates only for real dependencies, handoffs, durable state, material gates, or recovery.
+## When specialists activate
 
-## Fast prototypes without losing Product context
+HAF keeps Product, Designer, Architect, Engineer, QA, Reviewer, Steward, and Researcher specialists lazy and directly addressable. A specialist activates only when:
 
-Prototype mode optimizes for learning through one visible central path:
+- unresolved Product, Experience, or Architecture judgment materially changes the result;
+- independent QA or Review adds credible protection;
+- the [safety kernel](core/contracts/safety-kernel.md) requires independence;
+- clean bounded parallel work saves time without conflicting writes;
+- bounded evidence retrieval can be delegated safely; or
+- several owners, dependencies, sessions, gates, or recovery paths need coordination.
 
-- one user;
-- one meaningful action;
-- one observable outcome;
-- a time **Appetite** that constrains scope;
-- a **first-visible checkpoint** before secondary hardening.
+`haf-orchestrator` remains available for compatibility. On bounded work it behaves as the direct owner; it becomes a coordinator only when coordination creates value.
 
-The default personal calibration is a visible result in roughly 30–60 minutes and a roughly two-hour iteration, normally with no more than one handoff before the result. These are configurable scope controls—not an SLA or mandatory intake form.
+## Safety stays non-negotiable
 
-Product intent, experience direction, design tokens, safety boundaries, and important assumptions remain accurate but progressive. HAF can mark important decisions as accepted, provisional, or deferred when that improves continuity. It does not require every detail of a future production system before the prototype can be seen.
+The direct default does not weaken authentication, authorization, sensitive-data handling, accepted-state boundaries, allowed transitions, deterministic IDs/arithmetic/permissions/money, duplicate-execution protection, consequential confirmation, action and spend limits, provenance, secrets/context minimization, or truthful failure states.
 
-At the end of a prototype, HAF requires an explicit disposition: discard it, keep it as research, harden it, selectively rewrite it, or rebuild from the validated experience.
+These boundaries are defined in the human-readable [Safety Kernel](core/contracts/safety-kernel.md) and the machine-readable [safety invariant mapping](core/safety-invariants.json). Security, privacy, money, consequential external actions, authoritative migrations, and Production readiness retain targeted independent evidence.
 
-See [Product Modes](core/contracts/product-modes.md).
+## Continuous documentation without paperwork
 
-## AI-native product development
-
-When AI behavior is central to the product, HAF activates a conditional [AI Product Development contract](core/contracts/ai-products.md). It explains before implementation:
-
-- what AI may judge, generate, propose, or select;
-- what deterministic software and the user retain authority over;
-- how context, memory, retrieval, tools, and product state are used;
-- whether calls are single, sequential, parallel, routed, agent-controlled, or evaluator-driven;
-- how users verify and correct AI behavior;
-- how quality, latency, cost, retries, and failure are evaluated.
-
-HAF starts with the simplest credible architecture and supports:
-
-- a single model call;
-- prompt chains;
-- parallel analysis;
-- routing;
-- a single agent with tools;
-- orchestrator-worker systems;
-- evaluator–optimizer loops.
-
-More calls or agents are allowed when they earn their complexity through representative evidence. Multiple calls do not automatically mean multiple agents.
-
-AI output is treated as an untrusted proposal. Deterministic software owns permissions, authoritative IDs and arithmetic, accepted product state, and whether consequential actions execute. Mocks can verify plumbing, but a prototype whose value depends on AI must exercise the real model.
-
-AI evaluation separates four questions:
-
-1. Do deterministic contracts and state changes work?
-2. Does the real provider integration work?
-3. Does the live model produce sufficiently good behavior?
-4. Does the result create the intended Product value?
-
-The AI contract extends the existing teammates. It does not add an AI teammate or require a separate AI documentation system for every project.
-
-## Example routes
-
-| Request | Likely route |
-|---|---|
-| Answer a bounded Product question | Product · Direct/Light · no artifact |
-| Change an accepted button label | Engineer · Micro/Light |
-| Prototype accepted behavior | Engineer · Micro/Light · visible central path first |
-| Explore a new interaction | Product framing → Designer or Engineer based on the uncertainty |
-| Prototype AI-generated value | Product → Engineer · real model observations |
-| Build an AI agent that changes product state | Product/Designer/Architect → Engineer → risk-triggered QA |
-| Generate a multi-part AI report | Product/Architect → Engineer → targeted AI evaluation |
-| Migrate production data | Architect → Engineer → QA + Reviewer · Initiative/High |
-
-## Project knowledge
-
-HAF can create an optional, predictable documentation layer in a product repository:
+HAF treats documentation as current product truth, not a process diary.
 
 ```bash
 python3 scripts/haf.py init-project --root .
-python3 scripts/haf.py new-initiative "Checkout recovery" \
-  --root . --track standard --rigor high \
-  --artifacts product,evidence,technical,plan,verification,outcome
+python3 scripts/haf.py new-work "Checkout recovery" --root .
+python3 scripts/haf.py validate --root .
 ```
 
-Current project truth lives under `docs/high-agency/`. Files are updated in place, Git preserves ordinary history, and optional artifacts are created only when they improve continuity, handoff, evidence, or safety.
+`init-project` creates only `docs/high-agency/PROJECT.md`. `new-work` creates one compact `WORK.md` for cross-session continuity. Product, Experience, Architecture, Engineering, Quality, and Operations documents are added or updated when real accepted truth needs them.
 
-See [Project Knowledge](docs/project-knowledge.md).
+The legacy `new-initiative` command remains as an alias, and existing `MANIFEST.md`/`STATE.md` layouts remain valid. HAF does not delete or migrate old project documentation automatically.
 
-## Install in Codex
+Product mode, Track, and Rigor remain available as optional advanced vocabulary. Routine work does not record or narrate them.
+
+## AI-native product work
+
+When AI is central to Product value, state, or a consequential decision, HAF activates the [AI Product Development contract](core/contracts/ai-products.md). It starts with the simplest evaluated architecture, keeps authoritative state deterministic, exercises the real model, and separates four evidence lanes:
+
+1. deterministic contracts;
+2. provider integration;
+3. live-model capability;
+4. Product or domain judgment.
+
+Sentinel examples are early warnings only. A few successful outputs cannot establish reliability, general quality, safety, consistency, or Product value.
+
+## Model routing
+
+HAF inherits the active model for routine work and uses standard reasoning for bounded execution. It escalates capability or effort because of consequence, ambiguity, independence needs, or expensive reversal—not because a teammate title has a fixed model. See [Model Routing](docs/model-routing.md).
+
+## Install
+
+Codex:
 
 ```bash
 git clone https://github.com/joseruicruz/high-agency-framework.git
@@ -143,11 +95,7 @@ python3 scripts/install.py audit --platform codex
 python3 scripts/install.py install --platform codex --profile preserve
 ```
 
-The installer also supports a reversible `clean` profile for an HAF-focused personal setup. Read [Installation](docs/installation.md) before using it.
-
-Reload Codex and begin a new task after installation so the updated skills and teammates are discovered.
-
-## Install in Claude Code
+Claude Code:
 
 ```text
 /plugin marketplace add joseruicruz/high-agency-framework
@@ -155,34 +103,23 @@ Reload Codex and begin a new task after installation so the updated skills and t
 /reload-plugins
 ```
 
-## What HAF deliberately avoids
+Read [Installation](docs/installation.md) for reversible clean profiles and restore behavior. Start a new session after upgrading so agent and skill catalogs refresh.
 
-- mandatory PRDs or architecture documents;
-- a committee of agents for every request;
-- universal TDD, QA, or independent review;
-- speculative platforms and future-scale infrastructure;
-- mandatory AI architecture packages or enormous eval suites;
-- letting AI directly become authoritative product state;
-- silently treating prototype code as production-ready;
-- maintaining separate Claude and Codex frameworks by hand.
-
-## Repository structure
+## Repository map
 
 ```text
-core/                  Portable team, routing, artifact and behavior contracts
-skills/                Model-invoked HAF methods
+core/                  Portable execution, safety, team, routing, and artifact contracts
+skills/                Direct HAF entry point and lazy specialist methods
 agents/                Claude Code teammate definitions
 adapters/codex/agents  Codex teammate definitions
-scripts/               Installer, workspace helper and validation
-tests/                 Structural, installer and behavioral contracts
-docs/design/           Design provenance
+scripts/               Installer, project helper, replay diagnostics, and validation
+tests/                 Structural, behavioral, installer, workspace, and replay evidence
+docs/design/           Accepted design truth and historical provenance
 ```
 
 ## Current release
 
-**HAF 0.2.0** adds operational Product modes, the Prototype fast path, explicit Prototype disposition, AI Product Architecture, deterministic AI authority, proportionate AI evaluation, and behavioral protections against framework overkill.
-
-The framework contracts, routing, role ownership, templates, installer, and automated tests are implemented. Real-world pilot evidence—especially time to first visible prototype, AI evaluation economics, and Prototype-to-Production outcomes—must still be gathered through use. The OperatingModel vNext application discussed during this design work is a separate product pilot and is not part of the HAF repository.
+**HAF 0.3.0** replaces role-pipeline defaults with direct ownership, preserves continuous durable documentation, adds an explicit safety kernel and invariant mapping, makes model routing consequence-based, and introduces behavioral replay diagnostics for operational lightness and safety.
 
 ## License
 

@@ -74,7 +74,7 @@ def _marketplace_entry():
         "category": "Developer Tools",
         "interface": {
             "displayName": "High Agency Framework",
-            "description": "An adaptive product-building team for Codex and Claude Code.",
+            "description": "A direct-by-default product-building framework with targeted specialists.",
         },
     }
 
@@ -227,6 +227,16 @@ def _run_codex_install(marketplace_name):
     return combined
 
 
+def _manifest_version(plugin_root):
+    path = Path(plugin_root) / ".codex-plugin/plugin.json"
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text()).get("version")
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
 def install_codex(source_root, home, profile="preserve", run_host_command=True):
     source_root = Path(source_root).resolve()
     home = Path(home).expanduser().resolve()
@@ -237,11 +247,14 @@ def install_codex(source_root, home, profile="preserve", run_host_command=True):
 
     backup_root = home / ".codex/haf-backups" / _timestamp()
     backup_root.mkdir(parents=True)
+    target = home / ".codex/plugins" / PLUGIN_NAME
     receipt = {
-        "version": 1,
+        "version": 2,
         "platform": "codex",
         "profile": profile,
         "source_root": str(source_root),
+        "installed_version": _manifest_version(source_root),
+        "previous_version": _manifest_version(target),
         "backup_root": str(backup_root),
         "moved": [],
         "created": [],
@@ -249,7 +262,6 @@ def install_codex(source_root, home, profile="preserve", run_host_command=True):
 
     if profile == "clean":
         _quarantine_user_extensions(home, backup_root, receipt)
-    target = home / ".codex/plugins" / PLUGIN_NAME
     _copy_plugin(source_root, target, backup_root, receipt)
     _install_codex_agents(source_root, home, backup_root, receipt)
     _write_marketplace(home, backup_root, receipt)
@@ -262,10 +274,31 @@ def install_codex(source_root, home, profile="preserve", run_host_command=True):
     )
     _configure_agents_guidance(source_root, home, backup_root, receipt)
 
-    if run_host_command:
-        receipt["host_result"] = _run_codex_install(receipt["marketplace_name"])
     receipt_path = backup_root / "receipt.json"
     receipt["receipt_path"] = str(receipt_path)
+    receipt["install_status"] = "files-installed"
+    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+
+    if run_host_command:
+        try:
+            receipt["host_result"] = _run_codex_install(receipt["marketplace_name"])
+        except Exception as error:
+            receipt["host_error"] = str(error)
+            receipt["install_status"] = "host-registration-failed"
+            receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+            try:
+                restore_codex(home, receipt_path)
+                receipt["install_status"] = "rolled-back-after-host-failure"
+            except Exception as rollback_error:
+                receipt["install_status"] = "rollback-failed"
+                receipt["rollback_error"] = str(rollback_error)
+            receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+            raise RuntimeError(
+                f"Codex host registration failed; recovery receipt: {receipt_path}; "
+                f"status: {receipt['install_status']}"
+            ) from error
+
+    receipt["install_status"] = "complete"
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 

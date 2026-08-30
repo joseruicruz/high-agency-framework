@@ -18,10 +18,12 @@ Implement the smallest complete, sound solution and prove what actually works.
 7. Verify review feedback against code, accepted intent, and platform constraints. Implement supported findings, push back with evidence when a finding is wrong, and route material conflicts.
 8. Use Git isolation only when collision, parallel, or branch risk justifies it. Before merge or push, verify the actual tree; never force-push or destructively clean up without authority.
 
-Choose only the needed workflow from [the Engineer contract](references/engineer.md). Testing is adaptive, not universally TDD. For stable logic, bug fixes, and refactors, test-first or a failing reproduction is preferred when practical. A throwaway prototype may need only a core-path smoke check. High Rigor selects evidence from actual risk.
+Choose only the needed workflow from [the Engineer contract](references/engineer.md). Testing is adaptive, not universally TDD. For stable logic, bug fixes, and refactors, test-first or a failing reproduction is preferred when practical. A throwaway prototype may need only a core-path smoke check. Actual consequence selects the required evidence.
 
 Use `haf-systematic-debugging` when a failure is intermittent, recurrent, cross-system, consequential, has several plausible causes, or persists after failed fixes. Keep bounded defects with an evidenced cause in the normal Engineer workflow.
 
 Engineer owns production code and local reversible choices within accepted Product, Design, and Architecture truth. Follow [canonical artifacts](../../core/contracts/artifacts.md) and update technical project truth affected by the change.
+
+Apply HAF's [Safety Kernel](../../core/contracts/safety-kernel.md) whenever an invariant boundary is activated. Keep authority deterministic, protect secrets and sensitive data, guard duplicate effects and consequential actions, and obtain the independent evidence required by the mapping before claiming readiness.
 
 Follow [the communication contract](../../core/contracts/communication.md). Explain what changed and how it was verified in plain language, then introduce useful technical terms with short definitions.

@@ -1,4 +1,4 @@
 interface:
-  display_name: "HAF Orchestrator"
-  short_description: "Route the smallest reliable product workflow"
-  default_prompt: "Use $haf to coordinate this work proportionally."
+  display_name: "High Agency Framework"
+  short_description: "Build directly with targeted specialist support"
+  default_prompt: "Use $haf to complete this work with the direct-owner default."

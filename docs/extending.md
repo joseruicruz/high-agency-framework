@@ -2,13 +2,13 @@
 
 ## Add a teammate
 
-1. Add one complete role to `core/team.json` with purpose, capabilities, authority, outputs, and default model tier.
+1. Add one complete role to `core/team.json` with purpose, capabilities, authority, and outputs. Do not assign a role-based model tier.
 2. Add a role skill under `skills/haf-<role>/` with a precise activation description and lazy reference.
 3. Add a Codex TOML adapter and Claude Markdown adapter.
-4. Add routing cases that prove when the role should and should not activate.
+4. Add routing cases that prove when the role should and should not activate without weakening the direct-owner default.
 5. Update the team table and run all validators.
 
-Do not modify the Orchestrator with a new hard-coded workflow. It should route from the registry.
+Do not modify the direct-owner default or Orchestrator with a new hard-coded workflow. The current owner should apply ordinary cross-domain lenses in one context; a new specialist must earn separate activation through consequential judgment, independence, clean bounded parallelism, or coordination value.
 
 ## Add or replace a capability method
 

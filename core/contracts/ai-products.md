@@ -39,6 +39,8 @@ For multi-call generation, prefer a dependency graph with locally useful outputs
 
 AI output is an untrusted proposal until deterministic software and, where required, a user accepts it. AI may choose which allowed action to request; ordinary software owns which actions exist and whether they execute.
 
+These requirements are the AI-specific application of HAF's [Safety Kernel](safety-kernel.md) and machine-readable invariant mapping. AI architecture may stay simple; activated authority and safety boundaries may not be weakened.
+
 For an AI capability that reads or changes product state:
 
 - expose a small, typed operation or tool registry;
@@ -80,7 +82,7 @@ Use four distinct evidence lanes:
 3. **Live-model capability:** usefulness, grounding, instruction-following, safety, variation, and consistency.
 4. **Product or domain judgment:** whether the output creates the intended user value.
 
-Mocks prove plumbing and controlled failures, not live-model capability. When AI is central, observe real outputs throughout development. For a bounded prototype, run deterministic checks normally, one or two live sentinels after behavior-affecting changes, and a small diverse cohort before a meaningful demo. Six to ten cases are a useful starting calibration range, not a universal threshold or reliability claim; grow from representative variation, safety boundaries, malformed/recovery paths, should-not-act behavior, and observed failures.
+Mocks prove plumbing and controlled failures, not live-model capability. When AI is central, observe real outputs throughout development. For a bounded prototype, run deterministic checks normally, one or two live sentinels after behavior-affecting changes, and a small diverse cohort before a meaningful demo. A sentinel is an early warning that the known path still behaves plausibly. One or two successful sentinels cannot establish reliability, general quality, safety, consistency, or Product value, and must never be described as doing so. Six to ten cases are a useful starting calibration range, not a universal threshold or reliability claim; grow from representative variation, safety boundaries, malformed/recovery paths, should-not-act behavior, and observed failures.
 
 Record model and settings, prompt, tools, context/retrieval, workflow and schema version, dataset, grader/rubric, output and relevant trace, latency, tokens, cost, retries, classification, and Product review when applicable. A broken fixture, runner, schema, cleanup path, or diagnostic makes the run **invalid** and supports no model-quality conclusion. Do not convert retries into first-attempt passes or continue unseen cases through an unqualified harness.
 

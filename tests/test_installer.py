@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,70 @@ class InstallerTests(unittest.TestCase):
             self.assertIn("enabled = false # retained note", config.read_text())
             self.installer.restore_codex(home, Path(receipt["receipt_path"]))
             self.assertEqual(config.read_text(), original)
+
+    def test_upgrade_records_versions_and_restore_returns_exact_prior_plugin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            plugin = home / ".codex/plugins/high-agency-framework"
+            manifest = plugin / ".codex-plugin/plugin.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({"name": "high-agency-framework", "version": "0.2.0"}) + "\n")
+            prior_marker = plugin / "prior-runtime.txt"
+            prior_marker.write_text("exact prior version\n")
+
+            receipt = self.installer.install_codex(
+                source_root=ROOT,
+                home=home,
+                profile="preserve",
+                run_host_command=False,
+            )
+
+            installed = json.loads(manifest.read_text())
+            self.assertEqual(receipt["version"], 2)
+            self.assertEqual(receipt["previous_version"], "0.2.0")
+            self.assertEqual(receipt["installed_version"], "0.3.0")
+            self.assertEqual(installed["version"], "0.3.0")
+            self.assertFalse(prior_marker.exists())
+
+            self.installer.restore_codex(home, Path(receipt["receipt_path"]))
+            restored = json.loads(manifest.read_text())
+            self.assertEqual(restored["version"], "0.2.0")
+            self.assertEqual(prior_marker.read_text(), "exact prior version\n")
+
+    def test_host_registration_failure_writes_receipt_and_restores_prior_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            plugin = home / ".codex/plugins/high-agency-framework"
+            manifest = plugin / ".codex-plugin/plugin.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(
+                json.dumps({"name": "high-agency-framework", "version": "0.2.0"})
+                + "\n"
+            )
+            prior_marker = plugin / "prior-runtime.txt"
+            prior_marker.write_text("exact prior version\n")
+
+            with mock.patch.object(
+                self.installer,
+                "_run_codex_install",
+                side_effect=RuntimeError("simulated host failure"),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "recovery receipt"):
+                    self.installer.install_codex(
+                        source_root=ROOT,
+                        home=home,
+                        profile="preserve",
+                        run_host_command=True,
+                    )
+
+            restored = json.loads(manifest.read_text())
+            self.assertEqual(restored["version"], "0.2.0")
+            self.assertEqual(prior_marker.read_text(), "exact prior version\n")
+            receipts = list((home / ".codex/haf-backups").glob("*/receipt.json"))
+            self.assertEqual(len(receipts), 1)
+            receipt = json.loads(receipts[0].read_text())
+            self.assertEqual(receipt["install_status"], "rolled-back-after-host-failure")
+            self.assertIn("simulated host failure", receipt["host_error"])
 
 
 if __name__ == "__main__":

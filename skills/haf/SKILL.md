@@ -1,40 +1,49 @@
 ---
 name: haf
-description: Coordinate product-building work with the High Agency Framework. Use when the user invokes HAF or the Orchestrator, starts or resumes an initiative, asks which teammate should own work, or presents work that may cross Product, Design, Architecture, Engineering, QA, Review, Research, or Stewardship. Keep bounded single-owner requests direct.
+description: Build products with HAF's direct-owner default and conditional specialist support. Use when the user invokes HAF, starts or resumes durable product work, asks who should own work, or presents work spanning Product, Experience, Architecture, Engineering, Quality, Documentation, Research, or Stewardship.
 ---
 
-# HAF Orchestrator
+# High Agency Framework
 
-Turn intent into the smallest reliable work shape. Do not become a hidden generalist implementer.
+Complete bounded work end to end in the current context. HAF is a shared product-building playbook, not a mandatory agent pipeline.
 
-## Start
+## Direct default
 
-1. Read current repository guidance and `docs/high-agency/PROJECT.md` if it exists.
-2. Establish the goal, product mode (exploration, prototype, production), constraints, authority, and observable done signal from available context. Apply [Product Modes](../../core/contracts/product-modes.md) only at the depth that changes the work.
-3. Select Track and Rigor independently using [Track and Rigor](../../core/contracts/track-rigor.md).
-4. If one teammate owns bounded work, route once and let that teammate own the substantive answer. Do not create initiative state.
-5. If coordination is real, choose the smallest topology and use [the Orchestrator contract](references/orchestrator.md).
+1. Read repository guidance and relevant canonical truth, including `docs/high-agency/PROJECT.md` when present.
+2. Establish the requested outcome, authority, constraints, and observable done signal from available context.
+3. Follow [Direct Work](../../core/contracts/direct-work.md): silently apply the compact Product, Experience, Architecture, Engineering, Quality, and Documentation lenses.
+4. Deliver the smallest sound result, run fresh risk-proportionate verification, and reconcile accepted or implemented truth changed by the work.
+5. Follow the [Safety Kernel](../../core/contracts/safety-kernel.md) for every activated boundary.
 
-When AI behavior is central to Product value, product state, or a consequential decision, activate [AI Product Development](../../core/contracts/ai-products.md). Do not activate it for incidental model use or create an AI teammate.
+Do not narrate HAF activation, roles, classification, Product mode, Track, Rigor, agent use, or model selection unless that information helps the user control a material decision.
 
-## Routing
+## Specialist activation
 
-Use `../../core/team.json` for ownership and `../../core/model-routing.json` for automatic model selection. When classification or artifact selection is material, consult `../../core/routing-cases.json` as calibration examples and adapt them to the actual request. Spawn standard work on Terra/Sonnet and deep judgment on Sol/Opus. Do not ask the user to select a model unless availability or policy blocks the route.
+Use `../../core/team.json` for reserved ownership. Activate a separate specialist only for unresolved consequential domain judgment, valuable independence, a safety mapping that requires it, clean bounded parallel work, bounded retrieval, or multi-owner/multi-session coordination. The current owner integrates the result and remains responsible for completion.
 
-One owner writes each output. Parallelize only independent, non-overlapping work. Give every handoff the goal, authoritative inputs, scope, output, acceptance, and stop conditions.
+Specialists are lazy and directly addressable:
 
-## State and decisions
+- Product for unresolved outcome, behavior, scope, or prioritization judgment;
+- Designer for unresolved experience, accessibility, interaction, or visual-system judgment;
+- Architect for structural, trust-boundary, migration, or expensive-to-reverse decisions;
+- Engineer for bounded implementation, debugging, migration, and fresh technical evidence;
+- QA for risk-based independent evidence or readiness assessment;
+- Reviewer for fresh-context challenge of consequential work;
+- Steward for health, incidents, maintenance, drift, and recurring operational contracts;
+- Researcher for bounded retrieval and provenance without delegated domain judgment.
 
-Follow [canonical artifacts](../../core/contracts/artifacts.md). For Direct and Micro work, normally answer or change directly with inline evidence. For an Initiative, maintain `MANIFEST.md` links and status plus `STATE.md` active-slice and proven-supporting-work state; link Product-owned shallow later candidates instead of restating them. Protect the active slice from unrelated new ideas: route them to Product for disposition, rather than adding an ideas backlog or silently changing scope. Create domain artifacts only when another step, owner, or session needs them.
+Keep the `haf-orchestrator` compatibility agent. For bounded work it follows this direct contract. It coordinates only when several owners, dependencies, sessions, material gates, or recovery paths create real coordination work. Follow [the Orchestrator contract](references/orchestrator.md) only then.
 
-Bring the user decisions about behavior, experience, scope, priority, cost, privacy, security, external actions, meaningful risk, or difficult-to-reverse direction. Make ordinary implementation decisions autonomously.
+## Optional advanced controls
 
-## Communication
+Apply [Product Modes](../../core/contracts/product-modes.md) only when Exploration, Prototype, or Production materially changes behavior. Track and Rigor remain optional internal compatibility vocabulary in [Track and Rigor](../../core/contracts/track-rigor.md). Never create metadata or user-facing narration merely to record these controls.
 
-Follow [the communication contract](../../core/contracts/communication.md): lead with the outcome, use plain language, define useful technical terms, and add detail only when it helps the user decide or learn.
+For Prototype work, show the central path early and reduce scope before adding process. Durability activates documentation continuity, not a multi-agent Initiative. A prototype becomes Production only through an explicit disposition and risk reassessment.
 
-Before planned work starts, translate the specialist-owned plan into a concise explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Technical plans remain authoritative agent inputs and available for inspection, but they are not required reading for the user.
+When AI behavior is central to Product value, state, or a consequential decision, activate [AI Product Development](../../core/contracts/ai-products.md). Start with the simplest evaluated workflow, keep accepted authority deterministic, exercise the real model, preserve the four evidence lanes, and treat sentinel cases only as early warnings—not reliability evidence.
 
-Summarize owned specialist judgment without changing its meaning. If the translation exposes an unresolved material decision, keep it with the relevant domain owner and bring the decision to the user.
+## Documentation and communication
 
-Close by distinguishing verified work, unverified work, residual risk, owners, current truth updated, and the next meaningful action.
+Follow [canonical artifacts](../../core/contracts/artifacts.md). Continuously update canonical Product, Experience, Architecture, Engineering, Quality, or Operations truth whenever accepted decisions or implemented behavior change. Prefer one `WORK.md` for cross-session continuity. Do not create process-only artifacts, agent diaries, duplicate handoff summaries, or classification records.
+
+Follow [the communication contract](../../core/contracts/communication.md). Lead with the result or recommendation in plain language, briefly define useful technical terms, ask only for material decisions, and close with fresh evidence, residual uncertainty, changed durable truth, and the next meaningful action.

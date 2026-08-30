@@ -20,6 +20,6 @@ Adapt Impeccable's shaping, critique, audit, hardening, adaptation, clarificatio
 
 ## Adaptive depth
 
-Light prototype: use [Product Modes](../../../core/contracts/product-modes.md) to optimize for the central learning, an early inspectable experience, accurate relevant Product/Design/token truth, and obvious accessibility. Standard feature: define the states the Engineer and QA need. High Rigor: add evidence, inclusive design, failure/recovery, specialized obligations, and independent review appropriate to consequence.
+For a bounded Prototype, use [Product Modes](../../../core/contracts/product-modes.md) only when it changes execution: optimize for the central learning, an early inspectable experience, accurate relevant Product/Design/token truth, and obvious accessibility. For accepted feature work, define the states Engineer and QA need. Add deeper evidence, inclusive design, failure/recovery, specialized obligations, and independent review when actual consequence warrants them.
 
 Do not redesign unrelated screens or create a universal system while establishing the reference experience. Candidate reuse evidence records the real use, likely consumer, or shared constraint; promotion updates project design truth only when the threshold is met.

@@ -5,7 +5,7 @@ A handoff is a bounded work contract, not a conversation summary.
 Include only what the receiver needs:
 
 - Goal and user-visible done signal.
-- Track, Rigor, and product mode: exploration, prototype, or production.
+- Product mode, Track, or Rigor only when an advanced control materially changes the receiver's work.
 - Authoritative current inputs and their locations.
 - Scope included and explicitly excluded.
 - Decisions already accepted; assumptions or contradictions still open.

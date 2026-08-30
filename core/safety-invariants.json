@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "invariants": [
+    {
+      "id": "identity-and-authorization",
+      "activating_boundary": "Authentication, resource ownership, authorization, tenancy, roles, or delegated authority",
+      "invariant": "The authenticated actor must be authorized for the exact resource and action; possession of an identifier or model output never proves authority.",
+      "deterministic_enforcement": ["authenticated identity", "resource ownership or tenancy check", "action-specific permission check", "deny by default"],
+      "responsibility_lenses": ["Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["negative authorization cases", "cross-tenant or cross-owner denial", "audit or decision trace where consequential"],
+      "independent_evidence_required": true
+    },
+    {
+      "id": "sensitive-data-boundary",
+      "activating_boundary": "Personal, confidential, regulated, credential, secret, or otherwise sensitive input or stored data",
+      "invariant": "Access and context are minimized; retention, logging, and deletion are explicit; secrets never enter prompts, logs, source control, or exposed failures.",
+      "deterministic_enforcement": ["least-privilege access", "redaction or exclusion", "retention and deletion controls", "safe logging"],
+      "responsibility_lenses": ["Product", "Architecture", "Engineering", "Quality", "Documentation"],
+      "expected_evidence": ["data-flow inspection", "log and failure-path inspection", "retention and deletion verification"],
+      "independent_evidence_required": true
+    },
+    {
+      "id": "proposal-acceptance-separation",
+      "activating_boundary": "AI, automation, import, preview, recommendation, or draft can influence authoritative product state",
+      "invariant": "Generated or imported output remains a proposal until an authorized explicit acceptance transition occurs.",
+      "deterministic_enforcement": ["separate proposed and accepted state", "explicit acceptance command", "authorized transition"],
+      "responsibility_lenses": ["Product", "Experience", "Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["proposal cannot act as accepted state", "accept-edit-reject journey", "unauthorized acceptance denial"],
+      "independent_evidence_required": false
+    },
+    {
+      "id": "allowed-state-transitions",
+      "activating_boundary": "A workflow changes lifecycle, ownership, publication, payment, deletion, or other consequential state",
+      "invariant": "Only explicitly allowed transitions execute, with actor, source state, target state, prerequisites, and failure behavior checked deterministically.",
+      "deterministic_enforcement": ["transition table or equivalent rules", "precondition checks", "atomic or recoverable write"],
+      "responsibility_lenses": ["Product", "Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["allowed and denied transition cases", "concurrency or interruption behavior when relevant", "recovery evidence"],
+      "independent_evidence_required": false
+    },
+    {
+      "id": "deterministic-authority",
+      "activating_boundary": "Identifiers, arithmetic, balances, permissions, quotas, pricing, money, or authoritative bookkeeping",
+      "invariant": "Deterministic software owns authoritative identifiers, calculations, permissions, money, quotas, and bookkeeping; model output cannot directly set them.",
+      "deterministic_enforcement": ["server- or trusted-runtime calculation", "validated identifiers", "authoritative permission and ledger logic"],
+      "responsibility_lenses": ["Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["boundary and adversarial cases", "calculation or ledger reconciliation", "model-output rejection where applicable"],
+      "independent_evidence_required": true
+    },
+    {
+      "id": "duplicate-execution-protection",
+      "activating_boundary": "Retries, refreshes, concurrency, queue delivery, or repeated tool calls can repeat a consequential effect",
+      "invariant": "The same logical request cannot unexpectedly create a second consequential effect.",
+      "deterministic_enforcement": ["idempotency key or equivalent deduplication", "atomic claim or transaction boundary", "safe retry contract"],
+      "responsibility_lenses": ["Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["duplicate and concurrent request cases", "retry after ambiguous failure", "effect reconciliation"],
+      "independent_evidence_required": true
+    },
+    {
+      "id": "consequence-confirmation",
+      "activating_boundary": "Purchase, publication, external message, destructive action, irreversible transition, or similarly consequential effect",
+      "invariant": "An authorized user receives clear effect-specific information and confirms close to execution; preview or earlier intent is not execution consent.",
+      "deterministic_enforcement": ["effect-specific confirmation state", "freshness and actor binding", "execution checks confirmation"],
+      "responsibility_lenses": ["Product", "Experience", "Architecture", "Engineering", "Quality"],
+      "expected_evidence": ["no execution without confirmation", "stale or wrong-actor confirmation rejection", "accurate preview of effect"],
+      "independent_evidence_required": true
+    },
+    {
+      "id": "bounded-actions-and-spend",
+      "activating_boundary": "Tools, agents, retries, background work, paid calls, long-running jobs, or broad external scope",
+      "invariant": "Action scope and turn, retry, time, token, and spend limits are explicit and enforced; reaching a limit stops safely without widening authority.",
+      "deterministic_enforcement": ["allowlisted action and resource scope", "retry and turn caps", "time and spend budgets", "cancellation or stop path"],
+      "responsibility_lenses": ["Product", "Architecture", "Engineering", "Quality", "Operations"],
+      "expected_evidence": ["limit-exhaustion behavior", "cancellation or timeout behavior", "cost and retry telemetry where applicable"],
+      "independent_evidence_required": false
+    },
+    {
+      "id": "accepted-change-provenance",
+      "activating_boundary": "An accepted change needs traceability for trust, correction, audit, or recovery",
+      "invariant": "The system records who or what proposed and accepted the change, relevant source or version, the acceptance event, and the resulting authoritative change.",
+      "deterministic_enforcement": ["immutable or protected provenance fields", "actor and version capture", "link from accepted state to source event"],
+      "responsibility_lenses": ["Product", "Architecture", "Engineering", "Quality", "Documentation"],
+      "expected_evidence": ["trace from accepted state to actor and source", "correction or rollback trace where relevant"],
+      "independent_evidence_required": false
+    },
+    {
+      "id": "truthful-failure-state",
+      "activating_boundary": "Work can block, skip, retry, partially complete, become invalid, time out, or lose a dependency",
+      "invariant": "The system never reports incomplete, invalid, blocked, skipped, unavailable, or not-run work as success; useful partial results and recovery choices remain visible.",
+      "deterministic_enforcement": ["explicit terminal and partial states", "qualified retry accounting", "failure propagation", "safe partial-result storage"],
+      "responsibility_lenses": ["Experience", "Architecture", "Engineering", "Quality", "Operations"],
+      "expected_evidence": ["dependency failure and timeout cases", "partial-result behavior", "invalid evidence rejected", "user-visible recovery path"],
+      "independent_evidence_required": false
+    }
+  ]
+}

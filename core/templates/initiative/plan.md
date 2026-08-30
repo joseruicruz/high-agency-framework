@@ -1,15 +1,5 @@
 # Execution Plan
 
-## User control summary
-
-### Outcome
-
-### Logic
-
-### Control points
-
-For Prototype work, include Appetite, first-visible checkpoint, and scope-reduction behavior only when they change execution.
-
 ## Current valuable slice
 
 ## Supporting enabling or risk work
@@ -23,3 +13,5 @@ For each item, link the current-slice consumer and record the proven constraint 
 ## Dependencies and gates
 
 ## Rollback or stop conditions
+
+For consequential or coordinated work, explain the outcome, natural-language logic, and material control points to the user. They are not mandatory document headings. For Prototype work, include Appetite, first-visible checkpoint, and scope-reduction behavior only when they change execution.

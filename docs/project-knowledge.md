@@ -2,56 +2,50 @@
 
 ## Recommendation
 
-Keep a small, predictable documentation layer beside the code. Use it as a map of current truth, not a substitute for reading relevant code and not a record of every conversation.
+Continuously maintain durable product truth, but create no framework paperwork. Documentation should help a later session, owner, operator, or user understand accepted behavior and safely continue the work.
 
-## Project scope
+## Progressive structure
 
-`docs/high-agency/` contains stable truth for the product:
+Initialize only the project map:
 
-```text
-PROJECT.md
-product/context.md
-design/context.md
-design/system.md
-design/tokens.md
-architecture/overview.md
-architecture/stack.md
-architecture/standards.md
-engineering/development.md
-engineering/codebase.md
-engineering/conventions.md
-quality/strategy.md
-quality/review.md
-operations/health.md
-operations/automation.md
-decisions/
-initiatives/
+```bash
+python3 scripts/haf.py init-project --root .
 ```
 
-Empty routes are acceptable at initialization: they make ownership and navigation explicit. Remove a route if the product genuinely has no consumer for it.
+This creates `docs/high-agency/PROJECT.md`. Add or update routes only when they contain real accepted truth:
 
-When several meaningful AI capabilities need a shared map, `docs/high-agency/ai/` may index accepted system and evaluation truth. A single bounded AI capability should use the existing owner artifacts instead. Keep executable prompts and evaluation cases with source code and link them; do not duplicate them into prose.
+- `product/` for stable problem, users, behavior, value, and constraints;
+- `design/` for experience, accessibility, design-system semantics, and tokens;
+- `architecture/` for boundaries, stack, standards, trust, and expensive decisions;
+- `engineering/` for codebase maps, development guidance, and conventions;
+- `quality/` for verification and review policy;
+- `operations/` for health, automation, rollout, recovery, and maintenance;
+- `decisions/` for consequential rationale that Git history cannot explain clearly.
 
-## Initiative scope
+Code, executable prompts, evaluation cases, tests, screenshots, telemetry, and reports stay in their native locations and are linked when useful.
 
-Every managed Initiative has `MANIFEST.md` and `STATE.md`. Optional current-truth files are selected by need:
+## Active work
 
-- `product.md`: problem, behavior, scope, acceptance.
-- `evidence.md`: decision evidence, provenance, contradictions, confidence.
-- `experience.md`: journey, flow, states, content, accessibility, design use.
-- `technical.md`: structural direction, boundaries, migration, rollback.
-- `plan.md`: valuable slices, technical steps, verification, dependencies.
-- `verification.md`: risks, checks, results, residual confidence.
-- `review.md`: durable consequential findings and disposition.
-- `operations.md`: rollout, health, recovery, monitoring, maintenance.
-- `outcome.md`: observed result, decision, promoted truth, residual work.
+Create one compact cross-session work record when continuity helps:
 
-When AI is central, these existing files collectively carry the conditional AI System Card: Product capability and authority, verification/correction experience, technical workflow and context, evaluation evidence, and Production operations. AI presence alone does not make every file necessary.
+```bash
+python3 scripts/haf.py new-work "Checkout recovery" --root .
+```
 
-## Canonical lifecycle
+The resulting `WORK.md` holds the outcome, accepted truth, current state, evidence, activated safety boundaries, documentation reconciliation, and next action. Add a separate domain artifact only when independent ownership, size, evidence, or safety makes it easier to maintain.
 
-Update the current file in place as the team learns or changes direction. Do not create `technical-v2.md`. Git records ordinary change history. Add a decision record only when the rationale, alternatives, or reversal conditions would otherwise be lost.
+`new-initiative` remains a compatible alias. Existing folders using `MANIFEST.md` and `STATE.md` remain valid. The validator accepts both layouts and never migrates or deletes old documentation.
 
-When one accepted change affects another owner's truth, name the dependency and reconcile it. For example, an accepted Product behavior change may require updates to `experience.md`, `plan.md`, and verification basis. The Product file is not complete merely because it was edited.
+Product mode, Track, and Rigor flags remain available for advanced use, but they are optional and are not written by default.
 
-At closure, promote only durable learning into project truth. Initiative-specific evidence remains with the initiative.
+## Change rule
+
+Whenever an accepted decision or implemented behavior changes:
+
+1. update its current canonical file in place;
+2. reconcile dependent truth;
+3. record consequential rationale only when it would otherwise be lost;
+4. leave experiment-only detail out unless it produces reusable learning; and
+5. rely on Git for ordinary history instead of creating `*-v2.md` files.
+
+Do not create artifacts for routing, classification, model selection, agent activity, duplicate handoff summaries, or proof that HAF ran.

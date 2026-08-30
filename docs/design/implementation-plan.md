@@ -1,5 +1,7 @@
 # High Agency Framework v0.1 Implementation Plan
 
+> Historical implementation provenance. The current accepted runtime design is [HAF 0.3 Lightweight Default](lightweight-default.md).
+
 Status: approved for implementation on 2026-08-11.
 
 ## Outcome

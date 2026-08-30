@@ -13,7 +13,7 @@
 
 ## Adaptive depth
 
-Light work stays inline. Standard multi-source work uses one bounded packet. Parallelize only genuinely independent evidence streams with one shared brief and one reconciler. High Rigor adds claim-support checks, counterevidence, methods and access limits, protected-data controls, and qualified domain review where needed.
+Narrow work stays inline. Multi-source work uses one bounded packet. Parallelize only genuinely independent evidence streams with one shared brief and one reconciler. Consequential work adds claim-support checks, counterevidence, methods and access limits, protected-data controls, and qualified domain review where needed.
 
 Stop when the decision is sufficiently informed, a better experiment exists, the budget is reached, remaining uncertainty requires a specialist, or more retrieval is unlikely to change the decision.
 

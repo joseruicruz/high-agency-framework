@@ -1,6 +1,6 @@
 # Product Modes
 
-Product mode states what the work is optimizing for. It is independent of Track, which controls coordination, and Rigor, which controls evidence and protection.
+Product mode states what the work is optimizing for. Apply it only when Exploration, Prototype, or Production materially changes behavior, evidence, or disposition. It is not mandatory intake metadata and is not written or narrated by default. It remains independent of Track, which controls coordination, and Rigor, which controls evidence and protection.
 
 ## Exploration
 
@@ -37,7 +37,7 @@ At a useful checkpoint, run a simplification review: what can be deleted, collap
 
 ## Production
 
-Optimize for sustained correctness, security, privacy, accessibility, maintainability, observability, cost control, deployment, recovery, and operational ownership according to actual exposure and consequence. Production does not automatically mean Initiative; select Track from coordination and Rigor from risk.
+Optimize for sustained correctness, security, privacy, accessibility, maintainability, observability, cost control, deployment, recovery, and operational ownership according to actual exposure and consequence. Production does not automatically mean Initiative or require visible classification; use Track or Rigor only when the advanced vocabulary improves a real coordination or protection decision.
 
 ## Prototype disposition and promotion
 
@@ -53,7 +53,8 @@ Preserve validated behavior, evidence, design learning, and safety boundaries re
 
 ## Anti-ceremony rules
 
-- Do not expose mode, Appetite, checkpoint, or lifecycle labels to the user when they do not help the decision or work.
+- Do not infer that a durable Prototype needs several agents. Durability activates documentation continuity; uncertainty, consequence, independence, and coordination activate specialists.
+- Do not expose or record mode, Appetite, checkpoint, or lifecycle labels when they do not help the decision or work.
 - Do not turn recommended timing into an SLA or universal gate.
 - Do not require Product → Designer → Engineer sequencing; route from the accepted uncertainty and code boundary.
 - Do not add production controls to a prototype unless they protect the central learning, people, facts, money, stored data, or an obvious security boundary.

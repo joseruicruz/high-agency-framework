@@ -1,42 +1,34 @@
 {
-  "schema_version": 1,
-  "policy": "The Orchestrator selects the tier. Never ask the user to choose a model unless availability, cost, or policy prevents the recommended route.",
+  "schema_version": 2,
+  "policy": "Inherit the active model by default. Use standard reasoning for bounded work and escalate capability or effort only when consequence, ambiguity, independence, or difficult reversal earns it. Never route by role title alone or ask the user to choose unless availability, cost, or policy blocks the route.",
+  "default": {
+    "selection": "inherit",
+    "reasoning": "standard"
+  },
   "tiers": {
     "standard": {
-      "use_for": ["implementation", "bounded verification", "evidence retrieval", "maintenance observation", "well-specified execution"],
-      "codex": {"model": "gpt-5.6-terra", "reasoning_effort": "medium"},
-      "claude": {"model": "sonnet", "effort": "medium"}
+      "use_for": ["bounded direct work", "implementation", "focused verification", "retrieval", "maintenance", "well-specified execution"],
+      "codex": {"preferred_model": "gpt-5.6-terra", "reasoning_effort": "medium"},
+      "claude": {"preferred_model": "sonnet", "effort": "medium"}
     },
     "deep": {
-      "use_for": ["problem framing", "Product judgment", "experience synthesis", "architecture", "consequential review", "ambiguous or difficult-to-reverse decisions"],
-      "codex": {"model": "gpt-5.6-sol", "reasoning_effort": "high"},
-      "claude": {"model": "opus", "effort": "high"}
+      "use_for": ["unresolved consequential judgment", "several surviving explanations", "security or privacy boundaries", "money or data integrity", "difficult reversal", "consequential independent review"],
+      "codex": {"preferred_model": "gpt-5.6-sol", "reasoning_effort": "high"},
+      "claude": {"preferred_model": "opus", "effort": "high"}
     }
   },
-  "role_defaults": {
-    "orchestrator": "deep",
-    "product": "deep",
-    "designer": "deep",
-    "architect": "deep",
-    "engineer": "standard",
-    "qa": "standard",
-    "reviewer": "deep",
-    "steward": "standard",
-    "researcher": "standard"
-  },
-  "escalate_standard_work_to_deep_when": [
-    "the task contains unresolved Product, Design, or Architecture judgment",
-    "several plausible explanations survive the cheapest discriminating checks",
-    "the decision is security-, privacy-, data-, migration-, or money-critical",
-    "a failure is contested, cross-system, recurrent, or expensive to reverse",
+  "escalate_when": [
+    "a material Product, Experience, or Architecture decision remains unresolved",
+    "several plausible explanations survive cheap discriminating checks",
+    "security, privacy, sensitive data, money, authorization, migration, or recovery is consequential",
+    "the decision is difficult or expensive to reverse",
     "independent review finds a consequential contradiction",
-    "the user explicitly asks for deep analysis"
+    "the user explicitly requests deeper analysis"
   ],
-  "deescalate_when": [
-    "accepted intent and constraints make execution mechanical",
-    "a deep teammate has resolved the decision and handed off a bounded implementation contract",
-    "remaining work is retrieval, verification, or routine maintenance"
+  "return_to_standard_when": [
+    "the consequential judgment is resolved and execution is bounded",
+    "remaining work is mechanical implementation, focused verification, retrieval, or routine maintenance"
   ],
   "forbidden_tiers": ["haiku", "luna", "low-cost third tier"],
-  "adapter_note": "Claude agent files can carry a default model alias and accept per-invocation overrides. Codex role files omit a fixed model so the Orchestrator can pass the selected model explicitly at spawn time."
+  "adapter_note": "Codex agent files omit fixed models and Claude agents use model: inherit. Platform-specific overrides are permitted when consequence earns them."
 }

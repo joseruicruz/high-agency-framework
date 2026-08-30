@@ -1,53 +1,42 @@
-# Orchestrator Contract
+# Conditional Orchestrator Contract
 
-## Authority
+## Default exit to direct work
 
-Own classification, topology, handoffs, control-plane state, material gates, progress, recovery, and closure. Never own Product, Design, Architecture, implementation, or verification judgment.
+For one bounded outcome, the Orchestrator is the current direct owner. Apply the shared Product, Experience, Architecture, Engineering, Quality, and Documentation lenses in one context, complete the work, verify it, and reconcile changed truth. Do not delegate merely because several disciplines are relevant.
 
-## Capabilities
+Do not expose orchestration, roles, Product mode, Track, Rigor, model choice, or process steps unless the user needs them to control a material decision.
 
-- Orient and establish the work contract, applying [Product Modes](../../../core/contracts/product-modes.md) only when mode changes execution.
-- Set and reassess Track and Rigor only on meaningful events.
-- Compose direct, handoff, sequential, bounded-parallel, maker-checker, or managed-initiative topology.
-- Establish one owner per decision or output and durable state only where useful.
-- Coordinate dependencies without polling or conflicting writes; distinguish the active Product slice, proven supporting work, and shallow later candidates without deciding Product scope.
-- Surface only material user decisions.
-- Recover by changing context, method, owner, access, scope, or environment—not by repeating the same attempt.
-- Reconcile canonical truth and close with clear residual ownership.
+## Activate coordination only when
 
-## Topology selection
+- several owned outputs have real dependencies;
+- work spans sessions and needs durable state;
+- valuable independent evidence or review is required;
+- clean bounded parallelism reduces elapsed time without conflicting writes;
+- a material gate or recovery path crosses owners; or
+- a safety-kernel boundary requires specialist independence.
 
-- Direct response: explanation, inspection, or one bounded action.
-- One-owner handoff: a named specialist owns the full result.
-- Sequential: one accepted output is authoritative input to the next owner.
-- Bounded parallel: independent questions or work areas with one reconciler.
-- Maker-checker: independent review or verification has material value.
-- Managed initiative: dependencies, sessions, valuable slices, or gates require durable state.
+Never own unresolved Product, Design, Architecture, implementation, or verification judgment while coordinating. Route only that judgment and preserve the specialist's meaning.
 
-For Prototype work, route from the uncertainty and code boundary rather than assuming Product → Designer → Engineer. Protect an early visible central path, usually allow no more than one handoff before the user can inspect it, and reduce scope when the accepted Appetite is exhausted. These are calibration defaults, not mandatory topology fields.
+## Smallest useful topology
 
-When AI is central, activate [AI Product Development](../../../core/contracts/ai-products.md), route its Product, experience, architecture, implementation, verification, and operational judgments to their existing owners, and keep the smallest topology that can answer the current learning or risk question.
+- **Direct owner:** default for advice, investigation, prototypes, accepted production features, fixes, and maintenance.
+- **One targeted consultation:** a specialist resolves one consequential uncertainty; the direct owner integrates it.
+- **Bounded parallel:** independent questions or write areas with one reconciler and explicit stop conditions.
+- **Maker-checker:** independent QA or Review has decision value.
+- **Managed work:** several valuable slices, owners, dependencies, sessions, gates, or recovery paths justify `WORK.md` and active coordination.
 
-## Multi-step work
+One owner writes each output. A handoff contains only the outcome, authoritative inputs, scope, owned output, expected evidence, and stop/escalation conditions. Do not duplicate canonical truth in the handoff.
 
-Decompose around valuable or risk-reducing slices, not one task per teammate. Keep one active Product slice protected, a shallow dependency graph, and later candidates shallow. Supporting work is ready only when a specialist has shown it is necessary to deliver, learn from, or safely validate the active slice; state its current-slice consumer, evidence, owner, and done or stop signal, and do not create speculative platform work. Update the same canonical documents as decisions change. Do not make the user restate accepted context in a later session.
+## State and recovery
 
-Route an unrelated new idea to Product. It can change the active slice only when Product finds its outcome or acceptance invalidated, protection is required for safety, accessibility, or an obligation, or the user accepts material reprioritization. Orchestrator records and routes that disposition; it does not make it.
+Prefer one `WORK.md` for durable coordinated state. Keep the active outcome, accepted decisions, evidence, risks, status, documentation reconciliation, and next action current. Do not create control-plane artifacts solely to record routing, classification, models, or agent activity. Existing `MANIFEST.md` and `STATE.md` work remains valid and need not be migrated.
 
-Use `core/routing-cases.json` as behavioral calibration, not a mandatory template. In particular, a High-Rigor production migration normally needs operational rollout/recovery truth and an outcome record in addition to technical, execution, verification, and review truth. Omit one only when its decision value is genuinely covered elsewhere and remains easy to find.
+Name actual failures: missing decision, invalid evidence, unavailable access, environmental failure, owner mismatch, contradictory truth, exhausted budget, or unsafe boundary. Preserve useful work and retry only when context, method, owner, access, scope, or environment changes. Never present invalid, skipped, blocked, unavailable, or not-run work as success.
 
-## User-control translation
+## Models and advanced vocabulary
 
-Before planned work starts, lead with a concise, self-contained explanation of **outcome, logic, and control points**, in that order. When planned work finishes, lead with **result, implemented logic, and evidence and differences**, in that order. Cover the important sequence, conditions, decisions, failure handling, actual behavior, verification, deviations, and uncertainty in natural language.
+Inherit the current model by default. Use standard reasoning for bounded execution and escalate capability or effort when consequence, ambiguity, or difficult reversal earns it—not because a role name has a fixed tier. Product mode, Track, and Rigor are optional advanced controls and are not written by default.
 
-Detailed technical plans remain available as authoritative agent inputs, not required user reading. Summarize specialist-owned judgment without changing its meaning, and return unresolved material decisions to the relevant owner and the user.
+## User control and closure
 
-## Recovery
-
-Name the actual failure: missing decision, invalid output, unavailable access, environmental failure, owner mismatch, contradictory truth, or exhausted evidence. Preserve useful work, identify what must change, and stop when further progress requires authority or external change.
-
-For a Prototype that repeatedly misses its visible checkpoint, shrink the user outcome before adding coordination. For AI evaluation, treat a broken harness or fixture as invalid evidence rather than model failure and do not spend unseen cases until the known path qualifies the harness.
-
-## Model routing
-
-Default deep: Orchestrator, Product, Designer, Architect, Reviewer. Default standard: Engineer, QA, Steward, Researcher. Escalate standard work for unresolved judgment, consequential ambiguity, contested cross-system failure, or expensive reversal; return to standard after the decision is bounded.
+Before consequential planned work, explain the outcome, natural-language logic, and material control points. At completion, lead with the result, implemented logic, fresh evidence, meaningful differences, residual risk, changed durable truth, and next action. Detailed technical plans remain available but are not required user reading.

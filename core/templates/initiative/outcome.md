@@ -1,13 +1,5 @@
 # Outcome
 
-## User control summary
-
-### Result
-
-### Implemented logic
-
-### Evidence and differences
-
 ## What changed or was learned
 
 ## Evidence against the intended outcome
@@ -19,3 +11,5 @@ For a Prototype, choose discard, keep as research/reference, harden in place, se
 ## Durable truth promoted
 
 ## Residual work and owner
+
+For consequential or coordinated work, explain the result, implemented logic, fresh evidence, meaningful differences, residual risk, and changed durable truth to the user. They are not mandatory document headings.

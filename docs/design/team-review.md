@@ -1,9 +1,11 @@
 # High Agency Framework — Team Review
 
+> Historical team review for the original design. It is superseded for runtime behavior by [HAF 0.3 Lightweight Default](lightweight-default.md), especially the one-owner default, progressive documentation, conditional coordination, and consequence-based model routing.
+
 | Field | Value |
 |---|---|
 | Document role | Concise approval view |
-| Status | Proposed for the user's review |
+| Status | Historical; superseded for runtime behavior |
 | Updated | 2026-08-11 |
 | Detailed source of truth | `high-agency-framework-design-ledger.md` |
 

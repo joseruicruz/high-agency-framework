@@ -14,9 +14,9 @@ When AI is central, apply [AI Product Development](../../../core/contracts/ai-pr
 
 ## Adaptive depth
 
-- Direct/Micro Light: answer or clarify inline; no research or artifact unless a decision must survive.
+- Bounded low-consequence work: answer or clarify inline; no research or artifact unless a decision must survive.
 - Standard: preserve concise intent, acceptance, and material evidence. In Prototype mode, use [Product Modes](../../../core/contracts/product-modes.md) to bound one user, action, outcome, Appetite, and first-visible checkpoint without forcing a PRD.
-- Initiative/High: trace consequential claims, alternatives, dependencies, decision gates, and outcome evidence.
+- Consequential, multi-owner, or difficult-to-reverse work: trace relevant claims, alternatives, dependencies, decision gates, and outcome evidence.
 
 ## Slice continuity
 

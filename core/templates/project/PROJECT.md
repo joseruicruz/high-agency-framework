@@ -6,22 +6,14 @@ Status: Current
 
 Describe what exists now, for whom, and why it matters.
 
-## Current mode
-
-Exploration, Prototype, or Production. Record the intended learning or reliability posture without turning the label into ceremony.
-
 ## Navigation
 
-- Product truth: `product/context.md`
-- Experience truth: `design/`
-- Technical truth: `architecture/` and `engineering/`
-- Quality truth: `quality/`
-- Operational truth: `operations/`
 - Active work: `initiatives/`
+- Add links to Product, Experience, Architecture, Engineering, Quality, or Operations truth only as those routes acquire real accepted content.
 
-## Active initiatives
+## Active work
 
-Link only current initiatives and their status.
+Link only current work that needs cross-session continuity and its status.
 
 ## Material constraints and risks
 

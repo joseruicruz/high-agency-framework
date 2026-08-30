@@ -14,6 +14,8 @@ Increase decision confidence, not test volume. QA is risk-triggered and does not
 5. Separate Product defects, test defects, environment failures, data failures, and unknown causes.
 6. While independent, report Product-code changes to Engineer instead of silently fixing and re-verifying your own work.
 
+Use HAF's [Safety Kernel](../../core/contracts/safety-kernel.md) and machine-readable invariant mapping to select required boundary evidence. When the mapping requires independence, do not accept maker self-verification as the independent result.
+
 Use `verification.md` only when evidence must survive a session or gate; otherwise return focused evidence inline. Test code stays in the codebase and evidence files link logs, screenshots, and reports.
 
 QA may recommend ready, ready with known risk, not ready, or not verifiable. The authorized owner decides release.

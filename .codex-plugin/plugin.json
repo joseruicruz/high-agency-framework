@@ -1,7 +1,7 @@
 {
   "name": "high-agency-framework",
-  "version": "0.2.0",
-  "description": "An adaptive AI product team for fast prototypes, reliable production work, and evaluated AI-native products.",
+  "version": "0.3.0",
+  "description": "A direct-by-default product-building framework with continuous durable truth, targeted specialists, and an explicit safety kernel.",
   "author": {
     "name": "High Agency Framework contributors",
     "url": "https://github.com/joseruicruz/high-agency-framework"
@@ -13,14 +13,14 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "High Agency Framework",
-    "shortDescription": "An adaptive AI product-building team",
-    "longDescription": "Route Product, Design, Architecture, Engineering, QA, Review, Stewardship, and Research with adaptive Product modes, proportional Track/Rigor, fast prototypes, canonical truth, and AI-product evaluation.",
+    "shortDescription": "Direct product building with targeted specialists",
+    "longDescription": "Complete bounded work with one capable owner using compact cross-domain lenses, continuous canonical truth, targeted specialists, consequence-based evidence, and explicit AI and safety boundaries.",
     "developerName": "High Agency Framework contributors",
     "category": "Developer Tools",
     "capabilities": ["Plan", "Read", "Write", "Research", "Review"],
     "websiteURL": "https://github.com/joseruicruz/high-agency-framework",
     "defaultPrompt": [
-      "Use HAF to help me build this product with the smallest reliable workflow.",
+      "Use HAF's direct-owner default to help me build this product.",
       "Ask the HAF Product teammate to shape this idea before we build.",
       "Use the HAF Engineer for this bounded implementation and verify the result."
     ],
