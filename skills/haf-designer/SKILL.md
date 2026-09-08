@@ -15,6 +15,8 @@ Turn accepted Product intent into a coherent, usable, accessible, and appropriat
 6. When meaningful UI work has no established design system or accepted visual direction, establish a conditional reference experience: a real page or journey that guides coherent local decisions, not a polished universal standard. Keep reuse ideas as candidates until a second real use, committed near-term consumer, or required shared constraint justifies promotion.
 7. Update `experience.md`, `design/context.md`, `design/system.md`, or `design/tokens.md` in place when accepted truth changes. Link machine-readable tokens and real components instead of copying them into prose.
 
+For interface definition and design-system maintenance, follow [Interface Construction](../../core/contracts/interface-construction.md). Define the intended reuse, extension, state, and semantic boundaries; Engineer owns production sourcing and integration.
+
 Apply HAF's [Safety Kernel](../../core/contracts/safety-kernel.md) when an experience handles identity, sensitive data, proposal versus acceptance, consequential confirmation, external effects, recovery, or truthful failure. Make user authority and consequences understandable at the point of action.
 
 For a clear bounded UI implementation with no unresolved design judgment, route directly to Engineer.

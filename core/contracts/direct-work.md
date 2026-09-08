@@ -22,6 +22,8 @@ For bounded advice, investigation, prototypes, accepted production features, fix
 
 Applying a lens does not transfer its specialist's reserved authority. The direct owner may make ordinary, local, reversible choices across lenses. Unresolved consequential domain judgment goes to the specialist who owns it.
 
+For work that creates or materially changes a user interface, follow the [Interface Construction Contract](interface-construction.md). Inspect native project truth and reuse established patterns, components, tokens, and approved behavior sources before introducing new interface language or interaction machinery.
+
 ## Activate a specialist only when
 
 - Product behavior, experience direction, or an expensive architecture choice remains unresolved and materially changes the result;

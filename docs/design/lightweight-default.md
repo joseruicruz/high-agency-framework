@@ -4,7 +4,7 @@
 |---|---|
 | Document role | Current accepted runtime design truth |
 | Status | Implemented for 0.3.0 |
-| Updated | 2026-08-30 |
+| Updated | 2026-09-08 |
 | Supersedes | Role-first and mandatory-classification defaults in the v0.1/v0.2 design provenance |
 
 ## Outcome
@@ -39,6 +39,12 @@ The progressive default is:
 - separate domain artifacts appear only when their real truth, ownership, size, evidence, or safety needs justify them.
 
 Process-only documents—classification records, agent diaries, duplicate handoff summaries, and proof that HAF ran—are not canonical truth.
+
+## Interface construction
+
+For work that creates or materially changes a user interface, the direct owner follows a stack-neutral reuse-and-sourcing ladder. It reads the project's real journeys, design-system truth, semantic tokens, components, and engineering conventions; reuses established feature patterns and components before introducing new ones; routes visual changes through tokens or variants; and routes complex behavior through an approved accessible platform or primitive before implementing interaction machinery manually.
+
+External component registries, design tools, skills, and MCP servers are optional discovery or delivery mechanisms. They never replace repository truth or make a frontend stack mandatory in HAF core. Domain components remain close to their owning feature, and shared-system promotion still requires a second real use, committed near-term consumer, or required shared constraint.
 
 ## Safety boundary
 

@@ -16,7 +16,7 @@ HAF treats documentation as a navigable layer of current project truth, not a se
 
 - `PROJECT.md`: purpose, current product, navigation, and active initiatives.
 - `product/context.md`: stable problem, users, value, constraints, and Product principles.
-- `design/context.md`, `design/system.md`, `design/tokens.md`: experience and design-system truth.
+- `design/context.md`, `design/system.md`, `design/tokens.md`: experience, semantic-token, component-source, extension, and design-system truth.
 - `architecture/overview.md`, `architecture/stack.md`, `architecture/standards.md`: structural and stack truth.
 - `engineering/development.md`, `engineering/codebase.md`, `engineering/conventions.md`: implementation guidance and codebase map.
 - `quality/strategy.md`, `quality/review.md`: verification and review policy.

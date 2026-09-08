@@ -175,6 +175,40 @@ class ContractTests(unittest.TestCase):
         self.assertIn("update canonical product, experience, architecture", direct)
         self.assertTrue((ROOT / "core/templates/initiative/WORK.md").is_file())
 
+    def test_interface_construction_is_reuse_first_and_stack_neutral(self):
+        contract_path = ROOT / "core/contracts/interface-construction.md"
+        self.assertTrue(contract_path.is_file())
+        text = contract_path.read_text().lower()
+        for phrase in (
+            "existing feature or page patterns",
+            "existing domain or product components",
+            "existing shared interface components",
+            "semantic tokens or supported variants",
+            "approved platform or accessible primitive",
+            "approved registry or component source",
+            "a custom implementation only when",
+            "keyboard navigation, focus management",
+            "second real use",
+            "haf core remains stack-neutral",
+        ):
+            self.assertIn(phrase, text)
+        for stack_name in ("shadcn", "base ui", "radix", "react aria"):
+            self.assertNotIn(stack_name, text)
+
+        linked_files = (
+            ROOT / "core/contracts/direct-work.md",
+            ROOT / "skills/haf/SKILL.md",
+            ROOT / "skills/haf-designer/SKILL.md",
+            ROOT / "skills/haf-engineer/SKILL.md",
+        )
+        for path in linked_files:
+            self.assertIn("interface construction", path.read_text().lower(), path)
+
+        design = (ROOT / "core/templates/project/design/system.md").read_text().lower()
+        engineering = (ROOT / "core/templates/project/engineering/conventions.md").read_text().lower()
+        self.assertIn("sourcing and extension policy", design)
+        self.assertIn("interface implementation", engineering)
+
     def test_product_mode_track_and_rigor_are_optional_advanced_controls(self):
         modes = (ROOT / "core/contracts/product-modes.md").read_text().lower()
         track = (ROOT / "core/contracts/track-rigor.md").read_text().lower()

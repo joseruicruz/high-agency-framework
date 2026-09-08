@@ -10,6 +10,10 @@ Record the real page or journey used as the conditional reference experience, ca
 
 ## States and behavior
 
+## Sourcing and extension policy
+
+Link the approved component catalog, platform primitives, registries, and design sources. Record when to reuse, extend, create a distinct component, or introduce a dependency. Treat external registries as reviewed code sources, not automatic authority.
+
 ## Usage rules
 
 ## Native sources

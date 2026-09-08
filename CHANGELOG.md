@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a stack-neutral interface-construction contract that makes UI work inspect native project truth, follow an explicit reuse-and-sourcing ladder, prefer approved accessible behavior primitives over manual composite interaction, and keep registries, skills, MCP servers, and frontend stacks optional and project-scoped.
+- Extended Designer, Engineer, direct-work, project design-system, and engineering-convention guidance so component ownership, extension, promotion, verification, and durable truth stay coherent without creating a mandatory UI process.
+
 ## 0.3.0 — 2026-08-30
 
 - Replaced role-pipeline defaults with one direct owner applying compact Product, Experience, Architecture, Engineering, Quality, and Documentation lenses in one context.

@@ -10,7 +10,7 @@
 - Simplify and Maintain: improve clarity and cohesion while preserving behavior; avoid drive-by churn.
 - Remove Dead Code Safely: automatically remove code made obsolete by the current change; remove pre-existing code only with static, reference, build/test, runtime, and history evidence appropriate to its use patterns.
 - Refactor or Migrate: characterize risky legacy behavior, separate behavior change from structural change, move consumers incrementally, and retain compatibility/rollback.
-- Integrate: manage contracts, dependencies, configuration, data, docs, and Git hygiene.
+- Integrate: manage contracts, dependencies, configuration, data, docs, Git hygiene, and the interface reuse-and-sourcing ladder when UI changes.
 - Verify and Handoff: run fresh relevant checks and state exactly what was proven.
 
 ## Review response and Git safety

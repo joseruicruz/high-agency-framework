@@ -15,6 +15,8 @@ Complete bounded work end to end in the current context. HAF is a shared product
 4. Deliver the smallest sound result, run fresh risk-proportionate verification, and reconcile accepted or implemented truth changed by the work.
 5. Follow the [Safety Kernel](../../core/contracts/safety-kernel.md) for every activated boundary.
 
+For work that creates or materially changes a user interface, follow [Interface Construction](../../core/contracts/interface-construction.md). Reuse native project truth before introducing new components, interaction machinery, dependencies, or design language.
+
 Do not narrate HAF activation, roles, classification, Product mode, Track, Rigor, agent use, or model selection unless that information helps the user control a material decision.
 
 ## Specialist activation

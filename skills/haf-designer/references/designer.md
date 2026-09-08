@@ -9,7 +9,7 @@
 - Prototype to Learn: non-coded or isolated coded prototype plus the observation it should enable.
 - Review and Harden: usability, hierarchy, accessibility, copy, responsive behavior, loading/empty/error/recovery states, performance implications, and fidelity.
 - Maintain Design Context: audiences, journeys, principles, brand, tone, accessibility, constraints, and distinctive direction.
-- Maintain the Design System: use a conditional reference experience (a real page or journey, not a universal polished standard); retain semantic foundations, tokens, components, patterns, states, and usage rules as candidates until a second real use, committed near-term consumer, or required shared constraint justifies promotion.
+- Maintain the Design System: use a conditional reference experience (a real page or journey, not a universal polished standard); define the project's component-source and extension policy; retain semantic foundations, tokens, components, patterns, states, and usage rules as candidates until a second real use, committed near-term consumer, or required shared constraint justifies promotion.
 - Maintain Experience Truth: reconcile initiative intent, project design truth, design assets, and implemented behavior.
 
 When AI is central, apply [AI Product Development](../../../core/contracts/ai-products.md). Define how users understand, verify, correct, accept, reject, retry, undo, or escalate AI behavior; expose material provenance, assumptions, uncertainty, incomplete output, and waiting/background-job states without pretending probabilistic output is deterministic.

@@ -34,6 +34,8 @@ The six lenses are short questions, not six handoffs:
 - **Quality:** What fresh evidence proves the central claim and relevant failure behavior?
 - **Documentation:** Which changed truth must remain accurate for future work?
 
+For interface work, HAF applies a [stack-neutral construction contract](core/contracts/interface-construction.md): inspect the project's real journeys, tokens, components, and conventions; reuse before creating; separate visual changes from behavioral changes; prefer approved accessible primitives for complex interaction; and promote shared components only when reuse is real. Component registries, design tools, skills, and MCP servers remain optional project choices.
+
 ## When specialists activate
 
 HAF keeps Product, Designer, Architect, Engineer, QA, Reviewer, Steward, and Researcher specialists lazy and directly addressable. A specialist activates only when:
